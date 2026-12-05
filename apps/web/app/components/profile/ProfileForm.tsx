@@ -4,6 +4,9 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   profileInputSchema,
+  worldCountries,
+  languages,
+  normalizeLanguages,
   type ProfileInput,
   hasCurrentSpecialCategoryConsent,
   SPECIAL_CATEGORY_CONSENT_TEXT,
@@ -36,7 +39,7 @@ import { useMyProfile } from "~/lib/queries/useMyProfile";
 import { useUpsertProfile } from "~/lib/queries/useUpsertProfile";
 import { TagInput } from "./TagInput";
 import { CommuneAutocomplete } from "./CommuneAutocomplete";
-import { CountryAutocomplete } from "./CountryAutocomplete";
+import { OptionMultiSelect } from "./OptionMultiSelect";
 import { useToast } from "~/components/ui/toast";
 import { BirthDateInput } from "~/components/ui/date-picker";
 import { StarSpinner } from "~/components/ui/star";
@@ -75,6 +78,7 @@ export function ProfileForm({ completion }: { completion: number }) {
       nickname: "",
       interests: [],
       languagesSpoken: [],
+      originCountryCodes: [],
       specialCategoryConsent: false,
     } as unknown as ProfileInput,
   });
@@ -105,14 +109,14 @@ export function ProfileForm({ completion }: { completion: number }) {
       ethnicity: profile.ethnicity ?? "",
       religion: profile.religion ?? undefined,
       religiosityLevel: profile.religiosity_level ?? undefined,
-      languagesSpoken: profile.languages_spoken ?? [],
+      languagesSpoken: normalizeLanguages(profile.languages_spoken ?? []),
       relationshipGoal: profile.relationship_goal ?? undefined,
       smoker: profile.smoker ?? undefined,
       drinker: profile.drinker ?? undefined,
       hasChildren: profile.has_children ?? undefined,
       wantsChildren: profile.wants_children ?? undefined,
       communeInseeCode: profile.commune_insee_code ?? undefined,
-      originCountryCode: profile.origin_country_code ?? undefined,
+      originCountryCodes: profile.origin_country_codes ?? (profile.origin_country_code ? [profile.origin_country_code] : []),
       // Ticked only if they accepted the *current* wording: a member who agreed
       // to an earlier one sees the box empty and has to read and tick the new text.
       specialCategoryConsent: hasCurrentSpecialCategoryConsent(profile) as ProfileInput["specialCategoryConsent"],
@@ -322,13 +326,13 @@ export function ProfileForm({ completion }: { completion: number }) {
       </Section>
 
       <Section title="Origines et culture">
-        <Field label="Pays d'origine" error={errors.originCountryCode?.message}>
-          {() => (
+        <Field label="Pays d'origine" hint="Vous pouvez choisir plusieurs pays (10 maximum)." error={errors.originCountryCodes?.message}>
+          {(props) => (
             <Controller
-              name="originCountryCode"
+              name="originCountryCodes"
               control={control}
               render={({ field }) => (
-                <CountryAutocomplete value={field.value} onChange={field.onChange} />
+                <OptionMultiSelect {...props} options={worldCountries} placeholder="Ajouter un pays" value={field.value ?? []} onChange={field.onChange} />
               )}
             />
           )}
@@ -368,13 +372,13 @@ export function ProfileForm({ completion }: { completion: number }) {
             </Select>
           )}
         </Field>
-        <Field label="Langues parlées" error={errors.languagesSpoken?.message} full>
-          {() => (
+        <Field label="Langues parlées" hint="Choisissez dans la liste. Les anciennes saisies restent visibles et peuvent être remplacées." error={errors.languagesSpoken?.message} full>
+          {(props) => (
             <Controller
               name="languagesSpoken"
               control={control}
               render={({ field }) => (
-                <TagInput label="" placeholder="Ajouter une langue" value={field.value ?? []} onChange={field.onChange} max={10} />
+                <OptionMultiSelect {...props} options={languages} placeholder="Ajouter une langue" value={field.value ?? []} onChange={field.onChange} />
               )}
             />
           )}

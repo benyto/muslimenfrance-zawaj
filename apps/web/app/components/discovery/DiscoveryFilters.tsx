@@ -6,10 +6,14 @@ import {
   relationshipGoalOptions,
   relationshipGoalLabels,
   worldCountryNameByCode,
+  worldCountries,
+  languages,
+  languageLabel,
 } from "@rencontre/shared";
 import { useDepartments, useRegions } from "~/lib/queries/useGeography";
 import { CommuneAutocomplete } from "~/components/profile/CommuneAutocomplete";
-import { CountryAutocomplete } from "~/components/profile/CountryAutocomplete";
+import { OptionMultiSelect } from "~/components/profile/OptionMultiSelect";
+import { activeFilterCount } from "~/lib/discover-filters";
 import type { DiscoverFilters } from "~/lib/queries/useDiscoverProfiles";
 import { Button } from "~/components/ui/button";
 import { Chip } from "~/components/ui/primitives";
@@ -26,10 +30,6 @@ import { Sheet } from "~/components/ui/sheet";
  * each field's name used to live in its blank first <option>, so it vanished
  * the moment a value was picked.
  */
-
-export function activeFilterCount(filters: DiscoverFilters) {
-  return Object.values(filters).filter((v) => v !== undefined && v !== "").length;
-}
 
 export function DiscoveryFilters({
   filters,
@@ -56,7 +56,7 @@ export function DiscoveryFilters({
 
   // Human-readable summary of what's on, so a member can see and drop
   // individual filters without reopening the sheet.
-  const chips: { key: keyof DiscoverFilters; label: string }[] = [];
+  const chips: { key: keyof DiscoverFilters; label: string; value?: string }[] = [];
   if (filters.gender) chips.push({ key: "gender", label: genderLabels[filters.gender] });
   if (filters.relationshipGoal)
     chips.push({
@@ -72,11 +72,10 @@ export function DiscoveryFilters({
     if (department) chips.push({ key: "departmentCode", label: department.name });
   }
   if (filters.communeInseeCode) chips.push({ key: "communeInseeCode", label: "Ville choisie" });
-  if (filters.originCountryCode)
-    chips.push({
-      key: "originCountryCode",
-      label: worldCountryNameByCode[filters.originCountryCode] ?? filters.originCountryCode,
-    });
+  for (const code of filters.originCountryCodes ?? [])
+    chips.push({ key: "originCountryCodes", value: code, label: worldCountryNameByCode[code] ?? code });
+  for (const code of filters.languagesSpoken ?? [])
+    chips.push({ key: "languagesSpoken", value: code, label: languageLabel(code) });
   if (filters.minAge) chips.push({ key: "minAge", label: `${filters.minAge} ans et +` });
   if (filters.maxAge) chips.push({ key: "maxAge", label: `${filters.maxAge} ans et −` });
 
@@ -114,10 +113,15 @@ export function DiscoveryFilters({
       {chips.length > 0 && (
         <ul className="flex flex-wrap gap-2">
           {chips.map((chip) => (
-            <li key={chip.key}>
+            <li key={`${chip.key}:${chip.value ?? ""}`}>
               <button
                 type="button"
-                onClick={() => set(chip.key, undefined)}
+                onClick={() => {
+                  if (chip.key === "originCountryCodes" || chip.key === "languagesSpoken") {
+                    const remaining = filters[chip.key]?.filter((value) => value !== chip.value);
+                    set(chip.key, remaining?.length ? remaining : undefined);
+                  } else set(chip.key, undefined);
+                }}
                 className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-primary-soft px-3 text-xs font-medium text-primary hover:bg-sunken"
               >
                 {chip.label}
@@ -190,11 +194,26 @@ export function DiscoveryFilters({
             )}
           </Field>
 
-          <Field label="Pays d'origine">
-            {() => (
-              <CountryAutocomplete
-                value={filters.originCountryCode}
-                onChange={(code) => set("originCountryCode", code ?? undefined)}
+          <Field label="Pays d'origine" hint="Au moins un des pays sélectionnés.">
+            {(props) => (
+              <OptionMultiSelect
+                {...props}
+                options={worldCountries}
+                placeholder="Ajouter un pays"
+                value={filters.originCountryCodes ?? []}
+                onChange={(codes) => set("originCountryCodes", codes.length ? codes : undefined)}
+              />
+            )}
+          </Field>
+
+          <Field label="Langues parlées" hint="Au moins une des langues sélectionnées.">
+            {(props) => (
+              <OptionMultiSelect
+                {...props}
+                options={languages}
+                placeholder="Ajouter une langue"
+                value={filters.languagesSpoken ?? []}
+                onChange={(codes) => set("languagesSpoken", codes.length ? codes : undefined)}
               />
             )}
           </Field>

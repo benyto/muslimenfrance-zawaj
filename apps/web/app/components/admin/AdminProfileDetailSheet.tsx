@@ -12,6 +12,7 @@ import {
   drinkerLabels,
   wantsChildrenLabels,
   worldCountryNameByCode,
+  languageLabel,
 } from "@rencontre/shared";
 import {
   useAdminProfile,
@@ -255,12 +256,12 @@ export function AdminProfileDetailSheet({
               <DetailRow label="Statut professionnel" value={profile.employment_status ? employmentStatusLabels[profile.employment_status] : null} />
               <DetailRow
                 label="Pays d'origine"
-                value={profile.origin_country_code ? worldCountryNameByCode[profile.origin_country_code] : null}
+                value={(profile.origin_country_codes ?? []).map((code) => worldCountryNameByCode[code] ?? code).join(", ")}
               />
               <DetailRow label="Ethnie" value={profile.ethnicity} />
               <DetailRow label="Religion" value={profile.religion ? religionLabels[profile.religion] : null} />
               <DetailRow label="Niveau de pratique" value={profile.religiosity_level ? religiosityLevelLabels[profile.religiosity_level] : null} />
-              <DetailRow label="Langues parlées" value={profile.languages_spoken?.join(", ")} />
+              <DetailRow label="Langues parlées" value={profile.languages_spoken?.map(languageLabel).join(", ")} />
               <DetailRow label="Objectif relationnel" value={profile.relationship_goal ? relationshipGoalLabels[profile.relationship_goal] : null} />
               <DetailRow label="Fumeur" value={profile.smoker ? smokerLabels[profile.smoker] : null} />
               <DetailRow label="Consommation d'alcool" value={profile.drinker ? drinkerLabels[profile.drinker] : null} />

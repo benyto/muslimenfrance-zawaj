@@ -16,6 +16,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run test:web
       - run: npm run build
       # The build passing proves the code compiles, not that the artifact
       # runs — a missing runtime file only shows up when node starts it. Start

@@ -1,0 +1,2434 @@
+{
+  "countries": [
+    {
+      "code": "AF",
+      "labels": {
+        "fr": "Afghanistan",
+        "en": "Afghanistan",
+        "ar": "أفغانستان"
+      }
+    },
+    {
+      "code": "ZA",
+      "labels": {
+        "fr": "Afrique du Sud",
+        "en": "South Africa",
+        "ar": "جنوب أفريقيا"
+      }
+    },
+    {
+      "code": "AX",
+      "labels": {
+        "fr": "Åland",
+        "en": "Åland Islands",
+        "ar": "جزر آلاند"
+      }
+    },
+    {
+      "code": "AL",
+      "labels": {
+        "fr": "Albanie",
+        "en": "Albania",
+        "ar": "ألبانيا"
+      }
+    },
+    {
+      "code": "DZ",
+      "labels": {
+        "fr": "Algérie",
+        "en": "Algeria",
+        "ar": "الجزائر"
+      }
+    },
+    {
+      "code": "DE",
+      "labels": {
+        "fr": "Allemagne",
+        "en": "Germany",
+        "ar": "ألمانيا"
+      }
+    },
+    {
+      "code": "AD",
+      "labels": {
+        "fr": "Andorre",
+        "en": "Andorra",
+        "ar": "أندورا"
+      }
+    },
+    {
+      "code": "AO",
+      "labels": {
+        "fr": "Angola",
+        "en": "Angola",
+        "ar": "أنغولا"
+      }
+    },
+    {
+      "code": "AI",
+      "labels": {
+        "fr": "Anguilla",
+        "en": "Anguilla",
+        "ar": "أنغويلا"
+      }
+    },
+    {
+      "code": "AQ",
+      "labels": {
+        "fr": "Antarctique",
+        "en": "Antarctica",
+        "ar": "أنتاركتيكا"
+      }
+    },
+    {
+      "code": "AG",
+      "labels": {
+        "fr": "Antigua-et-Barbuda",
+        "en": "Antigua & Barbuda",
+        "ar": "أنتيغوا وبربودا"
+      }
+    },
+    {
+      "code": "SA",
+      "labels": {
+        "fr": "Arabie Saoudite",
+        "en": "Saudi Arabia",
+        "ar": "المملكة العربية السعودية"
+      }
+    },
+    {
+      "code": "AR",
+      "labels": {
+        "fr": "Argentine",
+        "en": "Argentina",
+        "ar": "الأرجنتين"
+      }
+    },
+    {
+      "code": "AM",
+      "labels": {
+        "fr": "Arménie",
+        "en": "Armenia",
+        "ar": "أرمينيا"
+      }
+    },
+    {
+      "code": "AW",
+      "labels": {
+        "fr": "Aruba",
+        "en": "Aruba",
+        "ar": "أروبا"
+      }
+    },
+    {
+      "code": "AU",
+      "labels": {
+        "fr": "Australie",
+        "en": "Australia",
+        "ar": "أستراليا"
+      }
+    },
+    {
+      "code": "AT",
+      "labels": {
+        "fr": "Autriche",
+        "en": "Austria",
+        "ar": "النمسا"
+      }
+    },
+    {
+      "code": "AZ",
+      "labels": {
+        "fr": "Azerbaïdjan",
+        "en": "Azerbaijan",
+        "ar": "أذربيجان"
+      }
+    },
+    {
+      "code": "BS",
+      "labels": {
+        "fr": "Bahamas",
+        "en": "Bahamas",
+        "ar": "جزر البهاما"
+      }
+    },
+    {
+      "code": "BH",
+      "labels": {
+        "fr": "Bahreïn",
+        "en": "Bahrain",
+        "ar": "البحرين"
+      }
+    },
+    {
+      "code": "BD",
+      "labels": {
+        "fr": "Bangladesh",
+        "en": "Bangladesh",
+        "ar": "بنغلاديش"
+      }
+    },
+    {
+      "code": "BB",
+      "labels": {
+        "fr": "Barbade",
+        "en": "Barbados",
+        "ar": "بربادوس"
+      }
+    },
+    {
+      "code": "BE",
+      "labels": {
+        "fr": "Belgique",
+        "en": "Belgium",
+        "ar": "بلجيكا"
+      }
+    },
+    {
+      "code": "BZ",
+      "labels": {
+        "fr": "Belize",
+        "en": "Belize",
+        "ar": "بليز"
+      }
+    },
+    {
+      "code": "BJ",
+      "labels": {
+        "fr": "Bénin",
+        "en": "Benin",
+        "ar": "بنين"
+      }
+    },
+    {
+      "code": "BM",
+      "labels": {
+        "fr": "Bermudes",
+        "en": "Bermuda",
+        "ar": "برمودا"
+      }
+    },
+    {
+      "code": "BT",
+      "labels": {
+        "fr": "Bhoutan",
+        "en": "Bhutan",
+        "ar": "بوتان"
+      }
+    },
+    {
+      "code": "BY",
+      "labels": {
+        "fr": "Biélorussie",
+        "en": "Belarus",
+        "ar": "بيلاروس"
+      }
+    },
+    {
+      "code": "BO",
+      "labels": {
+        "fr": "Bolivie",
+        "en": "Bolivia",
+        "ar": "بوليفيا"
+      }
+    },
+    {
+      "code": "BQ",
+      "labels": {
+        "fr": "Bonaire, Saint-Eustache et Saba",
+        "en": "Caribbean Netherlands",
+        "ar": "هولندا الكاريبية"
+      }
+    },
+    {
+      "code": "BA",
+      "labels": {
+        "fr": "Bosnie-Herzégovine",
+        "en": "Bosnia & Herzegovina",
+        "ar": "البوسنة والهرسك"
+      }
+    },
+    {
+      "code": "BW",
+      "labels": {
+        "fr": "Botswana",
+        "en": "Botswana",
+        "ar": "بوتسوانا"
+      }
+    },
+    {
+      "code": "BR",
+      "labels": {
+        "fr": "Brésil",
+        "en": "Brazil",
+        "ar": "البرازيل"
+      }
+    },
+    {
+      "code": "BN",
+      "labels": {
+        "fr": "Brunei Darussalam",
+        "en": "Brunei",
+        "ar": "بروناي"
+      }
+    },
+    {
+      "code": "BG",
+      "labels": {
+        "fr": "Bulgarie",
+        "en": "Bulgaria",
+        "ar": "بلغاريا"
+      }
+    },
+    {
+      "code": "BF",
+      "labels": {
+        "fr": "Burkina Faso",
+        "en": "Burkina Faso",
+        "ar": "بوركينا فاسو"
+      }
+    },
+    {
+      "code": "BI",
+      "labels": {
+        "fr": "Burundi",
+        "en": "Burundi",
+        "ar": "بوروندي"
+      }
+    },
+    {
+      "code": "KH",
+      "labels": {
+        "fr": "Cambodge",
+        "en": "Cambodia",
+        "ar": "كمبوديا"
+      }
+    },
+    {
+      "code": "CM",
+      "labels": {
+        "fr": "Cameroun",
+        "en": "Cameroon",
+        "ar": "الكاميرون"
+      }
+    },
+    {
+      "code": "CA",
+      "labels": {
+        "fr": "Canada",
+        "en": "Canada",
+        "ar": "كندا"
+      }
+    },
+    {
+      "code": "CV",
+      "labels": {
+        "fr": "Cap-Vert",
+        "en": "Cape Verde",
+        "ar": "الرأس الأخضر"
+      }
+    },
+    {
+      "code": "CL",
+      "labels": {
+        "fr": "Chili",
+        "en": "Chile",
+        "ar": "تشيلي"
+      }
+    },
+    {
+      "code": "CN",
+      "labels": {
+        "fr": "Chine",
+        "en": "China",
+        "ar": "الصين"
+      }
+    },
+    {
+      "code": "CY",
+      "labels": {
+        "fr": "Chypre",
+        "en": "Cyprus",
+        "ar": "قبرص"
+      }
+    },
+    {
+      "code": "CO",
+      "labels": {
+        "fr": "Colombie",
+        "en": "Colombia",
+        "ar": "كولومبيا"
+      }
+    },
+    {
+      "code": "KM",
+      "labels": {
+        "fr": "Comores",
+        "en": "Comoros",
+        "ar": "جزر القمر"
+      }
+    },
+    {
+      "code": "KP",
+      "labels": {
+        "fr": "Corée du Nord",
+        "en": "North Korea",
+        "ar": "كوريا الشمالية"
+      }
+    },
+    {
+      "code": "KR",
+      "labels": {
+        "fr": "Corée du Sud",
+        "en": "South Korea",
+        "ar": "كوريا الجنوبية"
+      }
+    },
+    {
+      "code": "CR",
+      "labels": {
+        "fr": "Costa Rica",
+        "en": "Costa Rica",
+        "ar": "كوستاريكا"
+      }
+    },
+    {
+      "code": "CI",
+      "labels": {
+        "fr": "Côte-d'Ivoire",
+        "en": "Côte d’Ivoire",
+        "ar": "ساحل العاج"
+      }
+    },
+    {
+      "code": "HR",
+      "labels": {
+        "fr": "Croatie",
+        "en": "Croatia",
+        "ar": "كرواتيا"
+      }
+    },
+    {
+      "code": "CU",
+      "labels": {
+        "fr": "Cuba",
+        "en": "Cuba",
+        "ar": "كوبا"
+      }
+    },
+    {
+      "code": "CW",
+      "labels": {
+        "fr": "Curaçao",
+        "en": "Curaçao",
+        "ar": "كوراساو"
+      }
+    },
+    {
+      "code": "DK",
+      "labels": {
+        "fr": "Danemark",
+        "en": "Denmark",
+        "ar": "الدانمرك"
+      }
+    },
+    {
+      "code": "DJ",
+      "labels": {
+        "fr": "Djibouti",
+        "en": "Djibouti",
+        "ar": "جيبوتي"
+      }
+    },
+    {
+      "code": "DM",
+      "labels": {
+        "fr": "Dominique",
+        "en": "Dominica",
+        "ar": "دومينيكا"
+      }
+    },
+    {
+      "code": "EG",
+      "labels": {
+        "fr": "Égypte",
+        "en": "Egypt",
+        "ar": "مصر"
+      }
+    },
+    {
+      "code": "SV",
+      "labels": {
+        "fr": "El Salvador",
+        "en": "El Salvador",
+        "ar": "السلفادور"
+      }
+    },
+    {
+      "code": "AE",
+      "labels": {
+        "fr": "Émirats Arabes Unis",
+        "en": "United Arab Emirates",
+        "ar": "الإمارات العربية المتحدة"
+      }
+    },
+    {
+      "code": "EC",
+      "labels": {
+        "fr": "Équateur",
+        "en": "Ecuador",
+        "ar": "الإكوادور"
+      }
+    },
+    {
+      "code": "ER",
+      "labels": {
+        "fr": "Érythrée",
+        "en": "Eritrea",
+        "ar": "إريتريا"
+      }
+    },
+    {
+      "code": "ES",
+      "labels": {
+        "fr": "Espagne",
+        "en": "Spain",
+        "ar": "إسبانيا"
+      }
+    },
+    {
+      "code": "EE",
+      "labels": {
+        "fr": "Estonie",
+        "en": "Estonia",
+        "ar": "إستونيا"
+      }
+    },
+    {
+      "code": "US",
+      "labels": {
+        "fr": "États-Unis d'Amérique",
+        "en": "United States",
+        "ar": "الولايات المتحدة"
+      }
+    },
+    {
+      "code": "ET",
+      "labels": {
+        "fr": "Éthiopie",
+        "en": "Ethiopia",
+        "ar": "إثيوبيا"
+      }
+    },
+    {
+      "code": "FJ",
+      "labels": {
+        "fr": "Fidji",
+        "en": "Fiji",
+        "ar": "فيجي"
+      }
+    },
+    {
+      "code": "FI",
+      "labels": {
+        "fr": "Finlande",
+        "en": "Finland",
+        "ar": "فنلندا"
+      }
+    },
+    {
+      "code": "FR",
+      "labels": {
+        "fr": "France",
+        "en": "France",
+        "ar": "فرنسا"
+      }
+    },
+    {
+      "code": "GA",
+      "labels": {
+        "fr": "Gabon",
+        "en": "Gabon",
+        "ar": "الغابون"
+      }
+    },
+    {
+      "code": "GM",
+      "labels": {
+        "fr": "Gambie",
+        "en": "Gambia",
+        "ar": "غامبيا"
+      }
+    },
+    {
+      "code": "GE",
+      "labels": {
+        "fr": "Géorgie",
+        "en": "Georgia",
+        "ar": "جورجيا"
+      }
+    },
+    {
+      "code": "GS",
+      "labels": {
+        "fr": "Géorgie du Sud-et-les Îles Sandwich du Sud",
+        "en": "South Georgia & South Sandwich Islands",
+        "ar": "جورجيا الجنوبية وجزر ساندويتش الجنوبية"
+      }
+    },
+    {
+      "code": "GH",
+      "labels": {
+        "fr": "Ghana",
+        "en": "Ghana",
+        "ar": "غانا"
+      }
+    },
+    {
+      "code": "GI",
+      "labels": {
+        "fr": "Gibraltar",
+        "en": "Gibraltar",
+        "ar": "جبل طارق"
+      }
+    },
+    {
+      "code": "GR",
+      "labels": {
+        "fr": "Grèce",
+        "en": "Greece",
+        "ar": "اليونان"
+      }
+    },
+    {
+      "code": "GD",
+      "labels": {
+        "fr": "Grenade",
+        "en": "Grenada",
+        "ar": "غرينادا"
+      }
+    },
+    {
+      "code": "GL",
+      "labels": {
+        "fr": "Groenland",
+        "en": "Greenland",
+        "ar": "غرينلاند"
+      }
+    },
+    {
+      "code": "GP",
+      "labels": {
+        "fr": "Guadeloupe",
+        "en": "Guadeloupe",
+        "ar": "غوادلوب"
+      }
+    },
+    {
+      "code": "GU",
+      "labels": {
+        "fr": "Guam",
+        "en": "Guam",
+        "ar": "غوام"
+      }
+    },
+    {
+      "code": "GT",
+      "labels": {
+        "fr": "Guatemala",
+        "en": "Guatemala",
+        "ar": "غواتيمالا"
+      }
+    },
+    {
+      "code": "GG",
+      "labels": {
+        "fr": "Guernesey",
+        "en": "Guernsey",
+        "ar": "غيرنزي"
+      }
+    },
+    {
+      "code": "GN",
+      "labels": {
+        "fr": "Guinée",
+        "en": "Guinea",
+        "ar": "غينيا"
+      }
+    },
+    {
+      "code": "GQ",
+      "labels": {
+        "fr": "Guinée équatoriale",
+        "en": "Equatorial Guinea",
+        "ar": "غينيا الاستوائية"
+      }
+    },
+    {
+      "code": "GW",
+      "labels": {
+        "fr": "Guinée-Bissau",
+        "en": "Guinea-Bissau",
+        "ar": "غينيا بيساو"
+      }
+    },
+    {
+      "code": "GY",
+      "labels": {
+        "fr": "Guyana",
+        "en": "Guyana",
+        "ar": "غيانا"
+      }
+    },
+    {
+      "code": "GF",
+      "labels": {
+        "fr": "Guyane française",
+        "en": "French Guiana",
+        "ar": "غويانا الفرنسية"
+      }
+    },
+    {
+      "code": "HT",
+      "labels": {
+        "fr": "Haïti",
+        "en": "Haiti",
+        "ar": "هايتي"
+      }
+    },
+    {
+      "code": "HN",
+      "labels": {
+        "fr": "Honduras",
+        "en": "Honduras",
+        "ar": "هندوراس"
+      }
+    },
+    {
+      "code": "HK",
+      "labels": {
+        "fr": "Hong Kong",
+        "en": "Hong Kong SAR China",
+        "ar": "هونغ كونغ الصينية (منطقة إدارية خاصة)"
+      }
+    },
+    {
+      "code": "HU",
+      "labels": {
+        "fr": "Hongrie",
+        "en": "Hungary",
+        "ar": "هنغاريا"
+      }
+    },
+    {
+      "code": "BV",
+      "labels": {
+        "fr": "Île Bouvet",
+        "en": "Bouvet Island",
+        "ar": "جزيرة بوفيه"
+      }
+    },
+    {
+      "code": "CX",
+      "labels": {
+        "fr": "Île Christmas",
+        "en": "Christmas Island",
+        "ar": "جزيرة كريسماس"
+      }
+    },
+    {
+      "code": "IM",
+      "labels": {
+        "fr": "Île de Man",
+        "en": "Isle of Man",
+        "ar": "جزيرة مان"
+      }
+    },
+    {
+      "code": "NF",
+      "labels": {
+        "fr": "Île Norfolk",
+        "en": "Norfolk Island",
+        "ar": "جزيرة نورفولك"
+      }
+    },
+    {
+      "code": "KY",
+      "labels": {
+        "fr": "Îles Caïmans",
+        "en": "Cayman Islands",
+        "ar": "جزر كايمان"
+      }
+    },
+    {
+      "code": "CC",
+      "labels": {
+        "fr": "Îles Cocos",
+        "en": "Cocos (Keeling) Islands",
+        "ar": "جزر كوكوس (كيلينغ)"
+      }
+    },
+    {
+      "code": "CK",
+      "labels": {
+        "fr": "Îles Cook",
+        "en": "Cook Islands",
+        "ar": "جزر كوك"
+      }
+    },
+    {
+      "code": "FO",
+      "labels": {
+        "fr": "Îles Féroé",
+        "en": "Faroe Islands",
+        "ar": "جزر فارو"
+      }
+    },
+    {
+      "code": "HM",
+      "labels": {
+        "fr": "Îles Heard-et-MacDonald",
+        "en": "Heard & McDonald Islands",
+        "ar": "جزيرة هيرد وجزر ماكدونالد"
+      }
+    },
+    {
+      "code": "FK",
+      "labels": {
+        "fr": "Îles Malouines",
+        "en": "Falkland Islands",
+        "ar": "جزر فوكلاند"
+      }
+    },
+    {
+      "code": "MP",
+      "labels": {
+        "fr": "Îles Mariannes du Nord",
+        "en": "Northern Mariana Islands",
+        "ar": "جزر ماريانا الشمالية"
+      }
+    },
+    {
+      "code": "MH",
+      "labels": {
+        "fr": "Îles Marshall",
+        "en": "Marshall Islands",
+        "ar": "جزر مارشال"
+      }
+    },
+    {
+      "code": "UM",
+      "labels": {
+        "fr": "Îles mineures éloignées des États-Unis",
+        "en": "U.S. Outlying Islands",
+        "ar": "جزر الولايات المتحدة النائية"
+      }
+    },
+    {
+      "code": "PN",
+      "labels": {
+        "fr": "Îles Pitcairn",
+        "en": "Pitcairn Islands",
+        "ar": "جزر بيتكيرن"
+      }
+    },
+    {
+      "code": "SB",
+      "labels": {
+        "fr": "Îles Salomon",
+        "en": "Solomon Islands",
+        "ar": "جزر سليمان"
+      }
+    },
+    {
+      "code": "TC",
+      "labels": {
+        "fr": "Îles Turques-et-Caïques",
+        "en": "Turks & Caicos Islands",
+        "ar": "جزر توركس وكايكوس"
+      }
+    },
+    {
+      "code": "VI",
+      "labels": {
+        "fr": "Îles vierges américaines",
+        "en": "U.S. Virgin Islands",
+        "ar": "جزر فيرجن الأمريكية"
+      }
+    },
+    {
+      "code": "VG",
+      "labels": {
+        "fr": "Îles vierges britanniques",
+        "en": "British Virgin Islands",
+        "ar": "جزر فيرجن البريطانية"
+      }
+    },
+    {
+      "code": "IN",
+      "labels": {
+        "fr": "Inde",
+        "en": "India",
+        "ar": "الهند"
+      }
+    },
+    {
+      "code": "ID",
+      "labels": {
+        "fr": "Indonésie",
+        "en": "Indonesia",
+        "ar": "إندونيسيا"
+      }
+    },
+    {
+      "code": "IQ",
+      "labels": {
+        "fr": "Irak",
+        "en": "Iraq",
+        "ar": "العراق"
+      }
+    },
+    {
+      "code": "IR",
+      "labels": {
+        "fr": "Iran",
+        "en": "Iran",
+        "ar": "إيران"
+      }
+    },
+    {
+      "code": "IE",
+      "labels": {
+        "fr": "Irlande",
+        "en": "Ireland",
+        "ar": "أيرلندا"
+      }
+    },
+    {
+      "code": "IS",
+      "labels": {
+        "fr": "Islande",
+        "en": "Iceland",
+        "ar": "آيسلندا"
+      }
+    },
+    {
+      "code": "IL",
+      "labels": {
+        "fr": "Israël",
+        "en": "Israel",
+        "ar": "إسرائيل"
+      }
+    },
+    {
+      "code": "IT",
+      "labels": {
+        "fr": "Italie",
+        "en": "Italy",
+        "ar": "إيطاليا"
+      }
+    },
+    {
+      "code": "JM",
+      "labels": {
+        "fr": "Jamaïque",
+        "en": "Jamaica",
+        "ar": "جامايكا"
+      }
+    },
+    {
+      "code": "JP",
+      "labels": {
+        "fr": "Japon",
+        "en": "Japan",
+        "ar": "اليابان"
+      }
+    },
+    {
+      "code": "JE",
+      "labels": {
+        "fr": "Jersey",
+        "en": "Jersey",
+        "ar": "جيرسي"
+      }
+    },
+    {
+      "code": "JO",
+      "labels": {
+        "fr": "Jordanie",
+        "en": "Jordan",
+        "ar": "الأردن"
+      }
+    },
+    {
+      "code": "KZ",
+      "labels": {
+        "fr": "Kazakhstan",
+        "en": "Kazakhstan",
+        "ar": "كازاخستان"
+      }
+    },
+    {
+      "code": "KE",
+      "labels": {
+        "fr": "Kenya",
+        "en": "Kenya",
+        "ar": "كينيا"
+      }
+    },
+    {
+      "code": "KG",
+      "labels": {
+        "fr": "Kirghizistan",
+        "en": "Kyrgyzstan",
+        "ar": "قيرغيزستان"
+      }
+    },
+    {
+      "code": "KI",
+      "labels": {
+        "fr": "Kiribati",
+        "en": "Kiribati",
+        "ar": "كيريباتي"
+      }
+    },
+    {
+      "code": "XK",
+      "labels": {
+        "fr": "Kosovo",
+        "en": "Kosovo",
+        "ar": "كوسوفو"
+      }
+    },
+    {
+      "code": "KW",
+      "labels": {
+        "fr": "Koweït",
+        "en": "Kuwait",
+        "ar": "الكويت"
+      }
+    },
+    {
+      "code": "LA",
+      "labels": {
+        "fr": "Laos",
+        "en": "Laos",
+        "ar": "لاوس"
+      }
+    },
+    {
+      "code": "LS",
+      "labels": {
+        "fr": "Lesotho",
+        "en": "Lesotho",
+        "ar": "ليسوتو"
+      }
+    },
+    {
+      "code": "LV",
+      "labels": {
+        "fr": "Lettonie",
+        "en": "Latvia",
+        "ar": "لاتفيا"
+      }
+    },
+    {
+      "code": "LB",
+      "labels": {
+        "fr": "Liban",
+        "en": "Lebanon",
+        "ar": "لبنان"
+      }
+    },
+    {
+      "code": "LR",
+      "labels": {
+        "fr": "Libéria",
+        "en": "Liberia",
+        "ar": "ليبيريا"
+      }
+    },
+    {
+      "code": "LY",
+      "labels": {
+        "fr": "Libye",
+        "en": "Libya",
+        "ar": "ليبيا"
+      }
+    },
+    {
+      "code": "LI",
+      "labels": {
+        "fr": "Liechtenstein",
+        "en": "Liechtenstein",
+        "ar": "ليختنشتاين"
+      }
+    },
+    {
+      "code": "LT",
+      "labels": {
+        "fr": "Lituanie",
+        "en": "Lithuania",
+        "ar": "ليتوانيا"
+      }
+    },
+    {
+      "code": "LU",
+      "labels": {
+        "fr": "Luxembourg",
+        "en": "Luxembourg",
+        "ar": "لوكسمبورغ"
+      }
+    },
+    {
+      "code": "MO",
+      "labels": {
+        "fr": "Macao",
+        "en": "Macao SAR China",
+        "ar": "منطقة ماكاو الإدارية الخاصة"
+      }
+    },
+    {
+      "code": "MK",
+      "labels": {
+        "fr": "Macédoine du Nord",
+        "en": "North Macedonia",
+        "ar": "مقدونيا الشمالية"
+      }
+    },
+    {
+      "code": "MG",
+      "labels": {
+        "fr": "Madagascar",
+        "en": "Madagascar",
+        "ar": "مدغشقر"
+      }
+    },
+    {
+      "code": "MY",
+      "labels": {
+        "fr": "Malaisie",
+        "en": "Malaysia",
+        "ar": "ماليزيا"
+      }
+    },
+    {
+      "code": "MW",
+      "labels": {
+        "fr": "Malawi",
+        "en": "Malawi",
+        "ar": "ملاوي"
+      }
+    },
+    {
+      "code": "MV",
+      "labels": {
+        "fr": "Maldives",
+        "en": "Maldives",
+        "ar": "جزر المالديف"
+      }
+    },
+    {
+      "code": "ML",
+      "labels": {
+        "fr": "Mali",
+        "en": "Mali",
+        "ar": "مالي"
+      }
+    },
+    {
+      "code": "MT",
+      "labels": {
+        "fr": "Malte",
+        "en": "Malta",
+        "ar": "مالطا"
+      }
+    },
+    {
+      "code": "MA",
+      "labels": {
+        "fr": "Maroc",
+        "en": "Morocco",
+        "ar": "المغرب"
+      }
+    },
+    {
+      "code": "MQ",
+      "labels": {
+        "fr": "Martinique",
+        "en": "Martinique",
+        "ar": "جزر المارتينيك"
+      }
+    },
+    {
+      "code": "MU",
+      "labels": {
+        "fr": "Maurice",
+        "en": "Mauritius",
+        "ar": "موريشيوس"
+      }
+    },
+    {
+      "code": "MR",
+      "labels": {
+        "fr": "Mauritanie",
+        "en": "Mauritania",
+        "ar": "موريتانيا"
+      }
+    },
+    {
+      "code": "YT",
+      "labels": {
+        "fr": "Mayotte",
+        "en": "Mayotte",
+        "ar": "مايوت"
+      }
+    },
+    {
+      "code": "MX",
+      "labels": {
+        "fr": "Mexique",
+        "en": "Mexico",
+        "ar": "المكسيك"
+      }
+    },
+    {
+      "code": "FM",
+      "labels": {
+        "fr": "Micronésie",
+        "en": "Micronesia",
+        "ar": "ميكرونيزيا"
+      }
+    },
+    {
+      "code": "MD",
+      "labels": {
+        "fr": "Moldavie",
+        "en": "Moldova",
+        "ar": "مولدوفا"
+      }
+    },
+    {
+      "code": "MC",
+      "labels": {
+        "fr": "Monaco",
+        "en": "Monaco",
+        "ar": "موناكو"
+      }
+    },
+    {
+      "code": "MN",
+      "labels": {
+        "fr": "Mongolie",
+        "en": "Mongolia",
+        "ar": "منغوليا"
+      }
+    },
+    {
+      "code": "ME",
+      "labels": {
+        "fr": "Monténégro",
+        "en": "Montenegro",
+        "ar": "الجبل الأسود"
+      }
+    },
+    {
+      "code": "MS",
+      "labels": {
+        "fr": "Montserrat",
+        "en": "Montserrat",
+        "ar": "مونتسرات"
+      }
+    },
+    {
+      "code": "MZ",
+      "labels": {
+        "fr": "Mozambique",
+        "en": "Mozambique",
+        "ar": "موزمبيق"
+      }
+    },
+    {
+      "code": "MM",
+      "labels": {
+        "fr": "Myanmar",
+        "en": "Myanmar (Burma)",
+        "ar": "ميانمار (بورما)"
+      }
+    },
+    {
+      "code": "NA",
+      "labels": {
+        "fr": "Namibie",
+        "en": "Namibia",
+        "ar": "ناميبيا"
+      }
+    },
+    {
+      "code": "NR",
+      "labels": {
+        "fr": "Nauru",
+        "en": "Nauru",
+        "ar": "ناورو"
+      }
+    },
+    {
+      "code": "NP",
+      "labels": {
+        "fr": "Népal",
+        "en": "Nepal",
+        "ar": "نيبال"
+      }
+    },
+    {
+      "code": "NI",
+      "labels": {
+        "fr": "Nicaragua",
+        "en": "Nicaragua",
+        "ar": "نيكاراغوا"
+      }
+    },
+    {
+      "code": "NE",
+      "labels": {
+        "fr": "Niger",
+        "en": "Niger",
+        "ar": "النيجر"
+      }
+    },
+    {
+      "code": "NG",
+      "labels": {
+        "fr": "Nigéria",
+        "en": "Nigeria",
+        "ar": "نيجيريا"
+      }
+    },
+    {
+      "code": "NU",
+      "labels": {
+        "fr": "Niué",
+        "en": "Niue",
+        "ar": "نيوي"
+      }
+    },
+    {
+      "code": "NO",
+      "labels": {
+        "fr": "Norvège",
+        "en": "Norway",
+        "ar": "النرويج"
+      }
+    },
+    {
+      "code": "NC",
+      "labels": {
+        "fr": "Nouvelle-Calédonie",
+        "en": "New Caledonia",
+        "ar": "كاليدونيا الجديدة"
+      }
+    },
+    {
+      "code": "NZ",
+      "labels": {
+        "fr": "Nouvelle-Zélande",
+        "en": "New Zealand",
+        "ar": "نيوزيلندا"
+      }
+    },
+    {
+      "code": "IO",
+      "labels": {
+        "fr": "Océan Indien Britannique",
+        "en": "British Indian Ocean Territory",
+        "ar": "الإقليم البريطاني في المحيط الهندي"
+      }
+    },
+    {
+      "code": "OM",
+      "labels": {
+        "fr": "Oman",
+        "en": "Oman",
+        "ar": "عُمان"
+      }
+    },
+    {
+      "code": "UG",
+      "labels": {
+        "fr": "Ouganda",
+        "en": "Uganda",
+        "ar": "أوغندا"
+      }
+    },
+    {
+      "code": "UZ",
+      "labels": {
+        "fr": "Ouzbékistan",
+        "en": "Uzbekistan",
+        "ar": "أوزبكستان"
+      }
+    },
+    {
+      "code": "PK",
+      "labels": {
+        "fr": "Pakistan",
+        "en": "Pakistan",
+        "ar": "باكستان"
+      }
+    },
+    {
+      "code": "PW",
+      "labels": {
+        "fr": "Palaos",
+        "en": "Palau",
+        "ar": "بالاو"
+      }
+    },
+    {
+      "code": "PS",
+      "labels": {
+        "fr": "Palestine",
+        "en": "Palestinian Territories",
+        "ar": "الأراضي الفلسطينية"
+      }
+    },
+    {
+      "code": "PA",
+      "labels": {
+        "fr": "Panama",
+        "en": "Panama",
+        "ar": "بنما"
+      }
+    },
+    {
+      "code": "PG",
+      "labels": {
+        "fr": "Papouasie-Nouvelle-Guinée",
+        "en": "Papua New Guinea",
+        "ar": "بابوا غينيا الجديدة"
+      }
+    },
+    {
+      "code": "PY",
+      "labels": {
+        "fr": "Paraguay",
+        "en": "Paraguay",
+        "ar": "باراغواي"
+      }
+    },
+    {
+      "code": "NL",
+      "labels": {
+        "fr": "Pays-Bas",
+        "en": "Netherlands",
+        "ar": "هولندا"
+      }
+    },
+    {
+      "code": "PE",
+      "labels": {
+        "fr": "Pérou",
+        "en": "Peru",
+        "ar": "بيرو"
+      }
+    },
+    {
+      "code": "PH",
+      "labels": {
+        "fr": "Philippines",
+        "en": "Philippines",
+        "ar": "الفلبين"
+      }
+    },
+    {
+      "code": "PL",
+      "labels": {
+        "fr": "Pologne",
+        "en": "Poland",
+        "ar": "بولندا"
+      }
+    },
+    {
+      "code": "PF",
+      "labels": {
+        "fr": "Polynésie française",
+        "en": "French Polynesia",
+        "ar": "بولينيزيا الفرنسية"
+      }
+    },
+    {
+      "code": "PR",
+      "labels": {
+        "fr": "Porto Rico",
+        "en": "Puerto Rico",
+        "ar": "بورتوريكو"
+      }
+    },
+    {
+      "code": "PT",
+      "labels": {
+        "fr": "Portugal",
+        "en": "Portugal",
+        "ar": "البرتغال"
+      }
+    },
+    {
+      "code": "QA",
+      "labels": {
+        "fr": "Qatar",
+        "en": "Qatar",
+        "ar": "قطر"
+      }
+    },
+    {
+      "code": "CF",
+      "labels": {
+        "fr": "République Centrafricaine",
+        "en": "Central African Republic",
+        "ar": "جمهورية أفريقيا الوسطى"
+      }
+    },
+    {
+      "code": "CD",
+      "labels": {
+        "fr": "République démocratique du Congo",
+        "en": "Congo - Kinshasa",
+        "ar": "الكونغو - كينشاسا"
+      }
+    },
+    {
+      "code": "DO",
+      "labels": {
+        "fr": "République Dominicaine",
+        "en": "Dominican Republic",
+        "ar": "جمهورية الدومينيكان"
+      }
+    },
+    {
+      "code": "CG",
+      "labels": {
+        "fr": "République du Congo",
+        "en": "Congo - Brazzaville",
+        "ar": "الكونغو - برازافيل"
+      }
+    },
+    {
+      "code": "CZ",
+      "labels": {
+        "fr": "République Tchèque",
+        "en": "Czechia",
+        "ar": "التشيك"
+      }
+    },
+    {
+      "code": "TZ",
+      "labels": {
+        "fr": "République unie de Tanzanie",
+        "en": "Tanzania",
+        "ar": "تنزانيا"
+      }
+    },
+    {
+      "code": "RE",
+      "labels": {
+        "fr": "Réunion",
+        "en": "Réunion",
+        "ar": "روينيون"
+      }
+    },
+    {
+      "code": "RO",
+      "labels": {
+        "fr": "Roumanie",
+        "en": "Romania",
+        "ar": "رومانيا"
+      }
+    },
+    {
+      "code": "SZ",
+      "labels": {
+        "fr": "Royaume d'Eswatini",
+        "en": "Eswatini",
+        "ar": "إسواتيني"
+      }
+    },
+    {
+      "code": "GB",
+      "labels": {
+        "fr": "Royaume-Uni",
+        "en": "United Kingdom",
+        "ar": "المملكة المتحدة"
+      }
+    },
+    {
+      "code": "RU",
+      "labels": {
+        "fr": "Russie",
+        "en": "Russia",
+        "ar": "روسيا"
+      }
+    },
+    {
+      "code": "RW",
+      "labels": {
+        "fr": "Rwanda",
+        "en": "Rwanda",
+        "ar": "رواندا"
+      }
+    },
+    {
+      "code": "EH",
+      "labels": {
+        "fr": "Sahara occidental",
+        "en": "Western Sahara",
+        "ar": "الصحراء الغربية"
+      }
+    },
+    {
+      "code": "BL",
+      "labels": {
+        "fr": "Saint-Barthélemy",
+        "en": "St. Barthélemy",
+        "ar": "سان بارتليمي"
+      }
+    },
+    {
+      "code": "KN",
+      "labels": {
+        "fr": "Saint-Christophe-et-Niévès",
+        "en": "St. Kitts & Nevis",
+        "ar": "سانت كيتس ونيفيس"
+      }
+    },
+    {
+      "code": "SM",
+      "labels": {
+        "fr": "Saint-Marin",
+        "en": "San Marino",
+        "ar": "سان مارينو"
+      }
+    },
+    {
+      "code": "MF",
+      "labels": {
+        "fr": "Saint-Martin (partie française)",
+        "en": "St. Martin",
+        "ar": "سان مارتن"
+      }
+    },
+    {
+      "code": "SX",
+      "labels": {
+        "fr": "Saint-Martin (partie néerlandaise)",
+        "en": "Sint Maarten",
+        "ar": "سانت مارتن"
+      }
+    },
+    {
+      "code": "PM",
+      "labels": {
+        "fr": "Saint-Pierre-et-Miquelon",
+        "en": "St. Pierre & Miquelon",
+        "ar": "سان بيير ومكويلون"
+      }
+    },
+    {
+      "code": "VA",
+      "labels": {
+        "fr": "Saint-Siège (Vatican)",
+        "en": "Vatican City",
+        "ar": "الفاتيكان"
+      }
+    },
+    {
+      "code": "VC",
+      "labels": {
+        "fr": "Saint-Vincent-et-les-Grenadines",
+        "en": "St. Vincent & Grenadines",
+        "ar": "سانت فنسنت وجزر غرينادين"
+      }
+    },
+    {
+      "code": "SH",
+      "labels": {
+        "fr": "Sainte-Hélène",
+        "en": "St. Helena",
+        "ar": "سانت هيلينا"
+      }
+    },
+    {
+      "code": "LC",
+      "labels": {
+        "fr": "Sainte-Lucie",
+        "en": "St. Lucia",
+        "ar": "سانت لوسيا"
+      }
+    },
+    {
+      "code": "WS",
+      "labels": {
+        "fr": "Samoa",
+        "en": "Samoa",
+        "ar": "ساموا"
+      }
+    },
+    {
+      "code": "AS",
+      "labels": {
+        "fr": "Samoa américaines",
+        "en": "American Samoa",
+        "ar": "ساموا الأمريكية"
+      }
+    },
+    {
+      "code": "ST",
+      "labels": {
+        "fr": "São Tomé-et-Principe",
+        "en": "São Tomé & Príncipe",
+        "ar": "ساو تومي وبرينسيبي"
+      }
+    },
+    {
+      "code": "SN",
+      "labels": {
+        "fr": "Sénégal",
+        "en": "Senegal",
+        "ar": "السنغال"
+      }
+    },
+    {
+      "code": "RS",
+      "labels": {
+        "fr": "Serbie",
+        "en": "Serbia",
+        "ar": "صربيا"
+      }
+    },
+    {
+      "code": "SC",
+      "labels": {
+        "fr": "Seychelles",
+        "en": "Seychelles",
+        "ar": "سيشل"
+      }
+    },
+    {
+      "code": "SL",
+      "labels": {
+        "fr": "Sierra Leone",
+        "en": "Sierra Leone",
+        "ar": "سيراليون"
+      }
+    },
+    {
+      "code": "SG",
+      "labels": {
+        "fr": "Singapour",
+        "en": "Singapore",
+        "ar": "سنغافورة"
+      }
+    },
+    {
+      "code": "SK",
+      "labels": {
+        "fr": "Slovaquie",
+        "en": "Slovakia",
+        "ar": "سلوفاكيا"
+      }
+    },
+    {
+      "code": "SI",
+      "labels": {
+        "fr": "Slovénie",
+        "en": "Slovenia",
+        "ar": "سلوفينيا"
+      }
+    },
+    {
+      "code": "SO",
+      "labels": {
+        "fr": "Somalie",
+        "en": "Somalia",
+        "ar": "الصومال"
+      }
+    },
+    {
+      "code": "SD",
+      "labels": {
+        "fr": "Soudan",
+        "en": "Sudan",
+        "ar": "السودان"
+      }
+    },
+    {
+      "code": "SS",
+      "labels": {
+        "fr": "Soudan du Sud",
+        "en": "South Sudan",
+        "ar": "جنوب السودان"
+      }
+    },
+    {
+      "code": "LK",
+      "labels": {
+        "fr": "Sri Lanka",
+        "en": "Sri Lanka",
+        "ar": "سريلانكا"
+      }
+    },
+    {
+      "code": "SE",
+      "labels": {
+        "fr": "Suède",
+        "en": "Sweden",
+        "ar": "السويد"
+      }
+    },
+    {
+      "code": "CH",
+      "labels": {
+        "fr": "Suisse",
+        "en": "Switzerland",
+        "ar": "سويسرا"
+      }
+    },
+    {
+      "code": "SR",
+      "labels": {
+        "fr": "Suriname",
+        "en": "Suriname",
+        "ar": "سورينام"
+      }
+    },
+    {
+      "code": "SJ",
+      "labels": {
+        "fr": "Svalbard et Île Jan Mayen",
+        "en": "Svalbard & Jan Mayen",
+        "ar": "سفالبارد وجان ماين"
+      }
+    },
+    {
+      "code": "SY",
+      "labels": {
+        "fr": "Syrie",
+        "en": "Syria",
+        "ar": "سوريا"
+      }
+    },
+    {
+      "code": "TJ",
+      "labels": {
+        "fr": "Tadjikistan",
+        "en": "Tajikistan",
+        "ar": "طاجيكستان"
+      }
+    },
+    {
+      "code": "TW",
+      "labels": {
+        "fr": "Taïwan",
+        "en": "Taiwan",
+        "ar": "تايوان"
+      }
+    },
+    {
+      "code": "TD",
+      "labels": {
+        "fr": "Tchad",
+        "en": "Chad",
+        "ar": "تشاد"
+      }
+    },
+    {
+      "code": "TF",
+      "labels": {
+        "fr": "Terres australes françaises",
+        "en": "French Southern Territories",
+        "ar": "الأقاليم الجنوبية الفرنسية"
+      }
+    },
+    {
+      "code": "TH",
+      "labels": {
+        "fr": "Thaïlande",
+        "en": "Thailand",
+        "ar": "تايلاند"
+      }
+    },
+    {
+      "code": "TL",
+      "labels": {
+        "fr": "Timor-Leste",
+        "en": "Timor-Leste",
+        "ar": "تيمور - ليشتي"
+      }
+    },
+    {
+      "code": "TG",
+      "labels": {
+        "fr": "Togo",
+        "en": "Togo",
+        "ar": "توغو"
+      }
+    },
+    {
+      "code": "TK",
+      "labels": {
+        "fr": "Tokelau",
+        "en": "Tokelau",
+        "ar": "توكيلاو"
+      }
+    },
+    {
+      "code": "TO",
+      "labels": {
+        "fr": "Tonga",
+        "en": "Tonga",
+        "ar": "تونغا"
+      }
+    },
+    {
+      "code": "TT",
+      "labels": {
+        "fr": "Trinité-et-Tobago",
+        "en": "Trinidad & Tobago",
+        "ar": "ترينيداد وتوباغو"
+      }
+    },
+    {
+      "code": "TN",
+      "labels": {
+        "fr": "Tunisie",
+        "en": "Tunisia",
+        "ar": "تونس"
+      }
+    },
+    {
+      "code": "TM",
+      "labels": {
+        "fr": "Turkménistan",
+        "en": "Turkmenistan",
+        "ar": "تركمانستان"
+      }
+    },
+    {
+      "code": "TR",
+      "labels": {
+        "fr": "Turquie",
+        "en": "Türkiye",
+        "ar": "تركيا"
+      }
+    },
+    {
+      "code": "TV",
+      "labels": {
+        "fr": "Tuvalu",
+        "en": "Tuvalu",
+        "ar": "توفالو"
+      }
+    },
+    {
+      "code": "UA",
+      "labels": {
+        "fr": "Ukraine",
+        "en": "Ukraine",
+        "ar": "أوكرانيا"
+      }
+    },
+    {
+      "code": "UY",
+      "labels": {
+        "fr": "Uruguay",
+        "en": "Uruguay",
+        "ar": "أورغواي"
+      }
+    },
+    {
+      "code": "VU",
+      "labels": {
+        "fr": "Vanuatu",
+        "en": "Vanuatu",
+        "ar": "فانواتو"
+      }
+    },
+    {
+      "code": "VE",
+      "labels": {
+        "fr": "Venezuela",
+        "en": "Venezuela",
+        "ar": "فنزويلا"
+      }
+    },
+    {
+      "code": "VN",
+      "labels": {
+        "fr": "Vietnam",
+        "en": "Vietnam",
+        "ar": "فيتنام"
+      }
+    },
+    {
+      "code": "WF",
+      "labels": {
+        "fr": "Wallis-et-Futuna",
+        "en": "Wallis & Futuna",
+        "ar": "جزر والس وفوتونا"
+      }
+    },
+    {
+      "code": "YE",
+      "labels": {
+        "fr": "Yémen",
+        "en": "Yemen",
+        "ar": "اليمن"
+      }
+    },
+    {
+      "code": "ZM",
+      "labels": {
+        "fr": "Zambie",
+        "en": "Zambia",
+        "ar": "زامبيا"
+      }
+    },
+    {
+      "code": "ZW",
+      "labels": {
+        "fr": "Zimbabwe",
+        "en": "Zimbabwe",
+        "ar": "زيمبابوي"
+      }
+    }
+  ],
+  "languages": [
+    {
+      "code": "fr",
+      "labels": {
+        "fr": "Français",
+        "en": "French",
+        "ar": "الفرنسية"
+      }
+    },
+    {
+      "code": "ar",
+      "labels": {
+        "fr": "Arabe",
+        "en": "Arabic",
+        "ar": "العربية"
+      }
+    },
+    {
+      "code": "en",
+      "labels": {
+        "fr": "Anglais",
+        "en": "English",
+        "ar": "الإنجليزية"
+      }
+    },
+    {
+      "code": "ber",
+      "labels": {
+        "fr": "Amazigh (berbère)",
+        "en": "Amazigh (berbère)",
+        "ar": "Amazigh (berbère)"
+      }
+    },
+    {
+      "code": "kab",
+      "labels": {
+        "fr": "Kabyle",
+        "en": "Kabyle",
+        "ar": "القبيلية"
+      }
+    },
+    {
+      "code": "rif",
+      "labels": {
+        "fr": "Rifain (tarifit)",
+        "en": "Riffian",
+        "ar": "Rifain (tarifit)"
+      }
+    },
+    {
+      "code": "shi",
+      "labels": {
+        "fr": "Chleuh (tachelhit)",
+        "en": "Tachelhit",
+        "ar": "تشلحيت"
+      }
+    },
+    {
+      "code": "ary",
+      "labels": {
+        "fr": "Arabe marocain (darija)",
+        "en": "Moroccan Arabic",
+        "ar": "Arabe marocain (darija)"
+      }
+    },
+    {
+      "code": "de",
+      "labels": {
+        "fr": "Allemand",
+        "en": "German",
+        "ar": "الألمانية"
+      }
+    },
+    {
+      "code": "es",
+      "labels": {
+        "fr": "Espagnol",
+        "en": "Spanish",
+        "ar": "الإسبانية"
+      }
+    },
+    {
+      "code": "it",
+      "labels": {
+        "fr": "Italien",
+        "en": "Italian",
+        "ar": "الإيطالية"
+      }
+    },
+    {
+      "code": "pt",
+      "labels": {
+        "fr": "Portugais",
+        "en": "Portuguese",
+        "ar": "البرتغالية"
+      }
+    },
+    {
+      "code": "tr",
+      "labels": {
+        "fr": "Turc",
+        "en": "Turkish",
+        "ar": "التركية"
+      }
+    },
+    {
+      "code": "nl",
+      "labels": {
+        "fr": "Néerlandais",
+        "en": "Dutch",
+        "ar": "الهولندية"
+      }
+    },
+    {
+      "code": "ur",
+      "labels": {
+        "fr": "Ourdou",
+        "en": "Urdu",
+        "ar": "الأوردية"
+      }
+    },
+    {
+      "code": "fa",
+      "labels": {
+        "fr": "Persan (farsi)",
+        "en": "Persian",
+        "ar": "الفارسية"
+      }
+    },
+    {
+      "code": "ps",
+      "labels": {
+        "fr": "Pachto",
+        "en": "Pashto",
+        "ar": "البشتو"
+      }
+    },
+    {
+      "code": "ku",
+      "labels": {
+        "fr": "Kurde",
+        "en": "Kurdish",
+        "ar": "الكردية"
+      }
+    },
+    {
+      "code": "bn",
+      "labels": {
+        "fr": "Bengali",
+        "en": "Bangla",
+        "ar": "البنغالية"
+      }
+    },
+    {
+      "code": "hi",
+      "labels": {
+        "fr": "Hindi",
+        "en": "Hindi",
+        "ar": "الهندية"
+      }
+    },
+    {
+      "code": "pa",
+      "labels": {
+        "fr": "Pendjabi",
+        "en": "Punjabi",
+        "ar": "البنجابية"
+      }
+    },
+    {
+      "code": "ta",
+      "labels": {
+        "fr": "Tamoul",
+        "en": "Tamil",
+        "ar": "التاميلية"
+      }
+    },
+    {
+      "code": "so",
+      "labels": {
+        "fr": "Somali",
+        "en": "Somali",
+        "ar": "الصومالية"
+      }
+    },
+    {
+      "code": "wo",
+      "labels": {
+        "fr": "Wolof",
+        "en": "Wolof",
+        "ar": "الولوفية"
+      }
+    },
+    {
+      "code": "ff",
+      "labels": {
+        "fr": "Peul",
+        "en": "Fula",
+        "ar": "الفولانية"
+      }
+    },
+    {
+      "code": "bm",
+      "labels": {
+        "fr": "Bambara",
+        "en": "Bambara",
+        "ar": "البامبارا"
+      }
+    },
+    {
+      "code": "snk",
+      "labels": {
+        "fr": "Soninké",
+        "en": "Soninke",
+        "ar": "السونينك"
+      }
+    },
+    {
+      "code": "ha",
+      "labels": {
+        "fr": "Haoussa",
+        "en": "Hausa",
+        "ar": "الهوسا"
+      }
+    },
+    {
+      "code": "sw",
+      "labels": {
+        "fr": "Swahili",
+        "en": "Swahili",
+        "ar": "السواحلية"
+      }
+    },
+    {
+      "code": "ln",
+      "labels": {
+        "fr": "Lingala",
+        "en": "Lingala",
+        "ar": "اللينجالا"
+      }
+    },
+    {
+      "code": "am",
+      "labels": {
+        "fr": "Amharique",
+        "en": "Amharic",
+        "ar": "الأمهرية"
+      }
+    },
+    {
+      "code": "ti",
+      "labels": {
+        "fr": "Tigrigna",
+        "en": "Tigrinya",
+        "ar": "التغرينية"
+      }
+    },
+    {
+      "code": "id",
+      "labels": {
+        "fr": "Indonésien",
+        "en": "Indonesian",
+        "ar": "الإندونيسية"
+      }
+    },
+    {
+      "code": "ms",
+      "labels": {
+        "fr": "Malais",
+        "en": "Malay",
+        "ar": "الماليزية"
+      }
+    },
+    {
+      "code": "sq",
+      "labels": {
+        "fr": "Albanais",
+        "en": "Albanian",
+        "ar": "الألبانية"
+      }
+    },
+    {
+      "code": "bs",
+      "labels": {
+        "fr": "Bosnien",
+        "en": "Bosnian",
+        "ar": "البوسنية"
+      }
+    },
+    {
+      "code": "ru",
+      "labels": {
+        "fr": "Russe",
+        "en": "Russian",
+        "ar": "الروسية"
+      }
+    },
+    {
+      "code": "uk",
+      "labels": {
+        "fr": "Ukrainien",
+        "en": "Ukrainian",
+        "ar": "الأوكرانية"
+      }
+    },
+    {
+      "code": "pl",
+      "labels": {
+        "fr": "Polonais",
+        "en": "Polish",
+        "ar": "البولندية"
+      }
+    },
+    {
+      "code": "ro",
+      "labels": {
+        "fr": "Roumain",
+        "en": "Romanian",
+        "ar": "الرومانية"
+      }
+    },
+    {
+      "code": "el",
+      "labels": {
+        "fr": "Grec",
+        "en": "Greek",
+        "ar": "اليونانية"
+      }
+    },
+    {
+      "code": "zh",
+      "labels": {
+        "fr": "Chinois (mandarin)",
+        "en": "Chinese",
+        "ar": "الصينية"
+      }
+    },
+    {
+      "code": "ja",
+      "labels": {
+        "fr": "Japonais",
+        "en": "Japanese",
+        "ar": "اليابانية"
+      }
+    },
+    {
+      "code": "ko",
+      "labels": {
+        "fr": "Coréen",
+        "en": "Korean",
+        "ar": "الكورية"
+      }
+    },
+    {
+      "code": "vi",
+      "labels": {
+        "fr": "Vietnamien",
+        "en": "Vietnamese",
+        "ar": "الفيتنامية"
+      }
+    },
+    {
+      "code": "th",
+      "labels": {
+        "fr": "Thaï",
+        "en": "Thai",
+        "ar": "التايلاندية"
+      }
+    },
+    {
+      "code": "sv",
+      "labels": {
+        "fr": "Suédois",
+        "en": "Swedish",
+        "ar": "السويدية"
+      }
+    },
+    {
+      "code": "da",
+      "labels": {
+        "fr": "Danois",
+        "en": "Danish",
+        "ar": "الدانمركية"
+      }
+    },
+    {
+      "code": "no",
+      "labels": {
+        "fr": "Norvégien",
+        "en": "Norwegian",
+        "ar": "النرويجية"
+      }
+    },
+    {
+      "code": "fi",
+      "labels": {
+        "fr": "Finnois",
+        "en": "Finnish",
+        "ar": "الفنلندية"
+      }
+    },
+    {
+      "code": "he",
+      "labels": {
+        "fr": "Hébreu",
+        "en": "Hebrew",
+        "ar": "العبرية"
+      }
+    },
+    {
+      "code": "ht",
+      "labels": {
+        "fr": "Créole haïtien",
+        "en": "Haitian Creole",
+        "ar": "الكريولية الهايتية"
+      }
+    },
+    {
+      "code": "fsl",
+      "labels": {
+        "fr": "Langue des signes française",
+        "en": "Langue des signes française",
+        "ar": "Langue des signes française"
+      }
+    }
+  ],
+  "consent": {
+    "version": "2026-11-15",
+    "text": "J’accepte que les données relatives à ma religion, à mon niveau de pratique religieuse et à mon origine ethnique, que je choisis de renseigner, soient collectées et utilisées pour mon profil de rencontre et visibles des autres membres dont le profil est validé (données sensibles au sens du RGPD). Je peux retirer ce consentement à tout moment en effaçant ces informations de mon profil ou en supprimant mon compte."
+  }
+}

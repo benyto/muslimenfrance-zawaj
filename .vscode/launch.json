@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Rencontre — iOS Simulator",
+      "type": "dart",
+      "request": "attach",
+      "cwd": "${workspaceFolder}/mobile",
+      "program": "${workspaceFolder}/mobile/lib/main.dart",
+      "deviceId": "97481368-7F9E-4F3F-BEE4-3F76B40396C3",
+      "preLaunchTask": "mobile: launch iOS simulator"
+    }
+  ]
+}

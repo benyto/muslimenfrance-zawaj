@@ -6,54 +6,18 @@ import { ProfileDetailPanel } from "~/components/profile/ProfileDetailPanel";
 import { useDiscoverProfiles, type DiscoverFilters } from "~/lib/queries/useDiscoverProfiles";
 import { Button } from "~/components/ui/button";
 import { Card, EmptyState, Skeleton } from "~/components/ui/primitives";
-
-// Filters now live in the URL rather than component state, so a filtered view
-// can be refreshed, bookmarked and shared — previously only `preview` was in
-// the URL and every filter was lost on reload.
-const FILTER_KEYS = [
-  "gender",
-  "communeInseeCode",
-  "departmentCode",
-  "regionCode",
-  "relationshipGoal",
-  "originCountryCode",
-  "minAge",
-  "maxAge",
-] as const;
-
-function parseFilters(params: URLSearchParams): DiscoverFilters {
-  const get = (k: string) => params.get(k) || undefined;
-  const num = (k: string) => (params.get(k) ? Number(params.get(k)) : undefined);
-  return {
-    gender: get("gender") as DiscoverFilters["gender"],
-    communeInseeCode: get("communeInseeCode"),
-    departmentCode: get("departmentCode"),
-    regionCode: get("regionCode"),
-    relationshipGoal: get("relationshipGoal"),
-    originCountryCode: get("originCountryCode"),
-    minAge: num("minAge"),
-    maxAge: num("maxAge"),
-  };
-}
+import { parseDiscoverFilters, writeDiscoverFilters } from "~/lib/discover-filters";
 
 export default function Discover() {
   const [searchParams, setSearchParams] = useSearchParams();
   const previewId = searchParams.get("preview");
 
-  const filters = useMemo(() => parseFilters(searchParams), [searchParams]);
+  const filters = useMemo(() => parseDiscoverFilters(searchParams), [searchParams]);
 
   const setFilters = useCallback(
     (next: DiscoverFilters) => {
       setSearchParams(
-        (prev) => {
-          const params = new URLSearchParams(prev);
-          for (const key of FILTER_KEYS) {
-            const value = next[key];
-            if (value === undefined || value === "") params.delete(key);
-            else params.set(key, String(value));
-          }
-          return params;
-        },
+        (prev) => writeDiscoverFilters(prev, next),
         { replace: true }
       );
     },

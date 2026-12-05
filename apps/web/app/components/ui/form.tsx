@@ -69,7 +69,7 @@ export function Field({
   );
 }
 
-export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
+export function Input({ className, ...props }: React.ComponentPropsWithRef<"input">) {
   return <input className={cn(controlBase, "py-2.5", className)} {...props} />;
 }
 

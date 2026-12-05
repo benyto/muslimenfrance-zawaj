@@ -623,6 +623,7 @@ export type Database = {
           moderation_status: string
           nickname: string
           occupation: string | null
+          origin_country_codes: string[]
           origin_country_code: string | null
           relationship_goal: string | null
           religion: string | null
@@ -670,6 +671,7 @@ export type Database = {
           moderation_status?: string
           nickname: string
           occupation?: string | null
+          origin_country_codes?: string[]
           origin_country_code?: string | null
           relationship_goal?: string | null
           religion?: string | null
@@ -717,6 +719,7 @@ export type Database = {
           moderation_status?: string
           nickname?: string
           occupation?: string | null
+          origin_country_codes?: string[]
           origin_country_code?: string | null
           relationship_goal?: string | null
           religion?: string | null
@@ -1122,6 +1125,7 @@ export type Database = {
           looking_for: string
           nickname: string
           occupation: string
+          origin_country_codes: string[]
           origin_country_code: string
           photo_access_status: string
           photo_keys: string[]
@@ -1143,6 +1147,10 @@ export type Database = {
       is_profile_ignored: {
         Args: { p_ignored_profile_id: string; p_ignorer_profile_id: string }
         Returns: boolean
+      }
+      normalize_profile_language: {
+        Args: { p_value: string }
+        Returns: string
       }
       prune_webhook_events: {
         Args: { p_older_than_days: number }
@@ -1198,6 +1206,7 @@ export type Database = {
           moderation_status: string
           nickname: string
           occupation: string | null
+          origin_country_codes: string[]
           origin_country_code: string | null
           relationship_goal: string | null
           religion: string | null
@@ -1229,6 +1238,8 @@ export type Database = {
           p_max_age?: number
           p_min_age?: number
           p_offset?: number
+          p_origin_country_codes?: string[]
+          p_languages_spoken?: string[]
           p_origin_country_code?: string
           p_region_code?: string
           p_relationship_goal?: string

@@ -14,6 +14,7 @@ import {
   drinkerLabels,
   wantsChildrenLabels,
   worldCountryNameByCode,
+  languageLabel,
 } from "@rencontre/shared";
 import { useProfileDetail } from "~/lib/queries/useProfileDetail";
 import { useMyProfile } from "~/lib/queries/useMyProfile";
@@ -258,12 +259,12 @@ export function ProfileDetailPanel({
         <DetailRow label="Statut professionnel" value={profile.employment_status ? employmentStatusLabels[profile.employment_status] : null} />
         <DetailRow
           label="Pays d'origine"
-          value={profile.origin_country_code ? worldCountryNameByCode[profile.origin_country_code] : null}
+          value={(profile.origin_country_codes ?? []).map((code) => worldCountryNameByCode[code] ?? code).join(", ")}
         />
         <DetailRow label="Ethnie" value={profile.ethnicity} />
         <DetailRow label="Religion" value={profile.religion ? religionLabels[profile.religion] : null} />
         <DetailRow label="Niveau de pratique" value={profile.religiosity_level ? religiosityLevelLabels[profile.religiosity_level] : null} />
-        <DetailRow label="Langues parlées" value={profile.languages_spoken?.join(", ")} />
+        <DetailRow label="Langues parlées" value={profile.languages_spoken?.map(languageLabel).join(", ")} />
         <DetailRow label="Fumeur" value={profile.smoker ? smokerLabels[profile.smoker] : null} />
         <DetailRow label="Consommation d'alcool" value={profile.drinker ? drinkerLabels[profile.drinker] : null} />
         <DetailRow label="A des enfants" value={profile.has_children === null ? null : profile.has_children ? "Oui" : "Non"} />

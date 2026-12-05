@@ -1,18 +1,10 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { supabase } from "~/lib/supabase-client";
 
-const PAGE_SIZE = 24;
+import type { DiscoverFilters } from "~/lib/discover-filters";
+export type { DiscoverFilters } from "~/lib/discover-filters";
 
-export type DiscoverFilters = {
-  gender?: "male" | "female";
-  communeInseeCode?: string;
-  departmentCode?: string;
-  regionCode?: string;
-  relationshipGoal?: string;
-  originCountryCode?: string;
-  minAge?: number;
-  maxAge?: number;
-};
+const PAGE_SIZE = 24;
 
 export function useDiscoverProfiles(filters: DiscoverFilters) {
   return useInfiniteQuery({
@@ -25,7 +17,8 @@ export function useDiscoverProfiles(filters: DiscoverFilters) {
         p_department_code: filters.departmentCode ?? undefined,
         p_region_code: filters.regionCode ?? undefined,
         p_relationship_goal: filters.relationshipGoal ?? undefined,
-        p_origin_country_code: filters.originCountryCode ?? undefined,
+        p_origin_country_codes: filters.originCountryCodes?.length ? filters.originCountryCodes : undefined,
+        p_languages_spoken: filters.languagesSpoken?.length ? filters.languagesSpoken : undefined,
         p_min_age: filters.minAge ?? undefined,
         p_max_age: filters.maxAge ?? undefined,
         p_limit: PAGE_SIZE,

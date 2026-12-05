@@ -1,4 +1,10 @@
 import { z } from "zod";
+import { worldCountryNameByCode } from "../constants/countries.js";
+import { languageNameByCode, normalizeLanguages } from "../constants/languages.js";
+
+const countryCode = z.string().trim().toUpperCase().refine((code) => Object.hasOwn(worldCountryNameByCode, code), "Pays inconnu");
+const countryCodes = z.array(countryCode).max(10).transform((codes) => [...new Set(codes)]);
+const languageCodes = z.array(z.string().refine((code) => Object.hasOwn(languageNameByCode, code), "Langue inconnue")).max(10).transform((codes) => [...new Set(codes)]);
 
 // Mirrors the client-writable columns of public.profiles.
 // moderation_status / moderated_by / moderated_at / deleted_at are never
@@ -32,7 +38,8 @@ export const profileInputSchema = z.object({
   ethnicity: z.string().trim().max(50).nullable().optional(),
   religion: z.string().trim().max(30).nullable().optional(),
   religiosityLevel: z.string().trim().max(20).nullable().optional(),
-  languagesSpoken: z.array(z.string().trim().min(1).max(30)).max(10).default([]),
+  // Legacy free text is retained; the database rejects newly introduced unknown values.
+  languagesSpoken: z.array(z.string().trim().min(1).max(30)).max(10).default([]).transform(normalizeLanguages),
 
   relationshipGoal: z.string().trim().max(30).nullable().optional(),
   smoker: z.string().trim().max(20).nullable().optional(),
@@ -41,7 +48,7 @@ export const profileInputSchema = z.object({
   wantsChildren: z.string().trim().max(20).nullable().optional(),
 
   communeInseeCode: z.string().trim().min(1).max(10).nullable().optional(),
-  originCountryCode: z.string().trim().length(2).nullable().optional(),
+  originCountryCodes: countryCodes.default([]),
 
   // Required explicit consent before religion/religiosity (GDPR Art. 9
   // special-category data) can be stored — enforced again by the
@@ -57,7 +64,8 @@ export const searchProfilesFiltersSchema = z.object({
   departmentCode: z.string().trim().min(1).max(5).optional(),
   regionCode: z.string().trim().min(1).max(5).optional(),
   relationshipGoal: z.string().max(30).optional(),
-  originCountryCode: z.string().trim().length(2).optional(),
+  originCountryCodes: countryCodes.optional(),
+  languagesSpoken: languageCodes.optional(),
   minAge: z.number().int().min(18).max(120).optional(),
   maxAge: z.number().int().min(18).max(120).optional(),
   limit: z.number().int().min(1).max(48).default(24),

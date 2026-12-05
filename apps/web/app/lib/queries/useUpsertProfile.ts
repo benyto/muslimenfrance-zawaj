@@ -33,7 +33,7 @@ function toRow(input: ProfileInput) {
     has_children: input.hasChildren ?? null,
     wants_children: input.wantsChildren ?? null,
     commune_insee_code: input.communeInseeCode ?? null,
-    origin_country_code: input.originCountryCode ?? null,
+    origin_country_codes: input.originCountryCodes,
     special_category_consent: input.specialCategoryConsent,
   };
 }

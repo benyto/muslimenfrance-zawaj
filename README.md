@@ -52,3 +52,55 @@ supabase gen types typescript --linked > packages/shared/src/types/db.ts
 See [PROJECT_STATUS.md](./PROJECT_STATUS.md) for what's built, what's
 deliberately deferred, and where to look for each piece — kept up to date
 as the project progresses rather than duplicated here.
+
+## Profile origins and languages
+
+Profiles support up to 10 origin countries (`origin_country_codes`) and up to 10
+spoken languages. New language choices use the shared catalog in
+`packages/shared/src/constants/languages.ts`: stable codes are stored and French
+labels are displayed in both profile editing and discovery filters.
+
+Apply `supabase/migrations/20261205100000_profile_origins_and_languages.sql`
+before deploying the updated API/web build. It backfills the existing country,
+normalizes recognized language names/codes, and preserves unrecognized historic
+language entries. Owners can retain or remove those entries; new arbitrary
+language values are rejected by the database. The legacy scalar origin column
+and search argument remain supported for older clients.
+
+Discovery matches **any selected country** and **any selected language**, with
+**AND between the groups**. Empty lists disable the corresponding filter.
+Selections use repeated URL parameters and survive refresh/sharing; existing
+`originCountryCode` bookmarks still work.
+
+When extending the language catalog, update the shared labels/aliases and add a
+new SQL migration updating the normalization/validation map. Run the culture
+contract tests and database integration tests so older data remains searchable.
+
+## Native mobile application
+
+The Flutter Android/iOS foundation is in [`mobile/`](mobile/README.md), with email
+OTP, French/English/Arabic localization, RTL, light/dark/system appearance,
+profile onboarding and filtered discovery on the existing backend. See the
+[mobile README](mobile/README.md) for configuration and run commands and the
+[implementation plan](mobile/FLUTTER_IMPLEMENTATION_PLAN.md) for the remaining work.
+
+## Email authentication
+
+Web and Flutter use emailed verification codes (OTP) only. Both call Supabase
+`signInWithOtp` followed by `verifyOtp` with type `email`; accounts and existing
+sessions are unchanged.
+
+Use [`supabase/templates/magic_link.html`](supabase/templates/magic_link.html)
+for the hosted **Magic Link** and **Confirm Signup** email templates. It contains
+`{{ .Token }}` and no login link. The local Supabase config already uses this file
+for both templates. Hosted templates must be updated separately from SQL
+migrations, alongside deployment of the new web login.
+
+Match `VITE_AUTH_OTP_LENGTH` / `VITE_AUTH_OTP_RESEND_SECONDS` on web and
+`OTP_LENGTH` / `OTP_RESEND_SECONDS` on mobile to the Supabase project's actual
+settings (defaults in the clients: 8 digits / 60 seconds). Server rate limits and
+expiry remain authoritative. Web no longer automatically exchanges URL tokens;
+old `/auth/verify` URLs lead to a fresh-code request with a safe internal redirect.
+
+Run `npm run test:web` for the mocked web authentication regression tests; these
+do not send email or modify hosted accounts.

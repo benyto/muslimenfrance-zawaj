@@ -34,16 +34,15 @@ const TEXT_FIELDS: (keyof ProfileRow)[] = [
   "drinker",
   "wants_children",
   "commune_insee_code",
-  "origin_country_code",
 ];
 
-// +1 each for interests, languages_spoken, has_children, and having at
+// +1 each for origin countries, interests, languages, children, and having at
 // least one photo — none of those are in TEXT_FIELDS' plain "not null/empty"
 // check (arrays and a nullable boolean need their own rule).
-const EXTRA_CRITERIA_COUNT = 4;
+const EXTRA_CRITERIA_COUNT = 5;
 
 export function computeProfileCompletion(
-  profile: Pick<ProfileRow, (typeof TEXT_FIELDS)[number] | "interests" | "languages_spoken" | "has_children"> | null | undefined,
+  profile: Pick<ProfileRow, (typeof TEXT_FIELDS)[number] | "interests" | "languages_spoken" | "origin_country_codes" | "has_children"> | null | undefined,
   photoCount: number
 ): number {
   const total = TEXT_FIELDS.length + EXTRA_CRITERIA_COUNT;
@@ -54,6 +53,7 @@ export function computeProfileCompletion(
     const value = profile[key];
     if (value !== null && value !== undefined && value !== "") filled++;
   }
+  if (profile.origin_country_codes.length > 0) filled++;
   if (profile.interests.length > 0) filled++;
   if (profile.languages_spoken.length > 0) filled++;
   if (profile.has_children !== null) filled++;

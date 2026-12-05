@@ -1,0 +1,5 @@
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"
+#include "Generated.xcconfig"
+// Build a runnable simulator binary for this host. This also avoids the
+// multi-architecture lipo verification failure with Flutter 3.38 / Xcode 27.
+ARCHS[sdk=iphonesimulator*] = $(NATIVE_ARCH_ACTUAL)

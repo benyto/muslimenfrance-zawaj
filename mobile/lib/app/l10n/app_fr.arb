@@ -1,0 +1,157 @@
+{
+  "@@locale": "fr",
+  "appName": "Rencontre",
+  "brandTagline": "Des rencontres, avec intention.",
+  "welcomeBody": "Un espace pour faire connaissance, partager vos valeurs et construire une relation sincère.",
+  "signIn": "Se connecter",
+  "emailLabel": "Adresse email",
+  "emailHint": "vous@exemple.fr",
+  "emailInvalid": "Saisissez une adresse email valide.",
+  "sendCode": "Recevoir un code",
+  "codeSentTitle": "Vérifiez votre boîte mail",
+  "codeSentBody": "Saisissez le code envoyé à {email}.",
+  "otpUsageHint": "Utilisez le dernier code reçu, une seule fois. Une nouvelle demande, même sur un autre appareil, remplace le code précédent.",
+  "@codeSentBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "codeLabel": "Code de vérification",
+  "codeInvalid": "Saisissez les {length} chiffres du code.",
+  "@codeInvalid": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "verifyCode": "Valider le code",
+  "changeEmail": "Changer d’adresse email",
+  "resendCode": "Renvoyer le code",
+  "resendIn": "Renvoyer dans {seconds} s",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "loginNotice": "En continuant, vous acceptez nos conditions d’utilisation et notre politique de confidentialité.",
+  "authUnavailable": "La connexion est momentanément indisponible. Réessayez plus tard.",
+  "errorGeneric": "Une erreur est survenue. Veuillez réessayer.",
+  "errorNetwork": "Vérifiez votre connexion et réessayez.",
+  "errorRateLimit": "Trop de tentatives. Patientez avant de réessayer.",
+  "errorExpiredCode": "Ce code est invalide ou a expiré. Demandez-en un nouveau.",
+  "errorUnauthorized": "Votre session a expiré. Reconnectez-vous.",
+  "errorPartialSave": "Une partie du profil a été enregistrée. Vérifiez vos informations et réessayez.",
+  "errorPreferenceSave": "Votre choix n’a pas pu être enregistré. Réessayez.",
+  "retry": "Réessayer",
+  "loading": "Chargement…",
+  "cancel": "Annuler",
+  "close": "Fermer",
+  "save": "Enregistrer",
+  "saved": "Profil enregistré",
+  "next": "Continuer",
+  "profileTitle": "Mon profil",
+  "createProfile": "Faisons connaissance",
+  "profileIntro": "Présentez-vous à la communauté. Vous pourrez enrichir votre profil à tout moment.",
+  "nickname": "Prénom ou pseudo",
+  "nicknameInvalid": "Choisissez un nom de 2 à 50 caractères.",
+  "gender": "Genre",
+  "male": "Homme",
+  "female": "Femme",
+  "birthdate": "Date de naissance",
+  "birthdateHint": "Vous devez avoir 18 ans ou plus.",
+  "requiredField": "Ce champ est obligatoire.",
+  "aboutYou": "À propos de moi",
+  "lookingFor": "Ce que je recherche",
+  "origins": "Pays d’origine",
+  "spokenLanguages": "Langues parlées",
+  "addOrigins": "Choisir des pays",
+  "addLanguages": "Choisir des langues",
+  "search": "Rechercher",
+  "noMatches": "Aucun résultat",
+  "selectionLimit": "Vous pouvez choisir jusqu’à {max} éléments.",
+  "@selectionLimit": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "removeSelection": "Retirer {name}",
+  "@removeSelection": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sensitiveData": "Consentement aux données sensibles",
+  "consentHint": "Le texte de référence est présenté en français. Lisez-le avant de donner votre accord.",
+  "consentAgree": "J’ai lu et j’accepte ce traitement de mes données.",
+  "consentRequired": "Votre accord explicite est nécessaire pour enregistrer le profil.",
+  "pendingTitle": "Votre profil est en cours de vérification",
+  "pendingBody": "Vous pourrez découvrir les membres après validation. Vous pouvez encore modifier votre profil.",
+  "rejectedTitle": "Votre profil doit être modifié",
+  "rejectedBody": "Vérifiez vos informations et mettez votre profil à jour.",
+  "disabledTitle": "Votre profil est désactivé",
+  "disabledBody": "La découverte est indisponible pour ce profil. Les paramètres restent accessibles.",
+  "unknownStatus": "La découverte est momentanément indisponible pour votre profil.",
+  "pendingTexts": "Vos nouveaux textes seront visibles après validation.",
+  "refresh": "Actualiser",
+  "discover": "Découvrir",
+  "discoverIntro": "Des profils, des valeurs, de nouvelles possibilités.",
+  "filters": "Filtres",
+  "filterHint": "Au moins un pays et une langue parmi vos sélections.",
+  "resetFilters": "Tout effacer",
+  "applyFilters": "Voir les profils",
+  "minAge": "Âge minimum",
+  "maxAge": "Âge maximum",
+  "ageRangeInvalid": "Choisissez des âges entre 18 et 120 ans, dans l’ordre croissant.",
+  "yearsOld": "{age} ans",
+  "@yearsOld": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "noProfiles": "Aucun profil pour le moment",
+  "noProfilesBody": "Essayez d’élargir vos filtres ou revenez un peu plus tard.",
+  "loadMore": "Voir plus de profils",
+  "profileDetails": "Profil du membre",
+  "profileUnavailable": "Ce profil n’est plus disponible.",
+  "privatePhotos": "Photos privées",
+  "noPhoto": "Photo non disponible",
+  "settings": "Paramètres",
+  "preferences": "À votre image",
+  "preferencesIntro": "Choisissez votre langue et l’apparence de l’application.",
+  "interfaceLanguage": "Langue de l’application",
+  "appearance": "Apparence",
+  "systemSetting": "Suivre le système",
+  "lightMode": "Clair",
+  "darkMode": "Sombre",
+  "account": "Mon compte",
+  "signOut": "Se déconnecter",
+  "signOutTitle": "Vous déconnecter ?",
+  "signOutBody": "Vos préférences de langue et d’apparence seront conservées sur cet appareil.",
+  "terms": "Conditions d’utilisation",
+  "privacy": "Confidentialité",
+  "legal": "Informations légales",
+  "linkUnavailable": "Impossible d’ouvrir cette page pour le moment.",
+  "unsavedTitle": "Quitter sans enregistrer ?",
+  "unsavedBody": "Vos modifications ne seront pas enregistrées.",
+  "discard": "Quitter",
+  "keepEditing": "Continuer à modifier",
+  "profileCount": "{count, plural, =0{Aucun profil} =1{1 profil} other{{count} profils}}",
+  "@profileCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

@@ -16,7 +16,8 @@
     "build": "npm run build -w apps/web && npm run build -w apps/api",
     "typecheck": "npm run typecheck -w apps/web && npm run typecheck -w apps/api",
     "lint": "eslint . --ext .ts,.tsx",
-    "test": "npm test -w @rencontre/api"
+    "test": "npm test -w @rencontre/api",
+    "test:web": "npm run test -w apps/web"
   },
   "devDependencies": {
     "concurrently": "^9",
