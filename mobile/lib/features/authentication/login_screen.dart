@@ -104,7 +104,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final available = ref.watch(authRepositoryProvider).isAvailable;
-    final config = ref.watch(configProvider);
     final sent = _sentEmail != null;
     return Scaffold(
       appBar: AppBar(
@@ -201,7 +200,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 next.copyWith(text: normalizeDigits(next.text)),
                           ),
                           FilteringTextInputFormatter.digitsOnly,
-                          LengthLimitingTextInputFormatter(config.otpLength),
+                          LengthLimitingTextInputFormatter(10),
                         ],
                         style: Theme.of(context).textTheme.headlineMedium
                             ?.copyWith(
@@ -210,11 +209,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ),
                         decoration: InputDecoration(labelText: l10n.codeLabel),
                         validator: (value) =>
-                            RegExp(
-                              '^[0-9]{${config.otpLength}}\$',
-                            ).hasMatch(value ?? '')
+                            RegExp(r'^[0-9]{6,10}$').hasMatch(value ?? '')
                             ? null
-                            : l10n.codeInvalid(config.otpLength),
+                            : l10n.codeInvalid,
                         onFieldSubmitted: (_) => _verify(),
                       ),
                     const SizedBox(height: 20),

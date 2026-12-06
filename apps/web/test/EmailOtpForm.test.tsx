@@ -30,14 +30,14 @@ describe("web email OTP", () => {
     expect(backend.request).not.toHaveBeenCalled();
   });
 
-  it("requests a code without any redirect URL, then verifies it as an email OTP", async () => {
+  it.each(["123456", "12345678", "1234567890"])("verifies the complete %s code without a redirect URL", async (token) => {
     const backend = client(); render(<EmailOtpForm auth={backend.auth} />);
     const input = await requestCode();
     expect(backend.request).toHaveBeenCalledWith({ email: "member@example.test", options: { shouldCreateUser: true } });
     expect(document.activeElement).toBe(input);
-    fireEvent.change(input, { target: { value: "12345678" } });
+    fireEvent.change(input, { target: { value: token } });
     fireEvent.click(screen.getByRole("button", { name: "Valider le code" }));
-    await waitFor(() => expect(backend.verify).toHaveBeenCalledWith({ email: "member@example.test", token: "12345678", type: "email" }));
+    await waitFor(() => expect(backend.verify).toHaveBeenCalledWith({ email: "member@example.test", token, type: "email" }));
   });
 
   it("accepts Arabic and Persian numerals from OTP keyboards", async () => {
@@ -49,12 +49,12 @@ describe("web email OTP", () => {
     await waitFor(() => expect(backend.verify).toHaveBeenCalledWith({ email: "member@example.test", token: "12345678", type: "email" }));
   });
 
-  it("supports the configured code length and blocks incomplete codes", async () => {
-    const backend = client(); render(<EmailOtpForm auth={backend.auth} codeLength={6} />);
+  it("accepts six to ten digits and blocks incomplete codes", async () => {
+    const backend = client(); render(<EmailOtpForm auth={backend.auth} />);
     const input = await requestCode();
     fireEvent.change(input, { target: { value: "12345" } });
     fireEvent.click(screen.getByRole("button", { name: "Valider le code" }));
-    expect(screen.getByText("Saisissez les 6 chiffres du code.")).toBeTruthy();
+    expect(screen.getByText("Saisissez un code de 6 à 10 chiffres.")).toBeTruthy();
     expect(backend.verify).not.toHaveBeenCalled();
     fireEvent.change(input, { target: { value: "123456" } });
     fireEvent.click(screen.getByRole("button", { name: "Valider le code" }));

@@ -6,6 +6,7 @@ import '../../core/network/app_failure.dart';
 import '../../core/widgets/catalog_picker.dart';
 import '../../core/widgets/common.dart';
 import 'profile_models.dart';
+import 'profile_attributes_form.dart';
 
 class ProfileDraftGuard {
   Future<bool> Function()? confirmLeave;
@@ -94,6 +95,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
   final _lookingFor = TextEditingController();
   final _dateText = TextEditingController();
   late final ProfileDraftGuard _guard;
+  ProfileAttributes _attributes = const ProfileAttributes();
   String? _gender;
   DateTime? _birthdate;
   List<String> _origins = [], _languages = [];
@@ -119,6 +121,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
     _nickname.text = profile?.nickname ?? '';
     _bio.text = profile?.bioPending ?? profile?.bio ?? '';
     _lookingFor.text = profile?.lookingForPending ?? profile?.lookingFor ?? '';
+    _attributes = profile?.attributes ?? const ProfileAttributes();
     _gender = profile?.gender;
     _birthdate = profile?.birthdate;
     _origins = [...?profile?.origins];
@@ -161,7 +164,16 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
   }
 
   Future<void> _save() async {
-    if (_saving || !_form.currentState!.validate()) return;
+    if (_saving) return;
+    final invalid = _form.currentState!.validateGranularly();
+    if (invalid.isNotEmpty) {
+      await Scrollable.ensureVisible(
+        invalid.first.context,
+        duration: const Duration(milliseconds: 250),
+        alignment: .2,
+      );
+      return;
+    }
     final identity = ref.read(authStateProvider).asData?.value;
     if (identity == null) return;
     setState(() {
@@ -175,6 +187,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
           .saveProfile(
             identity.id,
             ProfileEdit(
+              attributes: _attributes,
               nickname: _nickname.text,
               gender: _gender!,
               birthdate: _birthdate!,
@@ -408,6 +421,16 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
                       ),
                     ],
                   ),
+                ),
+                const SizedBox(height: 28),
+                ProfileAttributesForm(
+                  value: _attributes,
+                  commune: profile?.commune,
+                  enabled: !_saving,
+                  onChanged: (value) {
+                    _attributes = value;
+                    _changed();
+                  },
                 ),
                 const SizedBox(height: 28),
                 if (profile?.consentVersion != catalog.consentVersion) ...[

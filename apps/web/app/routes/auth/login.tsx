@@ -6,7 +6,7 @@ import { otpSettings } from "~/lib/auth/email-otp";
 import { EmailOtpForm } from "~/components/auth/EmailOtpForm";
 import { StarMark } from "~/components/ui/star";
 
-const settings = otpSettings(import.meta.env.VITE_AUTH_OTP_LENGTH, import.meta.env.VITE_AUTH_OTP_RESEND_SECONDS);
+const settings = otpSettings(import.meta.env.VITE_AUTH_OTP_RESEND_SECONDS);
 
 export default function Login() {
   const [searchParams] = useSearchParams();
@@ -30,7 +30,7 @@ export default function Login() {
         </p>
       )}
       <div className="mt-8">
-        <EmailOtpForm auth={supabase.auth} codeLength={settings.length} resendSeconds={settings.resendSeconds} />
+        <EmailOtpForm auth={supabase.auth} resendSeconds={settings.resendSeconds} />
       </div>
       <p className="mt-5 text-center text-xs text-muted">
         En continuant, vous acceptez nos{" "}

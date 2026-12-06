@@ -7,9 +7,8 @@ import {
   type EmailOtpAuth,
 } from "~/lib/auth/email-otp";
 
-export function EmailOtpForm({ auth, codeLength = 8, resendSeconds = 60 }: {
+export function EmailOtpForm({ auth, resendSeconds = 60 }: {
   auth: EmailOtpAuth;
-  codeLength?: number;
   resendSeconds?: number;
 }) {
   const [email, setEmail] = useState("");
@@ -75,15 +74,15 @@ export function EmailOtpForm({ auth, codeLength = 8, resendSeconds = 60 }: {
 
   async function verify() {
     if (inFlight.current || !sentEmail) return;
-    if (!validOtp(code, codeLength)) {
-      setErrors({ code: `Saisissez les ${codeLength} chiffres du code.` });
+    if (!validOtp(code)) {
+      setErrors({ code: "Saisissez un code de 6 à 10 chiffres." });
       return;
     }
     inFlight.current = true;
     setBusy("verify");
     setErrors({});
     try {
-      await verifyEmailOtp(auth, sentEmail, code, codeLength);
+      await verifyEmailOtp(auth, sentEmail, code);
       // useSession observes the SDK's auth event and performs the safe redirect.
       if (mounted.current) setCode("");
     } catch (error) {
@@ -112,7 +111,7 @@ export function EmailOtpForm({ auth, codeLength = 8, resendSeconds = 60 }: {
       )}
       {errors.general && <p role="alert" className="rounded-xl bg-danger-soft p-3 text-sm text-danger">{errors.general}</p>}
       {sentEmail ? (
-        <Field label="Code de vérification" error={errors.code} hint={`Code à ${codeLength} chiffres reçu par email.`}>
+        <Field label="Code de vérification" error={errors.code} hint="Code de 6 à 10 chiffres reçu par email.">
           {(props) => (
             <Input
               {...props}
@@ -124,11 +123,11 @@ export function EmailOtpForm({ auth, codeLength = 8, resendSeconds = 60 }: {
               autoCorrect="off"
               spellCheck={false}
               required
-              maxLength={codeLength}
+              maxLength={10}
               value={code}
               disabled={busy !== null}
               className="text-center font-mono text-xl tracking-[0.3em]"
-              onChange={(event) => setCode(normalizeOtpDigits(event.target.value).replace(/[^0-9]/g, "").slice(0, codeLength))}
+              onChange={(event) => setCode(normalizeOtpDigits(event.target.value).replace(/[^0-9]/g, "").slice(0, 10))}
             />
           )}
         </Field>

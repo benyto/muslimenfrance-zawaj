@@ -2,6 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/network/api_client.dart';
 import '../../core/network/app_failure.dart';
 import 'profile_models.dart';
+import '../../core/validation/input_validation.dart';
 
 abstract interface class MemberRepository {
   Future<MemberProfile?> myProfile(String userId);
@@ -15,6 +16,7 @@ abstract interface class MemberRepository {
     DiscoveryFilter filter, {
     int offset = 0,
   });
+  Future<List<Commune>> searchCommunes(String query);
   Future<ProfileDetail> profileDetail(String id);
   Future<Map<String, String>> signPhotos(
     List<String> keys, {
@@ -39,7 +41,9 @@ class SupabaseMemberRepository implements MemberRepository {
     }
     final row = await client
         .from('profiles')
-        .select()
+        .select(
+          '*,commune:communes_fr(code_insee,nom_standard,code_postal,dep_nom)',
+        )
         .eq('user_id', userId)
         .maybeSingle();
     return row == null ? null : MemberProfile.fromJson(row);
@@ -89,6 +93,19 @@ class SupabaseMemberRepository implements MemberRepository {
               DiscoveryProfile.fromJson(Map<String, dynamic>.from(row as Map)),
         )
         .toList();
+  }
+
+  @override
+  Future<List<Commune>> searchCommunes(String query) async {
+    final term = normalizeCommuneQuery(query);
+    if (term.length < 2) return [];
+    final rows = await client
+        .from('communes_fr')
+        .select('code_insee,nom_standard,code_postal,dep_nom')
+        .ilike('nom_sans_accent', '%$term%')
+        .order('population', ascending: false, nullsFirst: false)
+        .limit(20);
+    return rows.map(Commune.fromJson).toList();
   }
 
   @override

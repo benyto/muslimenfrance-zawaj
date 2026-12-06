@@ -7,7 +7,6 @@ class AppConfig {
     this.publishableKey = '',
     this.apiUrl = '',
     this.siteUrl = '',
-    this.otpLength = 8,
     this.resendSeconds = 60,
   });
 
@@ -16,7 +15,6 @@ class AppConfig {
     publishableKey: const String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY'),
     apiUrl: const String.fromEnvironment('API_URL'),
     siteUrl: const String.fromEnvironment('SITE_URL'),
-    otpLength: const int.fromEnvironment('OTP_LENGTH', defaultValue: 8),
     resendSeconds: const int.fromEnvironment(
       'OTP_RESEND_SECONDS',
       defaultValue: 60,
@@ -27,7 +25,6 @@ class AppConfig {
   final String publishableKey;
   final String apiUrl;
   final String siteUrl;
-  final int otpLength;
   final int resendSeconds;
 
   bool get isConfigured =>
@@ -36,8 +33,6 @@ class AppConfig {
       _validUrl(siteUrl) &&
       _isPublicKey(publishableKey) &&
       !supabaseUrl.contains('your-project') &&
-      otpLength >= 6 &&
-      otpLength <= 10 &&
       resendSeconds >= 1;
 
   bool _isPublicKey(String value) {

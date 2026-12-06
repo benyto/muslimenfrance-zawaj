@@ -5,14 +5,15 @@ import { normalizeOtpDigits, otpSettings, validOtp } from "../app/lib/auth/email
 
 describe("OTP settings and shared templates", () => {
   it("uses safe defaults for missing/malformed configuration", () => {
-    expect(otpSettings()).toEqual({ length: 8, resendSeconds: 60 });
-    expect(otpSettings("6x", "-1")).toEqual({ length: 8, resendSeconds: 60 });
-    expect(otpSettings("8", "90")).toEqual({ length: 8, resendSeconds: 90 });
+    expect(otpSettings()).toEqual({ resendSeconds: 60 });
+    expect(otpSettings("-1")).toEqual({ resendSeconds: 60 });
+    expect(otpSettings("90")).toEqual({ resendSeconds: 90 });
   });
   it("normalizes keyboards without accepting a malformed code", () => {
     expect(normalizeOtpDigits("١٢٣۴۵۶")).toBe("123456");
-    expect(validOtp("123456", 6)).toBe(true);
-    expect(validOtp("abc123456", 6)).toBe(false);
+    for (const length of [6, 8, 10]) expect(validOtp("1".repeat(length))).toBe(true);
+    for (const value of ["12345", "12345678901", "abc123456"]) expect(validOtp(value)).toBe(false);
+    expect(validOtp("abc123456")).toBe(false);
   });
   it("sends OTP-only content for both configured auth templates", () => {
     const template = readFileSync(resolve(process.cwd(), "../../supabase/templates/magic_link.html"), "utf8");

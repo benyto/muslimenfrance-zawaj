@@ -96,10 +96,10 @@ for the hosted **Magic Link** and **Confirm Signup** email templates. It contain
 for both templates. Hosted templates must be updated separately from SQL
 migrations, alongside deployment of the new web login.
 
-Match `VITE_AUTH_OTP_LENGTH` / `VITE_AUTH_OTP_RESEND_SECONDS` on web and
-`OTP_LENGTH` / `OTP_RESEND_SECONDS` on mobile to the Supabase project's actual
-settings (defaults in the clients: 8 digits / 60 seconds). Server rate limits and
-expiry remain authoritative. Web no longer automatically exchanges URL tokens;
+Both clients accept 6–10 digit codes and let Supabase validate the exact code.
+No client OTP length setting is needed. Match `VITE_AUTH_OTP_RESEND_SECONDS` on
+web and `OTP_RESEND_SECONDS` on mobile to the server cooldown (default: 60 seconds).
+Server rate limits and expiry remain authoritative. Web no longer automatically exchanges URL tokens;
 old `/auth/verify` URLs lead to a fresh-code request with a safe internal redirect.
 
 Run `npm run test:web` for the mocked web authentication regression tests; these

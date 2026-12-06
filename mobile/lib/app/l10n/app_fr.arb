@@ -19,14 +19,7 @@
     }
   },
   "codeLabel": "Code de vérification",
-  "codeInvalid": "Saisissez les {length} chiffres du code.",
-  "@codeInvalid": {
-    "placeholders": {
-      "length": {
-        "type": "int"
-      }
-    }
-  },
+  "codeInvalid": "Saisissez un code de 6 à 10 chiffres.",
   "verifyCode": "Valider le code",
   "changeEmail": "Changer d’adresse email",
   "resendCode": "Renvoyer le code",
@@ -148,6 +141,73 @@
   "keepEditing": "Continuer à modifier",
   "profileCount": "{count, plural, =0{Aucun profil} =1{1 profil} other{{count} profils}}",
   "@profileCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileLocation": "Ville de résidence",
+  "chooseCity": "Choisir une ville",
+  "citySearchHint": "Saisissez au moins deux lettres du nom de la ville.",
+  "clearValue": "Non renseigné",
+  "physicalDetails": "Physique",
+  "heightLabel": "Taille (cm)",
+  "weightLabel": "Poids (kg)",
+  "eyeColorLabel": "Couleur des yeux",
+  "hairColorLabel": "Couleur des cheveux",
+  "bodyTypeLabel": "Silhouette",
+  "workEducation": "Études et vie professionnelle",
+  "educationLabel": "Niveau d’études",
+  "occupationLabel": "Profession",
+  "employmentLabel": "Statut professionnel",
+  "incomeLabel": "Tranche de revenus",
+  "cultureFaith": "Culture et religion",
+  "ethnicityLabel": "Ethnie",
+  "religionLabel": "Religion",
+  "religiosityLabel": "Niveau de pratique",
+  "familyLifestyle": "Famille et mode de vie",
+  "goalLabel": "Objectif relationnel",
+  "smokerLabel": "Tabac",
+  "drinkerLabel": "Consommation d’alcool",
+  "hasChildrenLabel": "Avez-vous des enfants ?",
+  "wantsChildrenLabel": "Souhait d’enfants",
+  "yesLabel": "Oui",
+  "noLabel": "Non",
+  "interestsLabel": "Centres d’intérêt",
+  "addInterest": "Ajouter un centre d’intérêt",
+  "interestInvalid": "Saisissez de 1 à 30 caractères (20 centres d’intérêt maximum).",
+  "heightInvalid": "Saisissez un nombre entier de 100 à 250.",
+  "weightInvalid": "Saisissez un nombre entier de 30 à 300.",
+  "aboutMember": "À propos",
+  "memberLookingFor": "Sa recherche",
+  "openGallery": "Ouvrir la galerie",
+  "openPhoto": "Ouvrir la photo {index}",
+  "photoPosition": "{index} sur {total}",
+  "galleryHint": "Balayez pour parcourir. Pincez ou touchez deux fois pour zoomer.",
+  "previousPhoto": "Photo précédente",
+  "nextPhoto": "Photo suivante",
+  "zoomPhoto": "Agrandir la photo",
+  "resetPhotoZoom": "Réinitialiser le zoom",
+  "privatePhotoCount": "{count, plural, =1{1 photo privée} other{{count} photos privées}}",
+  "@openPhoto": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "@photoPosition": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@privatePhotoCount": {
     "placeholders": {
       "count": {
         "type": "int"

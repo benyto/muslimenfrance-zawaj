@@ -1,4 +1,492 @@
 {
+  "profile": {
+    "eyeColor": [
+      {
+        "code": "hazel",
+        "labels": {
+          "fr": "Noisette",
+          "en": "Hazel",
+          "ar": "عسلي"
+        }
+      },
+      {
+        "code": "blue",
+        "labels": {
+          "fr": "Bleus",
+          "en": "Blue",
+          "ar": "أزرق"
+        }
+      },
+      {
+        "code": "brown",
+        "labels": {
+          "fr": "Marrons",
+          "en": "Brown",
+          "ar": "بني"
+        }
+      },
+      {
+        "code": "green",
+        "labels": {
+          "fr": "Verts",
+          "en": "Green",
+          "ar": "أخضر"
+        }
+      },
+      {
+        "code": "gray",
+        "labels": {
+          "fr": "Gris",
+          "en": "Grey",
+          "ar": "رمادي"
+        }
+      },
+      {
+        "code": "amber",
+        "labels": {
+          "fr": "Ambrés",
+          "en": "Amber",
+          "ar": "كهرماني"
+        }
+      }
+    ],
+    "hairColor": [
+      {
+        "code": "black",
+        "labels": {
+          "fr": "Noirs",
+          "en": "Black",
+          "ar": "أسود"
+        }
+      },
+      {
+        "code": "brown",
+        "labels": {
+          "fr": "Bruns",
+          "en": "Brown",
+          "ar": "بني"
+        }
+      },
+      {
+        "code": "blonde",
+        "labels": {
+          "fr": "Blonds",
+          "en": "Blonde",
+          "ar": "أشقر"
+        }
+      },
+      {
+        "code": "red",
+        "labels": {
+          "fr": "Roux",
+          "en": "Red",
+          "ar": "أحمر"
+        }
+      },
+      {
+        "code": "gray",
+        "labels": {
+          "fr": "Gris",
+          "en": "Grey",
+          "ar": "رمادي"
+        }
+      },
+      {
+        "code": "white",
+        "labels": {
+          "fr": "Blancs",
+          "en": "White",
+          "ar": "أبيض"
+        }
+      },
+      {
+        "code": "other",
+        "labels": {
+          "fr": "Autre",
+          "en": "Other",
+          "ar": "آخر"
+        }
+      }
+    ],
+    "bodyType": [
+      {
+        "code": "slim",
+        "labels": {
+          "fr": "Mince",
+          "en": "Slim",
+          "ar": "نحيف"
+        }
+      },
+      {
+        "code": "athletic",
+        "labels": {
+          "fr": "Athlétique",
+          "en": "Athletic",
+          "ar": "رياضي"
+        }
+      },
+      {
+        "code": "curvy",
+        "labels": {
+          "fr": "Courbé",
+          "en": "Curvy",
+          "ar": "ممتلئ القوام"
+        }
+      },
+      {
+        "code": "round",
+        "labels": {
+          "fr": "Rond",
+          "en": "Round",
+          "ar": "مستدير"
+        }
+      },
+      {
+        "code": "average",
+        "labels": {
+          "fr": "Moyen",
+          "en": "Average",
+          "ar": "متوسط"
+        }
+      },
+      {
+        "code": "plus_size",
+        "labels": {
+          "fr": "Plus size",
+          "en": "Plus size",
+          "ar": "ممتلئ"
+        }
+      }
+    ],
+    "educationLevel": [
+      {
+        "code": "high_school",
+        "labels": {
+          "fr": "Baccalauréat",
+          "en": "High school",
+          "ar": "الثانوية"
+        }
+      },
+      {
+        "code": "bachelor",
+        "labels": {
+          "fr": "Licence",
+          "en": "Bachelor’s degree",
+          "ar": "الإجازة"
+        }
+      },
+      {
+        "code": "master",
+        "labels": {
+          "fr": "Master",
+          "en": "Master’s degree",
+          "ar": "الماجستير"
+        }
+      },
+      {
+        "code": "doctorate",
+        "labels": {
+          "fr": "Doctorat",
+          "en": "Doctorate",
+          "ar": "الدكتوراه"
+        }
+      },
+      {
+        "code": "other",
+        "labels": {
+          "fr": "Autre",
+          "en": "Other",
+          "ar": "آخر"
+        }
+      }
+    ],
+    "employmentStatus": [
+      {
+        "code": "student",
+        "labels": {
+          "fr": "Étudiant",
+          "en": "Student",
+          "ar": "طالب"
+        }
+      },
+      {
+        "code": "employee",
+        "labels": {
+          "fr": "Salarié",
+          "en": "Employee",
+          "ar": "موظف"
+        }
+      },
+      {
+        "code": "entrepreneur",
+        "labels": {
+          "fr": "Entrepreneur",
+          "en": "Entrepreneur",
+          "ar": "رائد أعمال"
+        }
+      },
+      {
+        "code": "unemployed",
+        "labels": {
+          "fr": "Sans emploi",
+          "en": "Unemployed",
+          "ar": "دون عمل"
+        }
+      },
+      {
+        "code": "retired",
+        "labels": {
+          "fr": "Retraité",
+          "en": "Retired",
+          "ar": "متقاعد"
+        }
+      },
+      {
+        "code": "other",
+        "labels": {
+          "fr": "Autre",
+          "en": "Other",
+          "ar": "آخر"
+        }
+      }
+    ],
+    "religion": [
+      {
+        "code": "islam",
+        "labels": {
+          "fr": "Islam",
+          "en": "Islam",
+          "ar": "الإسلام"
+        }
+      },
+      {
+        "code": "christianity",
+        "labels": {
+          "fr": "Christianisme",
+          "en": "Christianity",
+          "ar": "المسيحية"
+        }
+      },
+      {
+        "code": "judaism",
+        "labels": {
+          "fr": "Judaïsme",
+          "en": "Judaism",
+          "ar": "اليهودية"
+        }
+      },
+      {
+        "code": "buddhism",
+        "labels": {
+          "fr": "Bouddhisme",
+          "en": "Buddhism",
+          "ar": "البوذية"
+        }
+      },
+      {
+        "code": "hinduism",
+        "labels": {
+          "fr": "Hindouisme",
+          "en": "Hinduism",
+          "ar": "الهندوسية"
+        }
+      },
+      {
+        "code": "no_religion",
+        "labels": {
+          "fr": "Sans religion",
+          "en": "No religion",
+          "ar": "دون دين"
+        }
+      },
+      {
+        "code": "other",
+        "labels": {
+          "fr": "Autre",
+          "en": "Other",
+          "ar": "آخر"
+        }
+      }
+    ],
+    "religiosityLevel": [
+      {
+        "code": "practicing",
+        "labels": {
+          "fr": "Pratiquant",
+          "en": "Practising",
+          "ar": "ملتزم"
+        }
+      },
+      {
+        "code": "moderate",
+        "labels": {
+          "fr": "Modéré",
+          "en": "Moderate",
+          "ar": "معتدل"
+        }
+      },
+      {
+        "code": "non_practicing",
+        "labels": {
+          "fr": "Non pratiquant",
+          "en": "Non-practising",
+          "ar": "غير ممارس"
+        }
+      },
+      {
+        "code": "spiritual",
+        "labels": {
+          "fr": "Spirituel",
+          "en": "Spiritual",
+          "ar": "روحاني"
+        }
+      }
+    ],
+    "relationshipGoal": [
+      {
+        "code": "marriage",
+        "labels": {
+          "fr": "Mariage",
+          "en": "Marriage",
+          "ar": "الزواج"
+        }
+      },
+      {
+        "code": "serious_relationship",
+        "labels": {
+          "fr": "Relation sérieuse",
+          "en": "Serious relationship",
+          "ar": "علاقة جادة"
+        }
+      },
+      {
+        "code": "casual_relationship",
+        "labels": {
+          "fr": "Relation occasionnelle",
+          "en": "Casual relationship",
+          "ar": "علاقة عابرة"
+        }
+      },
+      {
+        "code": "friendship",
+        "labels": {
+          "fr": "Amitié",
+          "en": "Friendship",
+          "ar": "الصداقة"
+        }
+      },
+      {
+        "code": "not_sure",
+        "labels": {
+          "fr": "Pas sûr",
+          "en": "Not sure",
+          "ar": "غير متأكد"
+        }
+      }
+    ],
+    "smoker": [
+      {
+        "code": "yes",
+        "labels": {
+          "fr": "Oui",
+          "en": "Yes",
+          "ar": "نعم"
+        }
+      },
+      {
+        "code": "no",
+        "labels": {
+          "fr": "Non",
+          "en": "No",
+          "ar": "لا"
+        }
+      },
+      {
+        "code": "occasional",
+        "labels": {
+          "fr": "Occasionnel",
+          "en": "Occasionally",
+          "ar": "أحياناً"
+        }
+      },
+      {
+        "code": "former",
+        "labels": {
+          "fr": "Ancien fumeur",
+          "en": "Former smoker",
+          "ar": "مدخن سابق"
+        }
+      }
+    ],
+    "drinker": [
+      {
+        "code": "never",
+        "labels": {
+          "fr": "Jamais",
+          "en": "Never",
+          "ar": "أبداً"
+        }
+      },
+      {
+        "code": "socially",
+        "labels": {
+          "fr": "Socialement",
+          "en": "Socially",
+          "ar": "في المناسبات"
+        }
+      },
+      {
+        "code": "regularly",
+        "labels": {
+          "fr": "Régulièrement",
+          "en": "Regularly",
+          "ar": "بانتظام"
+        }
+      },
+      {
+        "code": "former",
+        "labels": {
+          "fr": "Ancien buveur",
+          "en": "Former drinker",
+          "ar": "شارب سابق"
+        }
+      }
+    ],
+    "wantsChildren": [
+      {
+        "code": "yes",
+        "labels": {
+          "fr": "Oui",
+          "en": "Yes",
+          "ar": "نعم"
+        }
+      },
+      {
+        "code": "no",
+        "labels": {
+          "fr": "Non",
+          "en": "No",
+          "ar": "لا"
+        }
+      },
+      {
+        "code": "maybe",
+        "labels": {
+          "fr": "Peut-être",
+          "en": "Maybe",
+          "ar": "ربما"
+        }
+      },
+      {
+        "code": "have_children",
+        "labels": {
+          "fr": "J'en ai déjà",
+          "en": "Already have children",
+          "ar": "لدي أطفال بالفعل"
+        }
+      }
+    ]
+  },
   "countries": [
     {
       "code": "AF",

@@ -79,6 +79,13 @@ class FakeMembers implements MemberRepository {
     ),
   ];
   ProfileEdit? saved;
+  final communeQueries = <String>[];
+  @override
+  Future<List<Commune>> searchCommunes(String query) async {
+    communeQueries.add(query);
+    return [const Commune(code: '75056', name: 'Paris', postalCode: '75001')];
+  }
+
   @override
   Future<MemberProfile?> myProfile(String userId) async {
     if (profileError != null) throw profileError!;
@@ -143,9 +150,7 @@ Future<TestHarness> pumpApp(
   final backend = members ?? FakeMembers();
   final container = ProviderContainer(
     overrides: [
-      configProvider.overrideWithValue(
-        const AppConfig(otpLength: 8, resendSeconds: 60),
-      ),
+      configProvider.overrideWithValue(const AppConfig(resendSeconds: 60)),
       preferencesRepositoryProvider.overrideWithValue(repository),
       catalogProvider.overrideWithValue(catalog),
       authRepositoryProvider.overrideWithValue(authentication),

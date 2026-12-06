@@ -1,0 +1,256 @@
+{
+  "eyeColor": {
+    "hazel": {
+      "en": "Hazel",
+      "ar": "عسلي"
+    },
+    "blue": {
+      "en": "Blue",
+      "ar": "أزرق"
+    },
+    "brown": {
+      "en": "Brown",
+      "ar": "بني"
+    },
+    "green": {
+      "en": "Green",
+      "ar": "أخضر"
+    },
+    "gray": {
+      "en": "Grey",
+      "ar": "رمادي"
+    },
+    "amber": {
+      "en": "Amber",
+      "ar": "كهرماني"
+    }
+  },
+  "hairColor": {
+    "black": {
+      "en": "Black",
+      "ar": "أسود"
+    },
+    "brown": {
+      "en": "Brown",
+      "ar": "بني"
+    },
+    "blonde": {
+      "en": "Blonde",
+      "ar": "أشقر"
+    },
+    "red": {
+      "en": "Red",
+      "ar": "أحمر"
+    },
+    "gray": {
+      "en": "Grey",
+      "ar": "رمادي"
+    },
+    "white": {
+      "en": "White",
+      "ar": "أبيض"
+    },
+    "other": {
+      "en": "Other",
+      "ar": "آخر"
+    }
+  },
+  "bodyType": {
+    "slim": {
+      "en": "Slim",
+      "ar": "نحيف"
+    },
+    "athletic": {
+      "en": "Athletic",
+      "ar": "رياضي"
+    },
+    "curvy": {
+      "en": "Curvy",
+      "ar": "ممتلئ القوام"
+    },
+    "round": {
+      "en": "Round",
+      "ar": "مستدير"
+    },
+    "average": {
+      "en": "Average",
+      "ar": "متوسط"
+    },
+    "plus_size": {
+      "en": "Plus size",
+      "ar": "ممتلئ"
+    }
+  },
+  "educationLevel": {
+    "high_school": {
+      "en": "High school",
+      "ar": "الثانوية"
+    },
+    "bachelor": {
+      "en": "Bachelor’s degree",
+      "ar": "الإجازة"
+    },
+    "master": {
+      "en": "Master’s degree",
+      "ar": "الماجستير"
+    },
+    "doctorate": {
+      "en": "Doctorate",
+      "ar": "الدكتوراه"
+    },
+    "other": {
+      "en": "Other",
+      "ar": "آخر"
+    }
+  },
+  "employmentStatus": {
+    "student": {
+      "en": "Student",
+      "ar": "طالب"
+    },
+    "employee": {
+      "en": "Employee",
+      "ar": "موظف"
+    },
+    "entrepreneur": {
+      "en": "Entrepreneur",
+      "ar": "رائد أعمال"
+    },
+    "unemployed": {
+      "en": "Unemployed",
+      "ar": "دون عمل"
+    },
+    "retired": {
+      "en": "Retired",
+      "ar": "متقاعد"
+    },
+    "other": {
+      "en": "Other",
+      "ar": "آخر"
+    }
+  },
+  "religion": {
+    "islam": {
+      "en": "Islam",
+      "ar": "الإسلام"
+    },
+    "christianity": {
+      "en": "Christianity",
+      "ar": "المسيحية"
+    },
+    "judaism": {
+      "en": "Judaism",
+      "ar": "اليهودية"
+    },
+    "buddhism": {
+      "en": "Buddhism",
+      "ar": "البوذية"
+    },
+    "hinduism": {
+      "en": "Hinduism",
+      "ar": "الهندوسية"
+    },
+    "no_religion": {
+      "en": "No religion",
+      "ar": "دون دين"
+    },
+    "other": {
+      "en": "Other",
+      "ar": "آخر"
+    }
+  },
+  "religiosityLevel": {
+    "practicing": {
+      "en": "Practising",
+      "ar": "ملتزم"
+    },
+    "moderate": {
+      "en": "Moderate",
+      "ar": "معتدل"
+    },
+    "non_practicing": {
+      "en": "Non-practising",
+      "ar": "غير ممارس"
+    },
+    "spiritual": {
+      "en": "Spiritual",
+      "ar": "روحاني"
+    }
+  },
+  "relationshipGoal": {
+    "marriage": {
+      "en": "Marriage",
+      "ar": "الزواج"
+    },
+    "serious_relationship": {
+      "en": "Serious relationship",
+      "ar": "علاقة جادة"
+    },
+    "casual_relationship": {
+      "en": "Casual relationship",
+      "ar": "علاقة عابرة"
+    },
+    "friendship": {
+      "en": "Friendship",
+      "ar": "الصداقة"
+    },
+    "not_sure": {
+      "en": "Not sure",
+      "ar": "غير متأكد"
+    }
+  },
+  "smoker": {
+    "yes": {
+      "en": "Yes",
+      "ar": "نعم"
+    },
+    "no": {
+      "en": "No",
+      "ar": "لا"
+    },
+    "occasional": {
+      "en": "Occasionally",
+      "ar": "أحياناً"
+    },
+    "former": {
+      "en": "Former smoker",
+      "ar": "مدخن سابق"
+    }
+  },
+  "drinker": {
+    "never": {
+      "en": "Never",
+      "ar": "أبداً"
+    },
+    "socially": {
+      "en": "Socially",
+      "ar": "في المناسبات"
+    },
+    "regularly": {
+      "en": "Regularly",
+      "ar": "بانتظام"
+    },
+    "former": {
+      "en": "Former drinker",
+      "ar": "شارب سابق"
+    }
+  },
+  "wantsChildren": {
+    "yes": {
+      "en": "Yes",
+      "ar": "نعم"
+    },
+    "no": {
+      "en": "No",
+      "ar": "لا"
+    },
+    "maybe": {
+      "en": "Maybe",
+      "ar": "ربما"
+    },
+    "have_children": {
+      "en": "Already have children",
+      "ar": "لدي أطفال بالفعل"
+    }
+  }
+}

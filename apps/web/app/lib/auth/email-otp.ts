@@ -5,11 +5,9 @@ export type EmailOtpAuth = Pick<SupabaseClient["auth"], "signInWithOtp" | "verif
 
 const emailSchema = z.string().trim().email("Saisissez une adresse email valide.");
 
-export function otpSettings(length?: string, resendSeconds?: string) {
-  const digits = Number(length);
+export function otpSettings(resendSeconds?: string) {
   const seconds = Number(resendSeconds);
   return {
-    length: Number.isInteger(digits) && digits >= 6 && digits <= 10 ? digits : 8,
     resendSeconds: Number.isInteger(seconds) && seconds >= 1 && seconds <= 3600 ? seconds : 60,
   };
 }
@@ -26,8 +24,8 @@ export function validateEmail(value: string): string | null {
   return result.success ? null : "Saisissez une adresse email valide.";
 }
 
-export function validOtp(value: string, length: number) {
-  return new RegExp(`^[0-9]{${length}}$`).test(normalizeOtpDigits(value).trim());
+export function validOtp(value: string) {
+  return /^[0-9]{6,10}$/.test(normalizeOtpDigits(value).trim());
 }
 
 export function otpErrorMessage(error: unknown) {
@@ -48,9 +46,9 @@ export async function requestEmailOtp(auth: EmailOtpAuth, email: string) {
   return address;
 }
 
-export async function verifyEmailOtp(auth: EmailOtpAuth, email: string, token: string, length: number) {
+export async function verifyEmailOtp(auth: EmailOtpAuth, email: string, token: string) {
   const code = normalizeOtpDigits(token).trim();
-  if (!validOtp(code, length)) throw new Error("INVALID_OTP_FORMAT");
+  if (!validOtp(code)) throw new Error("INVALID_OTP_FORMAT");
   const { data, error } = await auth.verifyOtp({ email: emailSchema.parse(email), token: code, type: "email" });
   if (error) throw error;
   if (!data.session) throw Object.assign(new Error("OTP_SESSION_MISSING"), { code: "otp_expired" });

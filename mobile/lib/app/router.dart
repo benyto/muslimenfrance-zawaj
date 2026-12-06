@@ -5,6 +5,7 @@ import '../core/widgets/common.dart';
 import '../features/authentication/login_screen.dart';
 import '../features/discovery/discovery_screen.dart';
 import '../features/profiles/profile_detail_screen.dart';
+import '../features/profiles/profile_gallery_screen.dart';
 import '../features/profiles/profile_screen.dart';
 import '../features/settings/settings_screen.dart';
 import 'providers.dart';
@@ -46,6 +47,14 @@ final routerProvider = Provider<GoRouter>((ref) {
               semanticsLabel: context.l10n.loading,
             ),
           ),
+        ),
+      ),
+      GoRoute(
+        path: '/profile/:id/photos',
+        builder: (_, state) => ProfileGalleryScreen(
+          profileId: state.pathParameters['id']!,
+          initialIndex:
+              int.tryParse(state.uri.queryParameters['index'] ?? '') ?? 0,
         ),
       ),
       ShellRoute(

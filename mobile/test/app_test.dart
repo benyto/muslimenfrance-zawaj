@@ -7,9 +7,10 @@ import 'package:rencontre/core/network/app_failure.dart';
 import 'test_support.dart';
 
 void main() {
-  testWidgets(
-    'OTP request, resend cooldown and verification lead to approved discovery',
-    (tester) async {
+  for (final code in ['123456', '12345678', '1234567890']) {
+    testWidgets('OTP request and verification submit all digits of $code', (
+      tester,
+    ) async {
       final harness = await pumpApp(tester);
       await tester.enterText(
         find.byKey(const ValueKey('email')),
@@ -22,15 +23,14 @@ void main() {
       expect(harness.auth.requests, ['alice@example.test']);
       expect(find.text('Vérifiez votre boîte mail'), findsOneWidget);
       expect(find.text('Renvoyer dans 60 s'), findsOneWidget);
-      await tester.enterText(find.byKey(const ValueKey('otp')), '١٢٣٤٥٦٧٨');
+      await tester.enterText(find.byKey(const ValueKey('otp')), code);
       await tester.ensureVisible(find.text('Valider le code'));
       await tester.tap(find.text('Valider le code'));
       await tester.pumpAndSettle();
-      expect(harness.auth.verifications, [('alice@example.test', '12345678')]);
+      expect(harness.auth.verifications, [('alice@example.test', code)]);
       expect(find.text('Yasmine'), findsOneWidget);
-    },
-  );
-
+    });
+  }
   testWidgets(
     'expired OTP keeps the member on the code form with a localized error',
     (tester) async {

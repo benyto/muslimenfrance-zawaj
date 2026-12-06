@@ -3,21 +3,34 @@
 Native Flutter application for Android and iOS, sharing the web application's
 Supabase accounts/database and Fastify API.
 
-## Available in this foundation
+## Implemented features
 
 - Email OTP request, verification, resend cooldown, expiry/error states and logout.
 - Session persistence in OS secure storage; automatic token refresh through Supabase.
 - French, English and Arabic interfaces, RTL, localized catalogs and system locale fallback.
 - Shared brand themes with Light, Dark and System modes; preferences persist locally.
 - Profile creation/editing: identity, birthdate, biography, relationship text, multiple
-  origin countries, catalog languages and versioned sensitive-data consent.
+  origins, catalog languages and versioned sensitive-data consent.
+- Complete optional profile fields: physical details, education/work, culture/faith,
+  family/lifestyle and up to 20 interests. Shared option codes have French, English
+  and Arabic labels; existing unknown values are preserved on unrelated edits.
+- City selection through debounced, accent-normalized commune search (20 results
+  per query), with stale-response protection and clearing an existing selection.
+- Member detail uses a photo-led header, readable section cards and responsive
+  fact grids for biography, family, culture, appearance and work. Empty fields and
+  sections are hidden. Photos open a full-screen gallery at the tapped index, with
+  swipe/arrow paging, a photo counter, pinch/double-tap zoom and reset/close controls.
+  The viewer reuses authorized RPC photos and signed-URL refresh, stays behind the
+  login/approval guards, and hides member navigation while open.
+- Member detail displays authorized profile attributes from the existing RPC. Optional values stay nullable, including the distinction between no children
+  and an unspecified answer. Invalid fields scroll into view when saving.
 - Approval-aware navigation, moderation states and unsaved-edit protection.
 - Paginated discovery with gender, age, origin and language filters; authorized member
   detail and batched private Storage signed URLs (10-minute expiry, refresh at 8 minutes).
 - Authenticated API verification via `/health/me`, account cache cleanup and foreground refresh.
 
-Messaging, photo upload/access management, the remaining detailed profile fields,
-favorites/ignores/reports, subscription billing, push, data export and account deletion
+Messaging, photo upload/access management, favorites/ignores/reports,
+subscription billing, push, data export and account deletion
 are still on the roadmap. Administration stays on the web. This is an internal
 foundation build, not a feature-complete store release.
 
@@ -55,9 +68,9 @@ HTTPS endpoint. Android cleartext access is enabled only in debug builds; releas
 configuration requires HTTPS. For iOS development, prefer HTTPS (no blanket ATS
 exception is installed).
 
-`OTP_LENGTH` and `OTP_RESEND_SECONDS` must match the Supabase project's actual
-settings (example: 8 digits and 60 seconds). The UI cooldown supplements the
-server's verification and rate limits.
+Both clients accept 6–10 digit codes; Supabase validates the exact code. No client
+OTP length setting is needed. Set `OTP_RESEND_SECONDS` to the server cooldown
+(default: 60 seconds). The UI cooldown supplements server rate limits.
 
 ## Enable emailed codes
 
@@ -76,8 +89,8 @@ SQL migrations do not update hosted email templates. No hosted Auth settings or
 real member accounts were modified while creating this app. Test login/signup
 with dedicated staging accounts. OTP login needs no auth deep-link registration.
 The web's old `/auth/verify` URL sends visitors to code login and does not redeem
-URL tokens. Set web `VITE_AUTH_OTP_LENGTH` / `VITE_AUTH_OTP_RESEND_SECONDS` and
-mobile `OTP_LENGTH` / `OTP_RESEND_SECONDS` to match the actual Supabase settings.
+URL tokens. Set web `VITE_AUTH_OTP_RESEND_SECONDS` and mobile `OTP_RESEND_SECONDS` to
+match the server cooldown.
 The email template currently uses French; locale-specific transactional email is
 separate server work. The original French consent text is displayed verbatim
 until reviewed translations are supplied; UI translations do not change the
@@ -86,7 +99,7 @@ recorded consent version.
 ## Development and checks
 
 ```sh
-# From repository root, after changing shared countries/languages/consent:
+# From repository root, after changing shared countries/languages/profile options/consent:
 node mobile/tool/sync_catalogs.mjs
 
 # From mobile:
@@ -103,7 +116,9 @@ flutter build ios --simulator --debug
 Generated localization sources are ignored and rebuilt by Flutter. Add UI copy to
 all three ARB files using placeholders/plural rules, not string concatenation.
 The catalog generator copies stored codes and consent verbatim and derives
-English/Arabic labels with Node's CLDR data. Changing interface language does not
+English/Arabic country/language labels with Node's CLDR data. Profile-option
+translations live in `tool/profile_option_translations.json`, keyed by the shared
+codes; generation fails when that vocabulary changes without matching translations. Changing interface language does not
 change profile languages or filters. CI checks translation coverage, catalog
 parity, formatting, analysis, tests and Android/iOS builds.
 
@@ -142,17 +157,23 @@ performs the attach after the task finishes.
 Use `--config config/other.json` for another environment. Running the launcher
 from another working directory also works; configuration paths are relative to
 `mobile/`. It does not erase simulator data or change signing accounts. The
-underlying build/install/launch flow has been verified; real hosted OTP login
-still needs a staging mailbox and the hosted email-template update.
+underlying build/install/launch flow has been verified. The user confirmed hosted
+OTP login works on both mobile and web; real-device session persistence is still
+a separate integration check.
 
 Debug simulator builds target the host architecture to avoid Xcode 27's
 multi-architecture `lipo` issue with this Flutter SDK. iOS signing is intentionally
 not tied to a developer account; choose your team in Xcode before physical-device
 installation. Android release signing is not configured for store distribution.
 
-Local verification: analysis is clean, 28 tests pass, Android APK and iOS simulator builds succeed, and native startup was visually checked in English/light and Arabic/dark.
+Local verification: analysis is clean and all 55 tests pass; the regression suite covers OTP, complete
+profile editing, city search, authorized payloads and all locale/theme combinations.
+Android APK and iOS simulator builds were verified for the foundation; the profile
+completion and full-screen gallery updates were also built for the iOS simulator. Native startup was visually
+checked previously in English/light and Arabic/dark.
 
-Widget tests use fake repositories and make no live backend calls. They verify
+Widget and repository contract tests use fake repositories/HTTP clients and make
+no live backend calls. They verify
 OTP flows, guarded navigation, identity cleanup, state preservation and narrow
 layouts with large text in both themes and all three locales. Live email delivery,
 secure-storage persistence on real devices, two-platform backend integration and
