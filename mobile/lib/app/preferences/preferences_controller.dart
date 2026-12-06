@@ -21,12 +21,29 @@ class PreferencesController extends Notifier<AppPreferences> {
       return Future.value();
     }
     return _save(
-      AppPreferences(languageCode: code, themeMode: state.themeMode),
+      AppPreferences(
+        languageCode: code,
+        themeMode: state.themeMode,
+        profileListLayout: state.profileListLayout,
+      ),
     );
   }
 
-  Future<void> setTheme(ThemeMode mode) =>
-      _save(AppPreferences(languageCode: state.languageCode, themeMode: mode));
+  Future<void> setTheme(ThemeMode mode) => _save(
+    AppPreferences(
+      languageCode: state.languageCode,
+      themeMode: mode,
+      profileListLayout: state.profileListLayout,
+    ),
+  );
+
+  Future<void> setProfileListLayout(ProfileListLayout layout) => _save(
+    AppPreferences(
+      languageCode: state.languageCode,
+      themeMode: state.themeMode,
+      profileListLayout: layout,
+    ),
+  );
 
   Future<void> _save(AppPreferences next) {
     state = next;

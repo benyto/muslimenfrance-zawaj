@@ -29,5 +29,11 @@ final profileDetailProvider = FutureProvider.autoDispose
     .family<ProfileDetail, String>((ref, id) async {
       final identity = ref.watch(authStateProvider).asData?.value;
       if (identity == null) throw StateError('Authentication required');
-      return ref.watch(memberRepositoryProvider).profileDetail(id);
+      final repository = ref.watch(memberRepositoryProvider);
+      final ownProfile = await ref.watch(myProfileProvider.future);
+      if (ownProfile?.id == id) {
+        final photos = await repository.ownPhotoKeys(id);
+        return ProfileDetail.fromOwner(ownProfile!, photos);
+      }
+      return repository.profileDetail(id);
     });

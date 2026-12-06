@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../app/providers.dart';
+import '../../app/preferences/app_preferences.dart';
+import '../../app/preferences/preferences_controller.dart';
 import '../../app/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/origin_flags.dart';
 import '../profiles/profile_models.dart';
+import '../messaging/profile_discussion.dart';
 import 'discovery_controller.dart';
 import 'discovery_filters_sheet.dart';
 
@@ -42,6 +46,9 @@ class DiscoveryScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final result = ref.watch(discoveryProvider);
     final filter = ref.watch(discoveryFilterProvider);
+    final layout = ref.watch(
+      preferencesProvider.select((value) => value.profileListLayout),
+    );
     final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(
@@ -93,34 +100,46 @@ class DiscoveryScreen extends ConsumerWidget {
                           style: TextStyle(color: context.appColors.muted),
                         ),
                         const SizedBox(height: 24),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: OutlinedButton.icon(
+                                icon: const Icon(Icons.tune),
+                                label: Text(
+                                  filter.count == 0
+                                      ? l10n.filters
+                                      : '${l10n.filters} (${filter.count})',
+                                ),
+                                onPressed: () async {
+                                  final next =
+                                      await showModalBottomSheet<
+                                        DiscoveryFilter
+                                      >(
+                                        context: context,
+                                        isScrollControlled: true,
+                                        useSafeArea: true,
+                                        builder: (_) => DiscoveryFiltersSheet(
+                                          filter: filter,
+                                        ),
+                                      );
+                                  if (next != null && context.mounted) {
+                                    ref
+                                        .read(discoveryFilterProvider.notifier)
+                                        .update(next);
+                                  }
+                                },
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            const _ProfileLayoutSwitch(),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
                         Wrap(
                           spacing: 12,
                           runSpacing: 8,
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
-                            OutlinedButton.icon(
-                              icon: const Icon(Icons.tune),
-                              label: Text(
-                                filter.count == 0
-                                    ? l10n.filters
-                                    : '${l10n.filters} (${filter.count})',
-                              ),
-                              onPressed: () async {
-                                final next =
-                                    await showModalBottomSheet<DiscoveryFilter>(
-                                      context: context,
-                                      isScrollControlled: true,
-                                      useSafeArea: true,
-                                      builder: (_) =>
-                                          DiscoveryFiltersSheet(filter: filter),
-                                    );
-                                if (next != null && context.mounted) {
-                                  ref
-                                      .read(discoveryFilterProvider.notifier)
-                                      .update(next);
-                                }
-                              },
-                            ),
                             Text(l10n.profileCount(page.items.length)),
                             if (filter.count > 0)
                               TextButton(
@@ -131,6 +150,7 @@ class DiscoveryScreen extends ConsumerWidget {
                               ),
                           ],
                         ),
+                        const SizedBox(height: 16),
                         if (filter.origins.isNotEmpty ||
                             filter.languages.isNotEmpty)
                           Wrap(
@@ -181,12 +201,34 @@ class DiscoveryScreen extends ConsumerWidget {
                       ),
                     ),
                   )
+                else if (layout == ProfileListLayout.rows)
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    sliver: SliverList.builder(
+                      itemCount: page.items.length,
+                      itemBuilder: (context, index) {
+                        final profile = page.items[index];
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: _ProfileRow(
+                            profile: profile,
+                            url: urls['${profile.photoKey}/thumb.webp'],
+                          ),
+                        );
+                      },
+                    ),
+                  )
                 else
                   SliverPadding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     sliver: SliverLayoutBuilder(
                       builder: (context, constraints) {
-                        final columns = constraints.crossAxisExtent >= 900
+                        final largeText =
+                            MediaQuery.textScalerOf(context).scale(16) >= 24;
+                        final columns =
+                            largeText && constraints.crossAxisExtent < 600
+                            ? 1
+                            : constraints.crossAxisExtent >= 900
                             ? 4
                             : constraints.crossAxisExtent >= 600
                             ? 3
@@ -212,7 +254,7 @@ class DiscoveryScreen extends ConsumerWidget {
                                 crossAxisCount: columns,
                                 crossAxisSpacing: 12,
                                 mainAxisSpacing: 16,
-                                mainAxisExtent: width * 1.15 + 110 * scale,
+                                mainAxisExtent: width * 1.15 + 110 * scale + 56,
                               ),
                         );
                       },
@@ -256,6 +298,7 @@ class _ProfileCard extends StatelessWidget {
   final String? url;
   @override
   Widget build(BuildContext context) => Card(
+    key: ValueKey('profile-card-${profile.id}'),
     clipBehavior: Clip.antiAlias,
     child: InkWell(
       onTap: () => context.push('/profile/${profile.id}'),
@@ -263,7 +306,10 @@ class _ProfileCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(
-            child: MemberPhoto(url: url, label: profile.nickname),
+            child: PhotoWithOrigins(
+              origins: profile.origins,
+              child: MemberPhoto(url: url, label: profile.nickname),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.all(14),
@@ -289,10 +335,120 @@ class _ProfileCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(color: context.appColors.muted),
                   ),
+                ProfileDiscussion(profileId: profile.id),
               ],
             ),
           ),
         ],
+      ),
+    ),
+  );
+}
+
+class _ProfileLayoutSwitch extends ConsumerWidget {
+  const _ProfileLayoutSwitch();
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selected = ref.watch(
+      preferencesProvider.select((value) => value.profileListLayout),
+    );
+    final l10n = context.l10n;
+    return Semantics(
+      label: l10n.profileLayout,
+      child: SegmentedButton<ProfileListLayout>(
+        key: const ValueKey('profile-layout-switch'),
+        showSelectedIcon: false,
+        segments: [
+          ButtonSegment(
+            value: ProfileListLayout.cards,
+            icon: const Icon(Icons.grid_view_rounded),
+            tooltip: l10n.cardsView,
+          ),
+          ButtonSegment(
+            value: ProfileListLayout.rows,
+            icon: const Icon(Icons.view_list_rounded),
+            tooltip: l10n.rowsView,
+          ),
+        ],
+        selected: {selected},
+        onSelectionChanged: (values) async {
+          if (values.single == selected) return;
+          try {
+            await ref
+                .read(preferencesProvider.notifier)
+                .setProfileListLayout(values.single);
+          } catch (_) {
+            if (context.mounted) {
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(l10n.errorPreferenceSave)));
+            }
+          }
+        },
+      ),
+    );
+  }
+}
+
+class _ProfileRow extends StatelessWidget {
+  const _ProfileRow({required this.profile, this.url});
+  final DiscoveryProfile profile;
+  final String? url;
+  @override
+  Widget build(BuildContext context) => Card(
+    key: ValueKey('profile-row-${profile.id}'),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: () => context.push('/profile/${profile.id}'),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: SizedBox(
+                    width: 76,
+                    height: 96,
+                    child: PhotoWithOrigins(
+                      origins: profile.origins,
+                      compact: true,
+                      child: MemberPhoto(url: url, label: profile.nickname),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        profile.nickname,
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(context.l10n.yearsOld(profile.age)),
+                      if (profile.city?.isNotEmpty == true) ...[
+                        const SizedBox(height: 5),
+                        Text(
+                          profile.city!,
+                          style: TextStyle(color: context.appColors.muted),
+                        ),
+                      ],
+                      const SizedBox(height: 4),
+                      ProfileDiscussion(profileId: profile.id),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     ),
   );

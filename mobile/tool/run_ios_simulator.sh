@@ -82,10 +82,43 @@ cd "$mobile_dir"
 # -destination invocation rejects otherwise available simulator devices.
 "$flutter_bin" build ios --simulator --debug --no-pub --dart-define-from-file="$config_file"
 xcrun simctl install "$device_id" "$mobile_dir/build/ios/iphonesimulator/Runner.app"
-xcrun simctl launch --terminate-running-process "$device_id" fr.muslimenfrance.rencontre
+# Capture the URL directly: simulator mDNS discovery can miss an app that
+# starts before flutter attach (the VS Code prelaunch-task flow).
+service_info="$mobile_dir/.dart_tool/ios-vm-service.json"
+rm -f "$service_info"
+launch_result="$(xcrun simctl launch --terminate-running-process "$device_id" fr.muslimenfrance.rencontre)"
+echo "$launch_result"
+app_pid="${launch_result##*: }"
+python3 - "$service_info" "$device_id" "$app_pid" <<'PYTHON'
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+output = Path(sys.argv[1])
+device_id, app_pid = sys.argv[2:]
+if not app_pid.isdigit():
+    sys.exit("Could not determine the launched app PID.")
+deadline = time.monotonic() + 30
+while time.monotonic() < deadline:
+    logs = subprocess.run(
+        ["xcrun", "simctl", "spawn", device_id, "log", "show", "--last", "2m",
+         "--style", "compact", "--predicate", f"processIdentifier == {app_pid}"],
+        capture_output=True, text=True, timeout=10,
+    )
+    match = re.search(r"The Dart VM service is listening on (http://[^\s]+)", logs.stdout)
+    if match:
+        output.write_text(json.dumps({"uri": match.group(1)}))
+        sys.exit(0)
+    time.sleep(1)
+sys.exit("No Dart VM service URL after 30 seconds. Check the simulator app logs and relaunch the app.")
+PYTHON
 echo "Rencontre is running on $device_name."
 echo "Select $device_name in Device Hub / Simulator to view the app."
 
 if [[ "$attach" == true ]]; then
-  exec "$flutter_bin" attach -d "$device_id"
+  service_uri="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["uri"])' "$service_info")"
+  exec "$flutter_bin" attach -d "$device_id" --debug-url "$service_uri"
 fi

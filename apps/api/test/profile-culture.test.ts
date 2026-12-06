@@ -31,6 +31,12 @@ describe("multiple profile origins and language discovery", () => {
     assert.deepEqual(data[0].languages_spoken, ["fr", "ar", "Langue familiale"]);
   });
 
+  it("includes all origin countries in the authorized discovery projection", async () => {
+    const { data, error } = await viewer.client.rpc("search_profiles", { p_origin_country_codes: ["FR"] });
+    assert.ifError(error);
+    assert.deepEqual(data.find((row: { id: string }) => row.id === author.profileId)?.origin_country_codes, ["MA", "FR"]);
+  });
+
   it("matches any origin and any language, and combines groups with AND", async () => {
     const origins = await search({ p_origin_country_codes: ["FR", "DZ"] });
     assert.ok(origins.includes(author.profileId));

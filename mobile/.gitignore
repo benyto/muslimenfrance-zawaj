@@ -52,3 +52,6 @@ android/key.properties
 *.keystore
 untranslated_messages.json
 lib/app/l10n/generated/
+
+# Kotlin compiler cache
+/android/.kotlin/

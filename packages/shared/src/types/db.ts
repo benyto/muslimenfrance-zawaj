@@ -1066,6 +1066,7 @@ export type Database = {
           other_nickname: string
           other_photo_key: string
           other_profile_id: string
+          message_count: number
           unread_count: number
         }[]
       }
@@ -1252,6 +1253,7 @@ export type Database = {
           id: string
           nickname: string
           primary_photo_key: string
+          origin_country_codes: string[]
           relationship_goal: string
           religion: string
         }[]

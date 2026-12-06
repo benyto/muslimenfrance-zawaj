@@ -1,4 +1,49 @@
 {
+  "discussion": "Discussion",
+  "startDiscussion": "Commencer une discussion",
+  "resumeDiscussion": "Reprendre la discussion",
+  "discussionMessageCount": "{count, plural, =0{0 messages} =1{1 message} other{{count} messages}}",
+  "discussionNewCount": "{count, plural, =0{0 nouveaux} =1{1 nouveau} other{{count} nouveaux}}",
+  "@discussionMessageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@discussionNewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "messages": "Messages",
+  "noConversations": "Aucune conversation",
+  "noConversationsBody": "Découvrez les profils et envoyez un premier message.",
+  "noMessages": "Commencez la conversation avec un premier message.",
+  "messagePlaceholder": "Votre message",
+  "sendMessage": "Envoyer un message",
+  "sendingMessage": "Envoi du message…",
+  "olderMessages": "Messages précédents",
+  "newMessages": "Nouveaux messages",
+  "messageRead": "Lu",
+  "messageSent": "Envoyé",
+  "messageSubscriptionRequired": "Un abonnement actif est requis pour envoyer des messages.",
+  "messageForbidden": "Votre profil doit être validé avant d’envoyer des messages.",
+  "messageInvalid": "Saisissez un message de 1 à 1 000 caractères.",
+  "messageDeliveryHint": "Si vous venez d’envoyer un message, vérifiez la conversation avant de réessayer pour éviter un doublon.",
+  "unreadMessages": "{count} messages non lus",
+  "@unreadMessages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "editPhotos": "Modifier les photos",
   "@@locale": "fr",
   "appName": "Rencontre",
   "brandTagline": "Des rencontres, avec intention.",
@@ -208,6 +253,44 @@
     }
   },
   "@privatePhotoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileLayout": "Affichage des profils",
+  "cardsView": "Cartes",
+  "rowsView": "Liste",
+  "editProfile": "Modifier mon profil",
+  "profileCompletion": "Profil complété à {percent} %",
+  "@profileCompletion": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "myPhotos": "Mes photos",
+  "photoEditingHint": "Les photos sont enregistrées immédiatement. Les nouvelles photos sont privées et soumises à validation. JPEG, PNG ou WebP, 12 Mo maximum.",
+  "photoCount": "{count} / 10 photos",
+  "addPhoto": "Ajouter la photo",
+  "photoLibrary": "Photothèque",
+  "photoCamera": "Appareil photo",
+  "deletePhoto": "Supprimer la photo",
+  "deletePhotoBody": "Cette photo sera supprimée de votre profil.",
+  "photoPrivate": "Privée",
+  "photoPublic": "Publique",
+  "photoApproved": "Validée",
+  "photoPending": "En cours de validation",
+  "photoRejected": "Refusée",
+  "photoTooLarge": "Cette photo dépasse la limite de 12 Mo.",
+  "photoInvalid": "Image invalide. Choisissez une photo JPEG, PNG ou WebP.",
+  "photoLimit": "Vous pouvez ajouter 10 photos maximum.",
+  "photoPermission": "Autorisez l’accès à l’appareil photo ou aux photos dans les réglages de votre téléphone.",
+  "recoveredPhotoTitle": "Photo récupérée",
+  "recoveredPhotoBody": "Une photo a été récupérée après l’interruption de la sélection. Voulez-vous l’ajouter à ce profil ?",
+  "@photoCount": {
     "placeholders": {
       "count": {
         "type": "int"

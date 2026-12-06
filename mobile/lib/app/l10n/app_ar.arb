@@ -1,4 +1,49 @@
 {
+  "discussion": "محادثة",
+  "startDiscussion": "بدء محادثة",
+  "resumeDiscussion": "متابعة المحادثة",
+  "discussionMessageCount": "{count} رسالة",
+  "discussionNewCount": "{count} جديدة",
+  "@discussionMessageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@discussionNewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "messages": "الرسائل",
+  "noConversations": "لا توجد محادثات بعد",
+  "noConversationsBody": "اكتشف الملفات الشخصية وأرسل رسالتك الأولى.",
+  "noMessages": "ابدأ المحادثة برسالتك الأولى.",
+  "messagePlaceholder": "رسالتك",
+  "sendMessage": "إرسال رسالة",
+  "sendingMessage": "جارٍ إرسال الرسالة…",
+  "olderMessages": "الرسائل السابقة",
+  "newMessages": "رسائل جديدة",
+  "messageRead": "مقروءة",
+  "messageSent": "تم الإرسال",
+  "messageSubscriptionRequired": "يلزم اشتراك نشط لإرسال الرسائل.",
+  "messageForbidden": "يجب الموافقة على ملفك الشخصي قبل إرسال الرسائل.",
+  "messageInvalid": "أدخل رسالة بين حرف واحد و١٠٠٠ حرف.",
+  "messageDeliveryHint": "إذا أرسلت رسالة للتو، فتحقق من المحادثة قبل المحاولة مجددًا لتجنب التكرار.",
+  "unreadMessages": "{count} رسائل غير مقروءة",
+  "@unreadMessages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "editPhotos": "تعديل الصور",
   "@@locale": "ar",
   "appName": "لقاء",
   "brandTagline": "تعارف بهدف واضح.",
@@ -147,5 +192,29 @@
   "nextPhoto": "الصورة التالية",
   "zoomPhoto": "تكبير الصورة",
   "resetPhotoZoom": "إعادة ضبط التكبير",
-  "privatePhotoCount": "{count, plural, =1{صورة خاصة واحدة} other{{count} صور خاصة}}"
+  "privatePhotoCount": "{count, plural, =1{صورة خاصة واحدة} other{{count} صور خاصة}}",
+  "profileLayout": "طريقة عرض الملفات",
+  "cardsView": "بطاقات",
+  "rowsView": "قائمة",
+  "editProfile": "تعديل ملفي الشخصي",
+  "profileCompletion": "ملفك مكتمل بنسبة {percent}٪",
+  "myPhotos": "صوري",
+  "photoEditingHint": "تُحفظ الصور فوراً. الصور الجديدة خاصة وتخضع للمراجعة. JPEG أو PNG أو WebP، بحد أقصى 12 ميغابايت.",
+  "photoCount": "{count} / 10 صور",
+  "addPhoto": "إضافة الصورة",
+  "photoLibrary": "مكتبة الصور",
+  "photoCamera": "الكاميرا",
+  "deletePhoto": "حذف الصورة",
+  "deletePhotoBody": "ستُحذف هذه الصورة من ملفك الشخصي.",
+  "photoPrivate": "خاصة",
+  "photoPublic": "عامة",
+  "photoApproved": "تمت الموافقة",
+  "photoPending": "قيد المراجعة",
+  "photoRejected": "مرفوضة",
+  "photoTooLarge": "تتجاوز هذه الصورة حد 12 ميغابايت.",
+  "photoInvalid": "صورة غير صالحة. اختر صورة JPEG أو PNG أو WebP.",
+  "photoLimit": "يمكنك إضافة 10 صور كحد أقصى.",
+  "photoPermission": "اسمح بالوصول إلى الكاميرا أو الصور من إعدادات هاتفك.",
+  "recoveredPhotoTitle": "صورة مستعادة",
+  "recoveredPhotoBody": "تم استعادة صورة بعد انقطاع الاختيار. هل تريد إضافتها إلى هذا الملف؟"
 }

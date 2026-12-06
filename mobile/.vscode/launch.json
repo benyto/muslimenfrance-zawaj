@@ -5,6 +5,7 @@
       "name": "Rencontre — iOS Simulator",
       "type": "dart",
       "request": "attach",
+      "vmServiceInfoFile": "${workspaceFolder}/.dart_tool/ios-vm-service.json",
       "cwd": "${workspaceFolder}",
       "program": "${workspaceFolder}/lib/main.dart",
       "deviceId": "97481368-7F9E-4F3F-BEE4-3F76B40396C3",

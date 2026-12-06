@@ -92,7 +92,9 @@ describe("photo upload", () => {
     }));
     const { error } = await admin.from("profile_photos").insert(rows);
     assert.ifError(error);
-    assert.equal((await uploadPhoto(full, await jpeg())).status, 409);
+    const overLimit = await uploadPhoto(full, await jpeg());
+    assert.equal(overLimit.status, 409);
+    assert.equal(overLimit.body.code, "PHOTO_LIMIT");
   });
 
   it("clients cannot create photo rows or objects themselves", async () => {

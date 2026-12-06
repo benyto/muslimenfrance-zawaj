@@ -1,0 +1,3 @@
+{
+  "dart.dapLogFile": "/tmp/rencontre-flutter-${name}.log"
+}

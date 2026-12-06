@@ -24,6 +24,10 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Rencontre utilise vos photos pour ajouter les images que vous choisissez à votre profil.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Rencontre utilise l’appareil photo pour prendre une photo de profil.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

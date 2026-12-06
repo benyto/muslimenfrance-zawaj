@@ -125,6 +125,8 @@ void main() {
       );
       await tester.tap(find.text('Mon profil'));
       await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('edit-my-profile')));
+      await tester.pumpAndSettle();
       await tester.enterText(
         find.byKey(const ValueKey('profile-nickname')),
         'Draft name',
@@ -162,21 +164,23 @@ void main() {
     );
     await tester.tap(find.text('Mon profil'));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('edit-my-profile')));
+    await tester.pumpAndSettle();
     await tester.enterText(
       find.byKey(const ValueKey('profile-nickname')),
       'Draft name',
     );
-    await tester.tap(find.text('Découvrir'));
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.text('Quitter sans enregistrer ?'), findsOneWidget);
     await tester.tap(find.text('Continuer à modifier'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('profile-nickname')), findsOneWidget);
-    await tester.tap(find.text('Découvrir'));
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Quitter'));
     await tester.pumpAndSettle();
-    expect(find.text('Yasmine'), findsOneWidget);
+    expect(find.text('Amira'), findsOneWidget);
   });
 
   testWidgets(
@@ -249,6 +253,8 @@ void main() {
         ),
       );
       await tester.tap(find.text('Mon profil'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('edit-my-profile')));
       await tester.pumpAndSettle();
       await tester.enterText(
         find.byKey(const ValueKey('profile-nickname')),

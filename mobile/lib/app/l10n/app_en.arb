@@ -1,4 +1,49 @@
 {
+  "discussion": "Discussion",
+  "startDiscussion": "Start discussion",
+  "resumeDiscussion": "Resume discussion",
+  "discussionMessageCount": "{count, plural, =0{0 messages} =1{1 message} other{{count} messages}}",
+  "discussionNewCount": "{count, plural, =0{0 new} =1{1 new} other{{count} new}}",
+  "@discussionMessageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@discussionNewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "messages": "Messages",
+  "noConversations": "No conversations yet",
+  "noConversationsBody": "Discover profiles and send a first message.",
+  "noMessages": "Start the conversation with a first message.",
+  "messagePlaceholder": "Your message",
+  "sendMessage": "Send a message",
+  "sendingMessage": "Sending message…",
+  "olderMessages": "Older messages",
+  "newMessages": "New messages",
+  "messageRead": "Read",
+  "messageSent": "Sent",
+  "messageSubscriptionRequired": "An active subscription is required to send messages.",
+  "messageForbidden": "Your profile must be approved before you can send messages.",
+  "messageInvalid": "Enter a message between 1 and 1,000 characters.",
+  "messageDeliveryHint": "If you just sent a message, check the conversation before trying again to avoid a duplicate.",
+  "unreadMessages": "{count} unread messages",
+  "@unreadMessages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "editPhotos": "Edit photos",
   "@@locale": "en",
   "appName": "Rencontre",
   "brandTagline": "Meet with intention.",
@@ -147,5 +192,29 @@
   "nextPhoto": "Next photo",
   "zoomPhoto": "Zoom in",
   "resetPhotoZoom": "Reset zoom",
-  "privatePhotoCount": "{count, plural, =1{1 private photo} other{{count} private photos}}"
+  "privatePhotoCount": "{count, plural, =1{1 private photo} other{{count} private photos}}",
+  "profileLayout": "Profile display",
+  "cardsView": "Cards",
+  "rowsView": "List",
+  "editProfile": "Edit my profile",
+  "profileCompletion": "Profile {percent}% complete",
+  "myPhotos": "My photos",
+  "photoEditingHint": "Photos save immediately. New photos are private and await review. JPEG, PNG or WebP, up to 12 MB.",
+  "photoCount": "{count} / 10 photos",
+  "addPhoto": "Add photo",
+  "photoLibrary": "Photo library",
+  "photoCamera": "Camera",
+  "deletePhoto": "Delete photo",
+  "deletePhotoBody": "This photo will be removed from your profile.",
+  "photoPrivate": "Private",
+  "photoPublic": "Public",
+  "photoApproved": "Approved",
+  "photoPending": "Awaiting review",
+  "photoRejected": "Rejected",
+  "photoTooLarge": "This photo exceeds the 12 MB limit.",
+  "photoInvalid": "Invalid image. Choose a JPEG, PNG or WebP photo.",
+  "photoLimit": "You can add up to 10 photos.",
+  "photoPermission": "Allow camera or photo access in your phone settings.",
+  "recoveredPhotoTitle": "Recovered photo",
+  "recoveredPhotoBody": "A photo was recovered after selection was interrupted. Add it to this profile?"
 }

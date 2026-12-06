@@ -46,7 +46,7 @@ export async function photoRoutes(fastify: FastifyInstance) {
         .select("id", { count: "exact", head: true })
         .eq("profile_id", profile.id);
       if ((count ?? 0) >= MAX_PHOTOS) {
-        return reply.code(409).send({ error: `${MAX_PHOTOS} photos maximum` });
+        return reply.code(409).send({ error: `${MAX_PHOTOS} photos maximum`, code: "PHOTO_LIMIT" });
       }
 
       const file = await request.file();

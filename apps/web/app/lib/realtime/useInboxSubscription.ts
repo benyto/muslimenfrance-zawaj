@@ -48,7 +48,7 @@ export function useInboxSubscription(
       .on(
         "postgres_changes",
         {
-          event: "INSERT",
+          event: "*",
           schema: "public",
           table: "messages",
           filter: `recipient_profile_id=eq.${myProfileId}`,
@@ -68,10 +68,18 @@ export function useInboxSubscription(
             refetchType: "none",
           });
 
+          // Read updates from another device must refresh the unread badges,
+          // but only a new incoming message should produce a notification.
+          if (payload.eventType !== "INSERT") return;
           if (message.sender_profile_id === pinnedProfileRef.current) return;
 
           void notifyNewMessage(message, queryClient, toast);
         }
+      )
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "messages", filter: `sender_profile_id=eq.${myProfileId}` },
+        () => { void queryClient.invalidateQueries({ queryKey: ["conversations"] }); }
       )
       .subscribe();
 

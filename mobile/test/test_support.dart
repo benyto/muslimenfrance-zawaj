@@ -1,4 +1,10 @@
+import 'package:rencontre/features/messaging/messaging_repository.dart';
+import 'package:rencontre/features/messaging/message_models.dart';
 import 'dart:async';
+import 'dart:typed_data';
+import 'package:image_picker/image_picker.dart';
+import 'package:rencontre/features/photos/photo_repository.dart';
+import 'package:rencontre/features/photos/photo_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -76,9 +82,13 @@ class FakeMembers implements MemberRepository {
       nickname: 'Yasmine',
       age: 28,
       city: 'Paris',
+      origins: ['FR', 'MA'],
     ),
   ];
   ProfileEdit? saved;
+  List<String> ownerPhotos = [];
+  @override
+  Future<List<String>> ownPhotoKeys(String profileId) async => ownerPhotos;
   final communeQueries = <String>[];
   @override
   Future<List<Commune>> searchCommunes(String query) async {
@@ -128,6 +138,73 @@ class FakeMembers implements MemberRepository {
   }) async => {};
 }
 
+class FakePhotos implements PhotoRepository {
+  List<ProfilePhoto> items = [];
+  final uploads = <String>[];
+  final deletions = <String>[];
+  final visibilityChanges = <(String, String)>[];
+  Object? failure;
+  @override
+  Future<List<ProfilePhoto>> photos(String profileId) async => items;
+  @override
+  Future<void> upload(Uint8List bytes, String filename) async {
+    if (failure != null) throw failure!;
+    uploads.add(filename);
+    items = [
+      ...items,
+      const ProfilePhoto(
+        id: 'uploaded',
+        storageKey: 'profile-1/uploaded',
+        status: 'pending',
+        visibility: 'private',
+      ),
+    ];
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    if (failure != null) throw failure!;
+    deletions.add(id);
+    items = items.where((photo) => photo.id != id).toList();
+  }
+
+  @override
+  Future<void> setVisibility(String id, String visibility) async {
+    if (failure != null) throw failure!;
+    visibilityChanges.add((id, visibility));
+    items = items
+        .map(
+          (photo) => photo.id == id
+              ? ProfilePhoto(
+                  id: id,
+                  storageKey: photo.storageKey,
+                  status: photo.status,
+                  visibility: visibility,
+                )
+              : photo,
+        )
+        .toList();
+  }
+}
+
+class FakePhotoPicker implements PhotoPicker {
+  XFile? selection;
+  XFile? recoveredFile;
+  final sources = <bool>[];
+  @override
+  Future<XFile?> pick(String profileId, {required bool camera}) async {
+    sources.add(camera);
+    return selection;
+  }
+
+  @override
+  Future<XFile?> recovered(String profileId) async {
+    final file = recoveredFile;
+    recoveredFile = null;
+    return file;
+  }
+}
+
 class TestHarness {
   TestHarness(this.container, this.auth, this.members);
   final ProviderContainer container;
@@ -139,6 +216,9 @@ Future<TestHarness> pumpApp(
   WidgetTester tester, {
   FakeAuth? auth,
   FakeMembers? members,
+  FakePhotos? photos,
+  MessagingRepository? messaging,
+  FakePhotoPicker? photoPicker,
   Map<String, Object> preferences = const {'rencontre.locale': 'fr'},
 }) async {
   SharedPreferences.setMockInitialValues(preferences);
@@ -155,6 +235,11 @@ Future<TestHarness> pumpApp(
       catalogProvider.overrideWithValue(catalog),
       authRepositoryProvider.overrideWithValue(authentication),
       memberRepositoryProvider.overrideWithValue(backend),
+      messagingRepositoryProvider.overrideWithValue(
+        messaging ?? FakeMessaging(),
+      ),
+      photoRepositoryProvider.overrideWithValue(photos ?? FakePhotos()),
+      photoPickerProvider.overrideWithValue(photoPicker ?? FakePhotoPicker()),
     ],
   );
   addTearDown(() async {
@@ -171,4 +256,76 @@ Future<TestHarness> pumpApp(
   );
   await tester.pumpAndSettle();
   return TestHarness(container, authentication, backend);
+}
+
+class FakeMessaging implements MessagingRepository {
+  List<ConversationSummary> inbox = [];
+  List<ChatMessage> history = [];
+  String? conversationId;
+  final sent = <String>[];
+  final readIds = <String>[];
+  final cursors = <ChatMessage?>[];
+  final inboxChanges = StreamController<MessageChange>.broadcast();
+  final threadChanges = StreamController<MessageChange>.broadcast();
+  Object? sendError;
+  Completer<void>? sendGate;
+  int sendAttempts = 0;
+  int historyReads = 0;
+  int subscriptions = 0;
+  @override
+  Future<List<ConversationSummary>> conversations() async => inbox;
+  @override
+  Future<String?> conversationWith(String myId, String peerId) async =>
+      conversationId;
+  @override
+  Future<List<ChatMessage>> messages(String id, {ChatMessage? before}) async {
+    historyReads++;
+    cursors.add(before);
+    final rows = mergeMessages([], history).where(
+      (m) =>
+          before == null ||
+          m.createdAt.isBefore(before.createdAt) ||
+          (m.createdAt == before.createdAt && m.id.compareTo(before.id) < 0),
+    );
+    return rows.take(messagePageSize).toList();
+  }
+
+  @override
+  Future<ChatMessage> send(String peerId, String content) async {
+    sendAttempts++;
+    await sendGate?.future;
+    if (sendError != null) throw sendError!;
+    sent.add(content);
+    conversationId ??= 'conversation-1';
+    final message = ChatMessage(
+      id: 'sent-${sent.length}',
+      conversationId: conversationId!,
+      senderId: 'profile-1',
+      recipientId: peerId,
+      content: content,
+      createdAt: DateTime.utc(2026, 12, 6, 12, sent.length),
+    );
+    history.add(message);
+    threadChanges.add(MessageChange(message: message));
+    return message;
+  }
+
+  @override
+  Future<void> markRead(String id, String myId, List<String> ids) async {
+    readIds.addAll(ids);
+    history = history.map((m) => ids.contains(m.id) ? m.read() : m).toList();
+  }
+
+  @override
+  Stream<MessageChange> watchInbox(String myId) => inboxChanges.stream;
+  @override
+  Stream<MessageChange> watchConversation(String id) {
+    subscriptions++;
+    return threadChanges.stream;
+  }
+
+  Future<void> close() async {
+    await inboxChanges.close();
+    await threadChanges.close();
+  }
 }

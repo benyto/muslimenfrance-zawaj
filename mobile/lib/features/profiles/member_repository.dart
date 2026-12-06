@@ -16,6 +16,7 @@ abstract interface class MemberRepository {
     DiscoveryFilter filter, {
     int offset = 0,
   });
+  Future<List<String>> ownPhotoKeys(String profileId);
   Future<List<Commune>> searchCommunes(String query);
   Future<ProfileDetail> profileDetail(String id);
   Future<Map<String, String>> signPhotos(
@@ -93,6 +94,16 @@ class SupabaseMemberRepository implements MemberRepository {
               DiscoveryProfile.fromJson(Map<String, dynamic>.from(row as Map)),
         )
         .toList();
+  }
+
+  @override
+  Future<List<String>> ownPhotoKeys(String profileId) async {
+    final rows = await client
+        .from('profile_photos')
+        .select('storage_key')
+        .eq('profile_id', profileId)
+        .order('position', ascending: true);
+    return rows.map((row) => row['storage_key']).whereType<String>().toList();
   }
 
   @override

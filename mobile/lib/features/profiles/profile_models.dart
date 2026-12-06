@@ -1,6 +1,16 @@
 List<String> strings(dynamic value) =>
     (value as List?)?.whereType<String>().toList(growable: false) ?? const [];
 
+// Prefer the current array, including an explicit empty array. Older deployed
+// RPCs may still return only the legacy scalar country field.
+List<String> profileOrigins(Map<String, dynamic> json) {
+  if (json['origin_country_codes'] is List) {
+    return strings(json['origin_country_codes']);
+  }
+  final legacy = json['origin_country_code'];
+  return legacy is String && legacy.trim().isNotEmpty ? [legacy] : const [];
+}
+
 class ProfileAttributes {
   const ProfileAttributes({
     this.height,
@@ -137,7 +147,7 @@ class MemberProfile {
     gender: json['gender'] as String,
     birthdate: DateTime.parse(json['birthdate'] as String),
     status: json['moderation_status'] as String? ?? 'unknown',
-    origins: strings(json['origin_country_codes']),
+    origins: profileOrigins(json),
     languages: strings(json['languages_spoken']),
     bio: json['bio'] as String? ?? '',
     lookingFor: json['looking_for'] as String? ?? '',
@@ -192,15 +202,18 @@ class DiscoveryProfile {
     required this.age,
     this.city,
     this.photoKey,
+    this.origins = const [],
   });
   factory DiscoveryProfile.fromJson(Map<String, dynamic> json) =>
       DiscoveryProfile(
+        origins: profileOrigins(json),
         id: json['id'] as String,
         nickname: json['nickname'] as String,
         age: (json['age'] as num).toInt(),
         city: json['commune_nom'] as String?,
         photoKey: json['primary_photo_key'] as String?,
       );
+  final List<String> origins;
   final String id, nickname;
   final int age;
   final String? city, photoKey;
@@ -215,7 +228,7 @@ class ProfileDetail {
       city = json['commune_nom'] as String?,
       bio = json['bio'] as String?,
       lookingFor = json['looking_for'] as String?,
-      origins = strings(json['origin_country_codes']),
+      origins = profileOrigins(json),
       languages = strings(json['languages_spoken']),
       photoKeys = strings(json['photo_keys']),
       privatePhotoCount = (json['private_photo_count'] as num?)?.toInt() ?? 0;
@@ -224,6 +237,30 @@ class ProfileDetail {
   final int age, privatePhotoCount;
   final String? city, bio, lookingFor;
   final List<String> origins, languages, photoKeys;
+
+  factory ProfileDetail.fromOwner(
+    MemberProfile profile,
+    List<String> photos, {
+    DateTime? today,
+  }) {
+    final now = today ?? DateTime.now();
+    final birthdayPassed =
+        now.month > profile.birthdate.month ||
+        (now.month == profile.birthdate.month &&
+            now.day >= profile.birthdate.day);
+    return ProfileDetail.fromJson({
+      ...profile.attributes.toRow(),
+      'id': profile.id,
+      'nickname': profile.nickname,
+      'age': now.year - profile.birthdate.year - (birthdayPassed ? 0 : 1),
+      'commune_nom': profile.commune?.name,
+      'bio': profile.bioPending ?? profile.bio,
+      'looking_for': profile.lookingForPending ?? profile.lookingFor,
+      'origin_country_codes': profile.origins,
+      'languages_spoken': profile.languages,
+      'photo_keys': photos,
+    });
+  }
 }
 
 class DiscoveryFilter {

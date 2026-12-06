@@ -47,6 +47,8 @@ class DelayedCommunes extends FakeMembers {
 Future<void> openProfile(WidgetTester tester) async {
   await tester.tap(find.text('Mon profil'));
   await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const ValueKey('edit-my-profile')));
+  await tester.pumpAndSettle();
 }
 
 Future<void> save(WidgetTester tester) async {
@@ -105,6 +107,14 @@ void main() {
         'test-publishable',
         httpClient: MockClient((request) async {
           requests.add(request);
+          if (request.url.path.endsWith('/profile_photos')) {
+            return http.Response(
+              '[{"storage_key":"owner/photo"}]',
+              200,
+              request: request,
+              headers: {'content-type': 'application/json'},
+            );
+          }
           if (request.url.path.endsWith('/communes_fr')) {
             return http.Response(
               '[{"code_insee":"75056","nom_standard":"Paris","code_postal":"75001"}]',
@@ -136,6 +146,12 @@ void main() {
         'ilike.%evry%',
       );
       expect(requests.single.url.queryParameters['limit'], '20');
+      expect(await repository.ownPhotoKeys('owner-id'), ['owner/photo']);
+      expect(requests.last.url.queryParameters['profile_id'], 'eq.owner-id');
+      expect(
+        requests.last.url.queryParameters['order'],
+        startsWith('position.asc'),
+      );
       await repository.saveProfile(
         'u',
         ProfileEdit(
@@ -233,6 +249,10 @@ void main() {
         ),
       );
       await openProfile(tester);
+      if (find.byKey(const ValueKey('edit-my-profile')).evaluate().isNotEmpty) {
+        await tester.tap(find.byKey(const ValueKey('edit-my-profile')));
+        await tester.pumpAndSettle();
+      }
       final choose = find.byKey(const ValueKey('choose-city'));
       await tester.ensureVisible(choose);
       await tester.tap(choose);
@@ -339,6 +359,8 @@ void main() {
             members: FakeMembers()..profile = member(status: 'pending'),
             preferences: {'rencontre.locale': locale, 'rencontre.theme': mode},
           );
+          await tester.tap(find.byKey(const ValueKey('edit-my-profile')));
+          await tester.pumpAndSettle();
           final field = find.byKey(const ValueKey('profile-height'));
           await tester.ensureVisible(field);
           final context = tester.element(field);
@@ -373,6 +395,8 @@ void main() {
       members: FakeMembers()..profile = member(status: 'pending'),
       preferences: {'rencontre.locale': 'ar', 'rencontre.theme': 'dark'},
     );
+    await tester.tap(find.byKey(const ValueKey('edit-my-profile')));
+    await tester.pumpAndSettle();
     final choose = find.byKey(const ValueKey('choose-city'));
     await tester.ensureVisible(choose);
     await tester.tap(choose);

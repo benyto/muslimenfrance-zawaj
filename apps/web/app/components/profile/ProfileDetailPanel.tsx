@@ -25,6 +25,7 @@ import { usePresenceStatus } from "~/lib/realtime/usePresence";
 import { PhotoImg, usePhotoUrls } from "~/lib/photo-urls";
 import { cn } from "~/lib/cn";
 import { PhotoLightbox } from "~/components/ui/lightbox";
+import { ProfileDiscussion } from "~/components/messaging/ProfileDiscussion";
 import { Button } from "~/components/ui/button";
 
 function DetailRow({ label, value }: { label: string; value: string | null | undefined }) {
@@ -282,12 +283,7 @@ export function ProfileDetailPanel({
     </Link>
   ) : (
     <>
-      <Link
-        to={`/messages/${profile.id}`}
-        className="rounded-xl bg-primary px-4 py-2 text-sm font-medium text-on-primary"
-      >
-        Contacter
-      </Link>
+      <ProfileDiscussion profileId={profile.id} buttonClassName="border-primary bg-primary text-on-primary hover:bg-primary/90" />
       <button
         type="button"
         onClick={() =>

@@ -13,6 +13,13 @@ enum FailureKind {
   partialSave,
   notFound,
   unknown,
+  photoTooLarge,
+  invalidPhoto,
+  photoLimit,
+  photoPermission,
+  subscriptionRequired,
+  messagingForbidden,
+  invalidMessage,
 }
 
 class AppFailure implements Exception {
@@ -46,6 +53,9 @@ class AppFailure implements Exception {
   }
 
   String message(AppLocalizations l10n) => switch (kind) {
+    FailureKind.subscriptionRequired => l10n.messageSubscriptionRequired,
+    FailureKind.messagingForbidden => l10n.messageForbidden,
+    FailureKind.invalidMessage => l10n.messageInvalid,
     FailureKind.unavailable => l10n.authUnavailable,
     FailureKind.network => l10n.errorNetwork,
     FailureKind.rateLimit => l10n.errorRateLimit,
@@ -54,5 +64,9 @@ class AppFailure implements Exception {
     FailureKind.partialSave => l10n.errorPartialSave,
     FailureKind.notFound => l10n.profileUnavailable,
     FailureKind.unknown => l10n.errorGeneric,
+    FailureKind.photoTooLarge => l10n.photoTooLarge,
+    FailureKind.invalidPhoto => l10n.photoInvalid,
+    FailureKind.photoLimit => l10n.photoLimit,
+    FailureKind.photoPermission => l10n.photoPermission,
   };
 }

@@ -4,6 +4,7 @@ import 'package:rencontre/app/router.dart';
 import 'package:rencontre/core/auth/auth_repository.dart';
 import 'package:rencontre/features/profiles/profile_models.dart';
 import 'package:rencontre/features/profiles/profile_section.dart';
+import 'package:rencontre/core/widgets/origin_flags.dart';
 import 'test_support.dart';
 
 class DetailMembers extends FakeMembers {
@@ -101,6 +102,9 @@ void main() {
       expect(find.text('Islam'), findsOneWidget);
       expect(find.text('Tranche de revenus'), findsNothing);
       expect(find.byType(ProfileFacts), findsNWidgets(4));
+      expect(find.byType(OriginFlags), findsOneWidget);
+      expect(find.text('🇫🇷'), findsOneWidget);
+      expect(find.text('🇲🇦'), findsOneWidget);
     },
   );
   detailTest(

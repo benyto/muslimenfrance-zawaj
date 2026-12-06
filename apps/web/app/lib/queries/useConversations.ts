@@ -15,6 +15,7 @@ export function useConversations() {
     // Realtime (useInboxSubscription) already refreshes this the moment a
     // message lands; the interval is only a safety net for a dropped
     // connection, so it doesn't need to be aggressive.
+    staleTime: 30_000,
     refetchInterval: 60_000,
   });
 }

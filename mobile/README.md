@@ -25,11 +25,53 @@ Supabase accounts/database and Fastify API.
 - Member detail displays authorized profile attributes from the existing RPC. Optional values stay nullable, including the distinction between no children
   and an unspecified answer. Invalid fields scroll into view when saving.
 - Approval-aware navigation, moderation states and unsaved-edit protection.
+- My profile opens the saved owner view; Edit opens a separate form with unsaved
+  edit protection. A fixed completion panel is shown below 90%; Edit remains
+  available at every completion level. The score uses optional fields, saved text
+  (including pending edits) and owner photos, matching the web's criteria.
+- Owners can view their saved attributes, pending text and uploaded photos before
+  approval; moderation status remains visible and discovery access stays guarded.
+- Edit profile has a fixed Save bar and hides the member bottom navigation.
+- My profile offers separate Edit profile and Edit photos buttons. The profile
+  form contains no photos; the dedicated photo screen handles uploads, visibility
+  and deletion.
+- Photo editing supports camera/library selection, upload (10 photos, 12 MiB each),
+  confirmed removal and public/private visibility with moderation labels. Changes
+  save immediately through the existing API; uploads start private/pending. The
+  bounded native picker downsizes selections before upload; final processing and
+  metadata removal stay on the server. No upload is automatically retried.
+- Native image selection uses pinned `image_picker` 1.2.2. iOS photo/camera usage
+  descriptions ship in French, English and Arabic. Android interrupted selections
+  are recovered at startup, bound to the initiating profile and require confirmation.
+- Origin-country flag overlays on discovery cards/rows and detail photos. Compact
+  thumbnails show one flag and a +N badge; accessible labels name all countries.
+  The owner view uses the saved owner record for origins, and a badge also
+  appears when no photo is visible. Legacy single-country responses are supported.
+  Apply `supabase/migrations/20261206010000_discovery_origin_flags.sql` to the
+  shared database to include origins in discovery results. Existing servers still
+  load normally before migration, with flags omitted from discovery.
+- Discovery Cards/List switch with a persisted device preference. Rows show a
+  thumbnail, nickname, age and city; switching preserves loaded results and filters.
 - Paginated discovery with gender, age, origin and language filters; authorized member
   detail and batched private Storage signed URLs (10-minute expiry, refresh at 8 minutes).
+- Messaging tab with conversation previews and unread badges, plus Send a message
+  from member details. Chat supports 30-message pages, stable timestamp/ID cursors,
+  realtime inserts and read receipts, and direct API sending with server approval
+  and subscription checks. API/realtime rows are deduplicated; failed sends keep
+  the draft and are never retried automatically. Only visible received messages
+  in the foreground chat are marked read. Reconnect reloads the newest page;
+  previous history can be loaded again. Inbox/chat refresh on resume and offer
+  manual refresh. Account changes clear drafts and dispose subscriptions.
+- Discovery cards/rows and member details show the total exchanged messages and
+  incoming unread count in compact icon controls. Tooltips and accessibility
+  labels distinguish Resume discussion / Start discussion; zero unread badges
+  are hidden and large totals are abbreviated.
+  Apply `supabase/migrations/20261206020000_conversation_message_counts.sql`
+  to enable totals on the shared web/mobile RPC. Older servers still support
+  unread counts and resuming, with unknown totals omitted.
 - Authenticated API verification via `/health/me`, account cache cleanup and foreground refresh.
 
-Messaging, photo upload/access management, favorites/ignores/reports,
+Photo-access request/grant management, favorites/ignores/reports,
 subscription billing, push, data export and account deletion
 are still on the roadmap. Administration stays on the web. This is an internal
 foundation build, not a feature-complete store release.
@@ -147,7 +189,10 @@ In VS Code, open **Run and Debug**, select **Rencontre — iOS Simulator**, and
 press **F5**. Launch/task configurations exist both at the repository root and in
 `mobile/.vscode`, so either folder can be opened as your workspace. The prelaunch
 task builds/installs/opens the app, then the Dart debugger attaches for breakpoints
-and hot reload. This avoids invoking the failing `flutter run` build path.
+and hot reload. The launcher captures the Dart VM service URL in the ignored
+`.dart_tool/ios-vm-service.json` file, which VS Code reads directly. This avoids
+simulator discovery hanging at “Flutter: Attaching…” after the app has already
+started, and avoids invoking the failing `flutter run` build path.
 
 The checked-in configuration targets this machine's iPhone 16 Pro simulator UUID.
 To use a different simulator, update `deviceId` in `launch.json` and the matching
@@ -166,17 +211,26 @@ multi-architecture `lipo` issue with this Flutter SDK. iOS signing is intentiona
 not tied to a developer account; choose your team in Xcode before physical-device
 installation. Android release signing is not configured for store distribution.
 
-Local verification: analysis is clean and all 55 tests pass; the regression suite covers OTP, complete
-profile editing, city search, authorized payloads and all locale/theme combinations.
-Android APK and iOS simulator builds were verified for the foundation; the profile
-completion and full-screen gallery updates were also built for the iOS simulator. Native startup was visually
-checked previously in English/light and Arabic/dark.
+Local verification: analysis is clean and all 134 tests pass. Android debug APK
+and iOS simulator builds succeed with the native photo picker. Tests cover OTP,
+profile editing, sticky controls, photo mutations/recovery, authorized payloads,
+large text and all locale/theme combinations. Native startup was visually checked
+previously in English/light and Arabic/dark.
+
+After adding the native picker, stop and relaunch with the VS Code launch task;
+hot reload alone cannot register the new plugin. Real-device camera/HEIC selection
+and live upload/delete/visibility still need staging device checks. The picker uses
+native selection and system permissions; iOS simulator HEIC limitations are noted
+in the [official plugin documentation](https://pub.dev/packages/image_picker).
 
 Widget and repository contract tests use fake repositories/HTTP clients and make
 no live backend calls. They verify
 OTP flows, guarded navigation, identity cleanup, state preservation and narrow
 layouts with large text in both themes and all three locales. Live email delivery,
 secure-storage persistence on real devices, two-platform backend integration and
-store signing remain integration/release checks.
+store signing remain integration/release checks. Messaging still needs a staging
+test with two accounts across web/mobile and physical devices, including
+reconnects, read receipts and subscription denial. Typing indicators and push
+notifications are deferred.
 
 See [the implementation plan](FLUTTER_IMPLEMENTATION_PLAN.md) for the full roadmap.
