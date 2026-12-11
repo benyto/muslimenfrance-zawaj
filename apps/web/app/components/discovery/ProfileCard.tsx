@@ -64,8 +64,8 @@ export function ProfileCard({
           )}
         </div>
       </Link>
-      <div className="flex justify-end px-3 pb-3 pt-1">
-        <ProfileDiscussion profileId={id} />
+      <div className="flex justify-end px-3 pb-3 pt-1 empty:hidden">
+        <ProfileDiscussion profileId={id} listOnly />
       </div>
     </article>
   );

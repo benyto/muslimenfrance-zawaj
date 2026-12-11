@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../core/network/app_failure.dart';
 import 'message_models.dart';
+import 'message_notifications.dart';
 import 'messaging_repository.dart';
 
 final conversationsProvider =
@@ -29,12 +30,15 @@ class ConversationsController extends AsyncNotifier<List<ConversationSummary>> {
     final repository = ref.watch(messagingRepositoryProvider);
     final rows = await repository.conversations();
     if (!ref.mounted || generation != _generation) return [];
-    final subscription = repository
-        .watchInbox(profile!.id)
-        .listen(
-          (_) => unawaited(refresh()),
-          onError: (Object _) => unawaited(refresh()),
+    final subscription = repository.watchInbox(profile!.id).listen((change) {
+      if (!ref.mounted || generation != _generation) return;
+      unawaited(refresh());
+      if (change.isInsert && change.message != null) {
+        unawaited(
+          ref.read(messageAlertsProvider.notifier).incoming(change.message!),
         );
+      }
+    }, onError: (Object _) => unawaited(refresh()));
     ref.onDispose(subscription.cancel);
     return rows;
   }

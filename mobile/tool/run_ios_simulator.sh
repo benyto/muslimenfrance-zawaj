@@ -120,5 +120,7 @@ echo "Select $device_name in Device Hub / Simulator to view the app."
 
 if [[ "$attach" == true ]]; then
   service_uri="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["uri"])' "$service_info")"
-  exec "$flutter_bin" attach -d "$device_id" --debug-url "$service_uri"
+  # build ios compiles without widget-creation tracking in this SDK. The
+  # attach compiler must match or reload can call incompatible constructors.
+  exec "$flutter_bin" attach -d "$device_id" --debug-url "$service_uri" --no-track-widget-creation
 fi

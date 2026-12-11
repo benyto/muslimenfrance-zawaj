@@ -10,10 +10,11 @@ class ProfileDiscussion extends ConsumerWidget {
     super.key,
     required this.profileId,
     this.filled = false,
+    this.listOnly = false,
     this.actionKey,
   });
   final String profileId;
-  final bool filled;
+  final bool filled, listOnly;
   final Key? actionKey;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -25,6 +26,7 @@ class ProfileDiscussion extends ConsumerWidget {
     final total = conversation == null ? 0 : conversation.messageCount;
     final unread = conversation?.unread ?? 0;
     final existing = conversation != null && total != 0;
+    if (listOnly && (!known || !existing)) return const SizedBox.shrink();
     final l10n = context.l10n;
     final label = !known
         ? l10n.discussion
@@ -33,8 +35,9 @@ class ProfileDiscussion extends ConsumerWidget {
         : l10n.startDiscussion;
     final description = [
       label,
-      if (known && total != null) l10n.discussionMessageCount(total),
-      if (known) l10n.discussionNewCount(unread),
+      if (!listOnly && known && total != null)
+        l10n.discussionMessageCount(total),
+      if (known && (!listOnly || unread > 0)) l10n.discussionNewCount(unread),
     ].join(' · ');
     final scheme = Theme.of(context).colorScheme;
     void open() => context.push('/messages/$profileId');
@@ -42,7 +45,7 @@ class ProfileDiscussion extends ConsumerWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         const Icon(Icons.chat_bubble_outline, size: 19),
-        if (known && total != null) ...[
+        if (!listOnly && known && total != null) ...[
           const SizedBox(width: 6),
           Flexible(
             child: Tooltip(
@@ -78,15 +81,17 @@ class ProfileDiscussion extends ConsumerWidget {
             ),
           ),
         ],
-        const SizedBox(width: 6),
-        Icon(
-          !known
-              ? Icons.chevron_right
-              : existing
-              ? Icons.arrow_forward_rounded
-              : Icons.add_rounded,
-          size: 17,
-        ),
+        if (!listOnly) ...[
+          const SizedBox(width: 6),
+          Icon(
+            !known
+                ? Icons.chevron_right
+                : existing
+                ? Icons.arrow_forward_rounded
+                : Icons.add_rounded,
+            size: 17,
+          ),
+        ],
       ],
     );
     final style = ButtonStyle(

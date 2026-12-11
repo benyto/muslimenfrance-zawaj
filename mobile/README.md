@@ -62,13 +62,16 @@ Supabase accounts/database and Fastify API.
   in the foreground chat are marked read. Reconnect reloads the newest page;
   previous history can be loaded again. Inbox/chat refresh on resume and offer
   manual refresh. Account changes clear drafts and dispose subscriptions.
-- Discovery cards/rows and member details show the total exchanged messages and
-  incoming unread count in compact icon controls. Tooltips and accessibility
-  labels distinguish Resume discussion / Start discussion; zero unread badges
-  are hidden and large totals are abbreviated.
+- Discovery cards/rows show a chat icon only for an existing discussion, with a
+  badge for positive incoming unread counts. Totals and zero counters are omitted
+  from lists. Member details retain start/resume actions and conversation totals.
   Apply `supabase/migrations/20261206020000_conversation_message_counts.sql`
   to enable totals on the shared web/mobile RPC. Older servers still support
   unread counts and resuming, with unknown totals omitted.
+- Foreground message banners show the sender and a short preview, open the chat
+  on tap, and dismiss automatically or with Close. They stay silent for read
+  updates, duplicate deliveries, ignored senders, background delivery and a chat
+  already visible at its latest messages. Banners clear on background/logout.
 - Authenticated API verification via `/health/me`, account cache cleanup and foreground refresh.
 
 Photo-access request/grant management, favorites/ignores/reports,
@@ -194,6 +197,13 @@ and hot reload. The launcher captures the Dart VM service URL in the ignored
 simulator discovery hanging at “Flutter: Attaching…” after the app has already
 started, and avoids invoking the failing `flutter run` build path.
 
+The simulator attach configurations and `--attach` launcher explicitly use
+`--no-track-widget-creation`, matching this SDK's `flutter build ios` output.
+Mixing an untracked build with the attach compiler's tracked default can make
+hot reload throw constructor-mismatch errors (for example `MaterialApp.router`).
+After changing these debugger options, stop the old debug session and launch
+again with F5; an existing attach process keeps its original compiler options.
+
 The checked-in configuration targets this machine's iPhone 16 Pro simulator UUID.
 To use a different simulator, update `deviceId` in `launch.json` and the matching
 `--device` argument in `tasks.json`. Do not add `--attach` to that task: VS Code
@@ -211,7 +221,7 @@ multi-architecture `lipo` issue with this Flutter SDK. iOS signing is intentiona
 not tied to a developer account; choose your team in Xcode before physical-device
 installation. Android release signing is not configured for store distribution.
 
-Local verification: analysis is clean and all 134 tests pass. Android debug APK
+Local verification: analysis is clean and all 146 tests pass. Android debug APK
 and iOS simulator builds succeed with the native photo picker. Tests cover OTP,
 profile editing, sticky controls, photo mutations/recovery, authorized payloads,
 large text and all locale/theme combinations. Native startup was visually checked

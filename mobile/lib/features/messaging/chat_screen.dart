@@ -7,6 +7,7 @@ import '../../app/providers.dart';
 import '../../core/network/app_failure.dart';
 import '../../core/widgets/common.dart';
 import 'message_models.dart';
+import 'message_notifications.dart';
 import 'messaging_controller.dart';
 
 class ChatScreen extends ConsumerStatefulWidget {
@@ -23,16 +24,34 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   final _viewport = GlobalKey();
   final _messageKeys = <String, GlobalKey>{};
   bool _readScheduled = false;
+  ModalRoute<dynamic>? _route;
+  late final ChatVisibility _visibility;
   bool get _pinned => !_scroll.hasClients || _scroll.offset < 80;
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _scroll.addListener(_scheduleRead);
+    _visibility = ref.read(chatVisibilityProvider);
+    _visibility.register(
+      this,
+      (peerId) =>
+          mounted &&
+          _route?.isCurrent == true &&
+          peerId == widget.peerId &&
+          _pinned,
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _route = ModalRoute.of(context);
   }
 
   @override
   void dispose() {
+    _visibility.remove(this);
     WidgetsBinding.instance.removeObserver(this);
     _draft.dispose();
     _scroll.dispose();

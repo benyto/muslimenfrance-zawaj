@@ -55,6 +55,29 @@ describe("compact profile discussion", () => {
     expect(screen.queryByText("2")).toBeNull();
     expect(screen.getByRole("link", { name: "Reprendre la discussion · 7 messages · 0 nouveaux" })).toBeTruthy();
   });
+  it("shows only the unread count with the chat icon in profile lists", () => {
+    query.data = [existing];
+    const view = render(<MemoryRouter><ProfileDiscussion profileId="peer" listOnly /></MemoryRouter>);
+    expect(screen.queryByText("7")).toBeNull();
+    expect(screen.getByText("2")).toBeTruthy();
+    const link = screen.getByRole("link", { name: "Reprendre la discussion · 2 nouveaux" });
+    expect(link.querySelectorAll("svg")).toHaveLength(1);
+    query.data = [{ ...existing, unread_count: 0 }];
+    view.rerender(<MemoryRouter><ProfileDiscussion profileId="peer" listOnly /></MemoryRouter>);
+    expect(screen.queryByText("0")).toBeNull();
+    expect(screen.queryByText("7")).toBeNull();
+    expect(screen.getByRole("link", { name: "Reprendre la discussion" })).toBeTruthy();
+  });
+  it("hides list chat controls until an existing conversation is known", () => {
+    const view = render(<MemoryRouter><ProfileDiscussion profileId="peer" listOnly /></MemoryRouter>);
+    expect(screen.queryByRole("link")).toBeNull();
+    query.data = [];
+    view.rerender(<MemoryRouter><ProfileDiscussion profileId="peer" listOnly /></MemoryRouter>);
+    expect(screen.queryByRole("link")).toBeNull();
+    query.data = [{ ...existing, message_count: 0, unread_count: 0 }];
+    view.rerender(<MemoryRouter><ProfileDiscussion profileId="peer" listOnly /></MemoryRouter>);
+    expect(screen.queryByRole("link")).toBeNull();
+  });
   it("keeps the profile preview and discussion as separate, valid links", () => {
     query.data = [existing];
     const view = render(<MemoryRouter initialEntries={["/discover?origin=MA"]}><ProfileCard id="peer" nickname="Yasmine" age={28} cityName="Paris" relationshipGoal={null} primaryPhotoKey={null} /></MemoryRouter>);

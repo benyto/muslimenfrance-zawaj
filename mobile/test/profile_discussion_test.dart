@@ -61,16 +61,32 @@ void main() {
     expect(ConversationSummary.fromJson(row).messageCount, null);
   });
   for (final layout in ['cards', 'rows']) {
-    testWidgets('$layout show total and new messages and resume directly', (
+    testWidgets('$layout show only unread counts and resume existing chats', (
       tester,
     ) async {
       final repo = FakeMessaging()
         ..inbox = [counts]
         ..conversationId = 'conversation-1';
-      await showProfiles(tester, repo, layout: layout);
-      expect(find.byTooltip('12 messages'), findsOneWidget);
+      final harness = await showProfiles(tester, repo, layout: layout);
+      expect(find.byTooltip('12 messages'), findsNothing);
       expect(find.byTooltip('3 nouveaux'), findsOneWidget);
       expect(find.text('Reprendre la discussion'), findsNothing);
+      repo.inbox = [
+        const ConversationSummary(
+          id: 'conversation-1',
+          peerId: 'member-2',
+          nickname: 'Yasmine',
+          messageCount: 12,
+          unread: 0,
+        ),
+      ];
+      await harness.container.read(conversationsProvider.notifier).refresh();
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('discussion-unread-member-2')),
+        findsNothing,
+      );
+      expect(find.text('0'), findsNothing);
       final action = find.byTooltip('Reprendre la discussion');
       await reveal(tester, action);
       await tester.tap(action);
@@ -78,20 +94,13 @@ void main() {
       expect(find.byKey(const ValueKey('message-draft')), findsOneWidget);
       expect(find.text('Profil du membre'), findsNothing);
     });
-    testWidgets('$layout start a discussion without an existing exchange', (
+    testWidgets('$layout hide chat controls without a discussion to resume', (
       tester,
     ) async {
       await showProfiles(tester, FakeMessaging(), layout: layout);
-      expect(find.byTooltip('0 messages'), findsOneWidget);
-      expect(
-        find.byKey(const ValueKey('discussion-unread-member-2')),
-        findsNothing,
-      );
-      final action = find.byTooltip('Commencer une discussion');
-      await reveal(tester, action);
-      await tester.tap(action);
-      await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('message-draft')), findsOneWidget);
+      expect(find.byKey(const ValueKey('discussion-member-2')), findsNothing);
+      expect(find.byTooltip('0 messages'), findsNothing);
+      expect(find.byTooltip('Commencer une discussion'), findsNothing);
     });
   }
   testWidgets(

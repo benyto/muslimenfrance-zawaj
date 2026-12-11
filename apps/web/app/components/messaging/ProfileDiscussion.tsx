@@ -3,9 +3,10 @@ import { ArrowRight, ChevronRight, MessageCircle, Plus } from "lucide-react";
 import { useConversations } from "~/lib/queries/useConversations";
 import { cn } from "~/lib/cn";
 
-export function ProfileDiscussion({ profileId, buttonClassName }: {
+export function ProfileDiscussion({ profileId, buttonClassName, listOnly = false }: {
   profileId: string;
   buttonClassName?: string;
+  listOnly?: boolean;
 }) {
   const { data: conversations, isError } = useConversations();
   const known = Array.isArray(conversations) && !isError;
@@ -14,10 +15,11 @@ export function ProfileDiscussion({ profileId, buttonClassName }: {
   const total = conversation ? conversation.message_count : 0;
   const unread = Number(conversation?.unread_count ?? 0);
   const existing = conversation !== undefined && total !== 0;
+  if (listOnly && (!known || !existing)) return null;
   const label = !known ? "Discussion" : existing ? "Reprendre la discussion" : "Commencer une discussion";
   const totalLabel = typeof total === "number" ? `${total} message${total === 1 ? "" : "s"}` : undefined;
   const unreadLabel = `${unread} nouveau${unread === 1 ? "" : "x"}`;
-  const description = [label, known && totalLabel, known && unreadLabel].filter(Boolean).join(" · ");
+  const description = [label, !listOnly && known && totalLabel, known && (!listOnly || unread > 0) && unreadLabel].filter(Boolean).join(" · ");
   const ActionIcon = !known ? ChevronRight : existing ? ArrowRight : Plus;
   return (
     <Link
@@ -32,7 +34,7 @@ export function ProfileDiscussion({ profileId, buttonClassName }: {
       )}
     >
       <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-      {known && typeof total === "number" && (
+      {!listOnly && known && typeof total === "number" && (
         <span className="tabular font-medium" title={totalLabel} aria-hidden="true">
           {new Intl.NumberFormat("fr", { notation: "compact", maximumFractionDigits: 1 }).format(total)}
         </span>
@@ -42,7 +44,7 @@ export function ProfileDiscussion({ profileId, buttonClassName }: {
           {unread > 99 ? "99+" : unread}
         </span>
       )}
-      <ActionIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      {!listOnly && <ActionIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
     </Link>
   );
 }

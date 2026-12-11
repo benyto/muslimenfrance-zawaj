@@ -152,6 +152,7 @@ class SupabaseMessagingRepository implements MessagingRepository {
                   stream.add(
                     MessageChange(
                       message: ChatMessage.fromJson(payload.newRecord),
+                      isInsert: payload.eventType == PostgresChangeEvent.insert,
                     ),
                   );
                 } catch (_) {

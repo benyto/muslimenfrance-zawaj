@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../features/discovery/discovery_controller.dart';
 import '../features/photos/photo_repository.dart';
 import '../features/messaging/messaging_controller.dart';
+import '../features/messaging/message_notifications.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'preferences/app_preferences.dart';
 import 'preferences/preferences_controller.dart';
@@ -74,6 +75,8 @@ class _RencontreAppState extends ConsumerState<RencontreApp>
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       localeListResolutionCallback: resolveAppLocale,
       routerConfig: ref.watch(routerProvider),
+      builder: (_, child) =>
+          MessageNotificationHost(child: child ?? const SizedBox.shrink()),
     );
   }
 }

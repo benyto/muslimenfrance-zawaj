@@ -1,4 +1,13 @@
 {
+  "newMessageFrom": "رسالة جديدة من {name}",
+  "@newMessageFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+
   "discussion": "محادثة",
   "startDiscussion": "بدء محادثة",
   "resumeDiscussion": "متابعة المحادثة",

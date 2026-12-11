@@ -77,7 +77,11 @@ List<ChatMessage> mergeMessages(
 }
 
 class MessageChange {
-  const MessageChange({this.message, this.resync = false});
+  const MessageChange({
+    this.message,
+    this.resync = false,
+    this.isInsert = false,
+  });
   final ChatMessage? message;
-  final bool resync;
+  final bool resync, isInsert;
 }
