@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { ProfileDiscussion } from "./ProfileDiscussion";
 import { Heart } from "lucide-react";
 import { useFavorites, useRemoveFavorite, type Favorite } from "~/lib/queries/useFavorites";
 import { usePresenceStatus } from "~/lib/realtime/usePresence";
@@ -8,8 +9,8 @@ import { Avatar, EmptyState, Skeleton } from "~/components/ui/primitives";
 import { ButtonLink } from "~/components/ui/button";
 
 // Sibling to ConversationsList in the sidebar's Favoris tab — same row
-// recipe (avatar/name/city, active-row accent bar) but without unread
-// state, which doesn't apply to a bookmark list, plus a one-click remove.
+// recipe (avatar/name/city, active-row accent bar), a resume-chat action
+// only for existing conversations, and a one-click remove.
 export function FavoritesList({ activeProfileId }: { activeProfileId?: string }) {
   const { data: favorites, isLoading } = useFavorites();
   const removeFavorite = useRemoveFavorite();
@@ -91,7 +92,7 @@ function FavoriteRow({
         )}
       >
         <Link
-          to={`/messages/${f.favorited_profile_id}`}
+          to={`/profile/${f.favorited_profile_id}`}
           aria-current={isActive ? "page" : undefined}
           className="flex min-w-0 flex-1 items-center gap-3"
         >
@@ -106,6 +107,7 @@ function FavoriteRow({
             {f.commune_nom && <p className="truncate text-sm text-muted">{f.commune_nom}</p>}
           </div>
         </Link>
+        <ProfileDiscussion profileId={f.favorited_profile_id} listOnly />
         <button
           type="button"
           onClick={onRemove}

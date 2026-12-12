@@ -22,6 +22,7 @@ export default [
       // — only this block is gated; profile/me and settings stay reachable.
       layout("lib/auth/RequireApproved.tsx", [
         layout("components/layout/MessagingWorkspaceLayout.tsx", [
+          route("favorites", "routes/favorites.tsx"),
           route("discover", "routes/discover/index.tsx"),
           route("messages", "routes/messages/index.tsx"),
           route("messages/:profileId", "routes/messages/$profileId.tsx"),

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/widgets/common.dart';
-import '../../core/widgets/origin_flags.dart';
 import '../discovery/discovery_controller.dart';
 import '../discovery/discovery_screen.dart';
 import 'profile_models.dart';
@@ -79,15 +78,6 @@ class _ProfilePhotosState extends ConsumerState<ProfilePhotos> {
                             ),
                           ),
                         ),
-                ),
-                PositionedDirectional(
-                  top: 12,
-                  start: 12,
-                  end: 72,
-                  child: Align(
-                    alignment: AlignmentDirectional.topStart,
-                    child: OriginFlags(codes: profile.origins),
-                  ),
                 ),
                 PositionedDirectional(
                   top: 12,

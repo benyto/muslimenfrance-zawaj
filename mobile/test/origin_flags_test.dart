@@ -44,39 +44,44 @@ void main() {
       expect(countryFlag('MA'), '🇲🇦');
     },
   );
-  testWidgets(
-    'cards, compact rows and detail show origin flags with localized names',
-    (tester) async {
-      final harness = await pumpApp(
-        tester,
-        auth: FakeAuth(
-          identity: const AuthIdentity('user-1', 'a@example.test'),
-        ),
-      );
-      expect(find.text('🇫🇷'), findsOneWidget);
-      expect(find.text('🇲🇦'), findsOneWidget);
-      expect(
-        find.bySemanticsLabel(RegExp('Pays d’origine: France, Maroc')),
-        findsOneWidget,
-      );
-      await tester.tap(find.byTooltip('Liste'));
-      await tester.pumpAndSettle();
-      expect(find.text('🇫🇷'), findsOneWidget);
-      expect(find.text('+1'), findsOneWidget);
-      final row = find.byKey(const ValueKey('profile-row-member-2'));
-      await tester.ensureVisible(row);
-      await tester.tap(row);
-      await tester.pumpAndSettle();
-      // Profiles without visible photos still show their origin badge.
-      expect(find.text('🇲🇦'), findsOneWidget);
-      expect(find.text('Maroc'), findsOneWidget);
-      await harness.container
-          .read(preferencesProvider.notifier)
-          .setLanguage('ar');
-      await tester.pumpAndSettle();
-      expect(find.text('المغرب'), findsOneWidget);
-    },
-  );
+  testWidgets('cards, rows and details show origin flags beside aliases', (
+    tester,
+  ) async {
+    final harness = await pumpApp(
+      tester,
+      auth: FakeAuth(identity: const AuthIdentity('user-1', 'a@example.test')),
+    );
+    expect(find.text('🇫🇷'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(ProfileAlias),
+        matching: find.text('🇫🇷'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('🇲🇦'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('Pays d’origine: France, Maroc')),
+      findsOneWidget,
+    );
+    await tester.tap(find.byTooltip('Liste'));
+    await tester.pumpAndSettle();
+    expect(find.text('🇫🇷'), findsOneWidget);
+    expect(find.text('🇲🇦'), findsOneWidget);
+    expect(find.text('+1'), findsNothing);
+    final row = find.byKey(const ValueKey('profile-row-member-2'));
+    await tester.ensureVisible(row);
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+    // Profiles without visible photos still show their origin badge.
+    expect(find.text('🇲🇦'), findsOneWidget);
+    expect(find.text('Maroc'), findsOneWidget);
+    await harness.container
+        .read(preferencesProvider.notifier)
+        .setLanguage('ar');
+    await tester.pumpAndSettle();
+    expect(find.text('المغرب'), findsOneWidget);
+  });
   testWidgets(
     'badges normalize and deduplicate countries and ignore unknown codes',
     (tester) async {
@@ -107,7 +112,8 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('🇫🇷'), findsOneWidget);
-      expect(find.text('+3'), findsOneWidget);
+      expect(find.text('🇲🇦'), findsOneWidget);
+      expect(find.text('+3'), findsNothing);
       expect(
         find.bySemanticsLabel(
           'Pays d’origine: France, Maroc, Algérie, Tunisie',

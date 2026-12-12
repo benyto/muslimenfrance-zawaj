@@ -1,6 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ChevronLeft, ChevronRight, Maximize, Minimize, X } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Maximize,
+  Minimize,
+  Lock,
+  X,
+} from "lucide-react";
 import { cn } from "~/lib/cn";
 
 /**
@@ -12,25 +19,31 @@ import { cn } from "~/lib/cn";
  */
 export function PhotoLightbox({
   photos,
-  index,
+  privatePhotoCount = 0,
+  privatePhoto,
+  index: requestedIndex,
   onIndexChange,
   open,
   onOpenChange,
 }: {
   photos: string[];
+  privatePhotoCount?: number;
+  privatePhoto?: ReactNode;
   index: number;
   onIndexChange: (index: number) => void;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const hasMultiple = photos.length > 1;
+  const total = photos.length + privatePhotoCount;
+  const index = Math.max(0, Math.min(requestedIndex, total - 1));
+  const hasMultiple = total > 1;
 
   function goPrev() {
-    onIndexChange((index - 1 + photos.length) % photos.length);
+    onIndexChange((index - 1 + total) % total);
   }
   function goNext() {
-    onIndexChange((index + 1) % photos.length);
+    onIndexChange((index + 1) % total);
   }
 
   useEffect(() => {
@@ -42,7 +55,7 @@ export function PhotoLightbox({
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, index, photos.length]);
+  }, [open, index, total]);
 
   // Tracks the real fullscreen state rather than trusting our own toggle —
   // the user can also leave fullscreen via Escape, F11 or the browser's own
@@ -69,7 +82,7 @@ export function PhotoLightbox({
     }
   }
 
-  if (photos.length === 0) return null;
+  if (total === 0) return null;
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -82,17 +95,22 @@ export function PhotoLightbox({
           }}
         >
           <Dialog.Title className="sr-only">
-            Photo {index + 1} sur {photos.length}
+            Photo {index + 1} sur {total}
           </Dialog.Title>
-
           <div className="absolute right-4 top-4 flex gap-2">
             <button
               type="button"
               onClick={toggleFullscreen}
-              aria-label={isFullscreen ? "Quitter le plein écran" : "Plein écran"}
+              aria-label={
+                isFullscreen ? "Quitter le plein écran" : "Plein écran"
+              }
               className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/40 text-white hover:bg-black/60"
             >
-              {isFullscreen ? <Minimize className="h-5 w-5" /> : <Maximize className="h-5 w-5" />}
+              {isFullscreen ? (
+                <Minimize className="h-5 w-5" />
+              ) : (
+                <Maximize className="h-5 w-5" />
+              )}
             </button>
             <Dialog.Close asChild>
               <button
@@ -116,11 +134,15 @@ export function PhotoLightbox({
             </button>
           )}
 
-          <img
-            src={photos[index] || undefined}
-            alt={`Photo ${index + 1} sur ${photos.length}`}
-            className="max-h-[85dvh] max-w-[92vw] rounded-lg object-contain"
-          />
+          {index >= photos.length ? (
+            privatePhoto
+          ) : (
+            <img
+              src={photos[index] || undefined}
+              alt={`Photo ${index + 1} sur ${total}`}
+              className="max-h-[85dvh] max-w-[92vw] rounded-lg object-contain"
+            />
+          )}
 
           {hasMultiple && (
             <button
@@ -133,23 +155,34 @@ export function PhotoLightbox({
             </button>
           )}
 
-          {hasMultiple && (
-            <div className="absolute bottom-6 flex gap-1.5">
-              {photos.map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => onIndexChange(i)}
-                  aria-label={`Aller à la photo ${i + 1}`}
-                  aria-current={i === index}
-                  className={cn(
-                    "h-1.5 w-1.5 rounded-full transition-colors",
-                    i === index ? "bg-white" : "bg-white/40 hover:bg-white/70"
-                  )}
-                />
-              ))}
-            </div>
-          )}
+          <div className="absolute bottom-4 flex max-w-[calc(100vw-2rem)] flex-col items-center gap-2">
+            <p className="text-sm text-white" aria-live="polite">
+              {index + 1} / {total}
+            </p>
+            {hasMultiple && (
+              <div className="flex flex-wrap justify-center gap-1.5">
+                {Array.from({ length: total }, (_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => onIndexChange(i)}
+                    aria-label={`Aller à la photo ${i + 1}`}
+                    aria-current={i === index}
+                    className={cn(
+                      "inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/30 transition-colors",
+                      i === index
+                        ? "bg-white"
+                        : "bg-white/40 hover:bg-white/70",
+                    )}
+                  >
+                    {i >= photos.length && (
+                      <Lock className="h-3 w-3" aria-hidden="true" />
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

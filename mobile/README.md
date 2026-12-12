@@ -43,10 +43,10 @@ Supabase accounts/database and Fastify API.
 - Native image selection uses pinned `image_picker` 1.2.2. iOS photo/camera usage
   descriptions ship in French, English and Arabic. Android interrupted selections
   are recovered at startup, bound to the initiating profile and require confirmation.
-- Origin-country flag overlays on discovery cards/rows and detail photos. Compact
-  thumbnails show one flag and a +N badge; accessible labels name all countries.
-  The owner view uses the saved owner record for origins, and a badge also
-  appears when no photo is visible. Legacy single-country responses are supported.
+- Origin-country flags beside aliases on discovery cards/rows, Favorites and
+  profile details. All selected countries are shown, wrapping when needed; accessible labels
+  name all countries. Flags remain visible without photos and are no longer
+  overlaid on gallery images. The owner view uses saved origins. Legacy single-country responses are supported.
   Apply `supabase/migrations/20261206010000_discovery_origin_flags.sql` to the
   shared database to include origins in discovery results. Existing servers still
   load normally before migration, with flags omitted from discovery.

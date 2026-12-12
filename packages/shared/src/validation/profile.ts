@@ -53,7 +53,7 @@ export const profileInputSchema = z.object({
   // Required explicit consent before religion/religiosity (GDPR Art. 9
   // special-category data) can be stored — enforced again by the
   // `profiles owner upsert` RLS policy's WITH CHECK clause.
-  specialCategoryConsent: z.literal(true),
+  specialCategoryConsent: z.literal(true, { error: "Veuillez accepter le consentement relatif aux données sensibles avant d’enregistrer." }),
 });
 
 export type ProfileInput = z.infer<typeof profileInputSchema>;

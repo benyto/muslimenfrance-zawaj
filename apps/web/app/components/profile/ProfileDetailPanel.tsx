@@ -1,6 +1,7 @@
 import { useState } from "react";
+import type { Database } from "@rencontre/shared";
 import { Link } from "react-router";
-import { Heart, Lock } from "lucide-react";
+import { Flag, Heart } from "lucide-react";
 import {
   eyeColorLabels,
   hairColorLabels,
@@ -18,17 +19,47 @@ import {
 } from "@rencontre/shared";
 import { useProfileDetail } from "~/lib/queries/useProfileDetail";
 import { useMyProfile } from "~/lib/queries/useMyProfile";
-import { useIgnoreProfile, useIsIgnored, useUnignoreProfile } from "~/lib/queries/useIgnoreActions";
-import { useAddFavorite, useIsFavorited, useRemoveFavorite } from "~/lib/queries/useFavorites";
-import { useRequestPhotoAccess } from "~/lib/queries/usePhotoAccess";
+import {
+  useIgnoreProfile,
+  useIsIgnored,
+  useUnignoreProfile,
+} from "~/lib/queries/useIgnoreActions";
+import {
+  useAddFavorite,
+  useIsFavorited,
+  useRemoveFavorite,
+} from "~/lib/queries/useFavorites";
 import { usePresenceStatus } from "~/lib/realtime/usePresence";
-import { PhotoImg, usePhotoUrls } from "~/lib/photo-urls";
 import { cn } from "~/lib/cn";
-import { PhotoLightbox } from "~/components/ui/lightbox";
+import { ConfirmDialog, Sheet } from "~/components/ui/sheet";
+import { ReportForm } from "~/components/discovery/ReportForm";
+import { OriginFlags } from "./OriginFlags";
+import { ProfileGallery } from "./ProfileGallery";
 import { ProfileDiscussion } from "~/components/messaging/ProfileDiscussion";
-import { Button } from "~/components/ui/button";
 
-function DetailRow({ label, value }: { label: string; value: string | null | undefined }) {
+type DetailRecord =
+  Database["public"]["Functions"]["get_profile_detail"]["Returns"][number];
+// Generated RPC types omit SQL nullability; owner rows correctly retain it.
+type OwnerDetail = {
+  [K in keyof DetailRecord]: K extends
+    | "id"
+    | "nickname"
+    | "gender"
+    | "age"
+    | "photo_keys"
+    | "private_photo_count"
+    | "photo_access_status"
+    ? DetailRecord[K]
+    : DetailRecord[K] | null;
+};
+
+function DetailRow({
+  label,
+  value,
+}: {
+  label: string;
+  value: string | null | undefined;
+}) {
   if (!value) return null;
   return (
     <div>
@@ -57,6 +88,7 @@ export function ProfileDetailPanel({
   onClose,
   variant = "flow",
   hideActions = false,
+  ownerProfile,
 }: {
   profileId: string;
   onClose?: () => void;
@@ -67,9 +99,17 @@ export function ProfileDetailPanel({
   // (you can't message or ignore yourself) or redundant (you're already on
   // the edit form).
   hideActions?: boolean;
+  ownerProfile?: OwnerDetail;
 }) {
-  const { data: profile, isLoading, isError, error } = useProfileDetail(profileId);
+  const [confirmIgnore, setConfirmIgnore] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const { data: myProfile } = useMyProfile();
+  const ownPreview =
+    ownerProfile?.id === myProfile?.id ? ownerProfile : undefined;
+  const detail = useProfileDetail(profileId, !ownPreview);
+  const { isLoading, error } = detail;
+  const profile = ownPreview ?? detail.data;
+  const isError = !ownPreview && detail.isError;
   const isOwnProfile = !!myProfile && myProfile.id === profileId;
   const presence = usePresenceStatus(profile?.last_seen_at);
   const isIgnored = useIsIgnored(profileId);
@@ -78,21 +118,15 @@ export function ProfileDetailPanel({
   const isFavorited = useIsFavorited(profileId);
   const addFavorite = useAddFavorite();
   const removeFavorite = useRemoveFavorite();
-  const requestPhotoAccess = useRequestPhotoAccess();
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  // Grid cells use the small version; the full-size one is only fetched once
-  // the lightbox is opened, and the thumbnail stands in until it arrives.
-  const photoKeys = profile?.photo_keys ?? [];
-  const thumbUrls = usePhotoUrls(photoKeys, "thumb");
-  const displayUrls = usePhotoUrls(photoKeys, "display", lightboxIndex !== null);
-
   if (isLoading) return null;
 
   if (isError || !profile) {
     const notFound = (error as Error)?.message === "PROFILE_NOT_FOUND";
     return (
       <p className={cn("text-sm text-muted", variant === "panel" && "p-6")}>
-        {notFound ? "Ce profil n'existe pas ou n'est plus disponible." : (error as Error)?.message}
+        {notFound
+          ? "Ce profil n'existe pas ou n'est plus disponible."
+          : (error as Error)?.message}
       </p>
     );
   }
@@ -111,76 +145,34 @@ export function ProfileDetailPanel({
 
       {isOwnProfile && (
         <div className="rounded-xl border border-primary/30 bg-primary-soft px-4 py-3 text-sm text-primary">
-          Aperçu : voici comment votre profil apparaît aux autres membres.
+          {ownerProfile
+            ? "Votre profil : les textes et photos en cours de vérification ne sont visibles que par vous."
+            : "Aperçu : voici comment votre profil apparaît aux autres membres."}
         </div>
       )}
 
-      {(profile.photo_keys?.length ?? 0) > 0 || profile.private_photo_count > 0 ? (
-        <div className="flex flex-col gap-2">
-          {profile.photo_keys && profile.photo_keys.length > 0 && (
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {profile.photo_keys.map((key, i) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setLightboxIndex(i)}
-                  className="aspect-square overflow-hidden rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                >
-                  <PhotoImg
-                    photoKey={key}
-                    variant="thumb"
-                    alt={`Photo ${i + 1} de ${profile.nickname}`}
-                    className="h-full w-full object-cover transition-transform hover:scale-105"
-                  />
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Only counts what *this* viewer can't see — zero once access is
-              granted, so the tile disappears and the photos take its place. */}
-          {profile.private_photo_count > 0 && (
-            <div className="flex items-center gap-3 rounded-xl border border-dashed border-line-strong bg-sunken px-4 py-3">
-              <Lock className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium text-ink">
-                  {profile.private_photo_count} photo{profile.private_photo_count > 1 ? "s" : ""} privée
-                  {profile.private_photo_count > 1 ? "s" : ""}
-                </p>
-                <p className="text-xs text-muted">
-                  {isOwnProfile
-                    ? "Visibles uniquement des membres que vous autorisez."
-                    : profile.photo_access_status === "pending"
-                      ? "Demande envoyée — vous serez autorisé·e si elle est acceptée."
-                      : `Visibles uniquement des membres autorisés par ${profile.nickname}.`}
-                </p>
-              </div>
-              {!isOwnProfile && profile.photo_access_status === "none" && (
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onClick={() => requestPhotoAccess.mutate(profile.id)}
-                  loading={requestPhotoAccess.isPending}
-                >
-                  Demander l&apos;accès
-                </Button>
-              )}
-            </div>
-          )}
-          {requestPhotoAccess.isError && (
-            <p className="text-xs text-danger">{(requestPhotoAccess.error as Error).message}</p>
-          )}
-        </div>
-      ) : (
-        <div className="flex aspect-video items-center justify-center rounded-xl bg-sunken text-muted">
-          Aucune photo
-        </div>
-      )}
+      <ProfileGallery
+        key={profile.id}
+        profileId={profile.id}
+        nickname={profile.nickname}
+        photoKeys={profile.photo_keys ?? []}
+        privatePhotoCount={profile.private_photo_count}
+        accessStatus={profile.photo_access_status}
+        own={isOwnProfile}
+      />
 
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="flex items-center gap-2 text-xl font-semibold">
-            {profile.nickname}, {profile.age}
+          <h1 className="flex flex-wrap items-center gap-2 text-xl font-semibold">
+            <span>{profile.nickname}</span>
+            <OriginFlags
+              codes={
+                profile.origin_country_codes ??
+                (profile.origin_country_code
+                  ? [profile.origin_country_code]
+                  : [])
+              }
+            />
             {presence === "online" && (
               <span
                 className="h-2 w-2 shrink-0 rounded-full bg-success"
@@ -189,8 +181,11 @@ export function ProfileDetailPanel({
               />
             )}
           </h1>
+          <p className="tabular mt-1 text-sm text-muted">{profile.age} ans</p>
           {presence && (
-            <p className="text-xs text-muted">{presence === "online" ? "En ligne" : "Hors ligne"}</p>
+            <p className="text-xs text-muted">
+              {presence === "online" ? "En ligne" : "Hors ligne"}
+            </p>
           )}
           {profile.commune_nom && (
             <p className="mt-0.5 text-sm text-muted">
@@ -200,7 +195,8 @@ export function ProfileDetailPanel({
           )}
           {profile.relationship_goal && (
             <span className="mt-1 inline-block rounded-full bg-primary-soft px-2 py-0.5 text-xs text-primary">
-              {relationshipGoalLabels[profile.relationship_goal] ?? profile.relationship_goal}
+              {relationshipGoalLabels[profile.relationship_goal] ??
+                profile.relationship_goal}
             </span>
           )}
         </div>
@@ -208,41 +204,60 @@ export function ProfileDetailPanel({
           <button
             type="button"
             onClick={() =>
-              isFavorited ? removeFavorite.mutate(profile.id) : addFavorite.mutate(profile.id)
+              isFavorited
+                ? removeFavorite.mutate(profile.id)
+                : addFavorite.mutate(profile.id)
             }
             disabled={addFavorite.isPending || removeFavorite.isPending}
             aria-pressed={isFavorited}
-            aria-label={isFavorited ? "Retirer des favoris" : "Ajouter aux favoris"}
+            aria-label={
+              isFavorited ? "Retirer des favoris" : "Ajouter aux favoris"
+            }
             className={cn(
               "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors disabled:opacity-50",
               isFavorited
                 ? "border-romantic/40 bg-romantic-soft text-romantic"
-                : "border-line text-muted hover:border-romantic/40 hover:bg-romantic-soft hover:text-romantic"
+                : "border-line text-muted hover:border-romantic/40 hover:bg-romantic-soft hover:text-romantic",
             )}
           >
-            <Heart className="h-5 w-5" fill={isFavorited ? "currentColor" : "none"} aria-hidden="true" />
+            <Heart
+              className="h-5 w-5"
+              fill={isFavorited ? "currentColor" : "none"}
+              aria-hidden="true"
+            />
           </button>
         )}
       </div>
 
       {profile.bio && (
         <div>
-          <h2 className="mb-1 text-xs font-medium uppercase tracking-wide text-muted">À propos</h2>
-          <p className="whitespace-pre-wrap break-words text-sm text-ink">{profile.bio}</p>
+          <h2 className="mb-1 text-xs font-medium uppercase tracking-wide text-muted">
+            À propos
+          </h2>
+          <p className="whitespace-pre-wrap break-words text-sm text-ink">
+            {profile.bio}
+          </p>
         </div>
       )}
 
       {profile.looking_for && (
         <div>
-          <h2 className="mb-1 text-xs font-medium uppercase tracking-wide text-muted">Recherche</h2>
-          <p className="whitespace-pre-wrap break-words text-sm text-ink">{profile.looking_for}</p>
+          <h2 className="mb-1 text-xs font-medium uppercase tracking-wide text-muted">
+            Recherche
+          </h2>
+          <p className="whitespace-pre-wrap break-words text-sm text-ink">
+            {profile.looking_for}
+          </p>
         </div>
       )}
 
       {profile.interests && profile.interests.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {profile.interests.map((interest) => (
-            <span key={interest} className="rounded-full bg-sunken px-3 py-1 text-sm">
+            <span
+              key={interest}
+              className="rounded-full bg-sunken px-3 py-1 text-sm"
+            >
               {interest}
             </span>
           ))}
@@ -250,26 +265,94 @@ export function ProfileDetailPanel({
       )}
 
       <dl className="grid grid-cols-2 gap-4 rounded-2xl border border-line bg-raised p-6">
-        <DetailRow label="Taille" value={profile.height ? `${profile.height} cm` : null} />
-        <DetailRow label="Poids" value={profile.weight ? `${profile.weight} kg` : null} />
-        <DetailRow label="Couleur des yeux" value={profile.eye_color ? eyeColorLabels[profile.eye_color] : null} />
-        <DetailRow label="Couleur des cheveux" value={profile.hair_color ? hairColorLabels[profile.hair_color] : null} />
-        <DetailRow label="Type de corps" value={profile.body_type ? bodyTypeLabels[profile.body_type] : null} />
-        <DetailRow label="Niveau d'éducation" value={profile.education_level ? educationLevelLabels[profile.education_level] : null} />
+        <DetailRow
+          label="Taille"
+          value={profile.height ? `${profile.height} cm` : null}
+        />
+        <DetailRow
+          label="Poids"
+          value={profile.weight ? `${profile.weight} kg` : null}
+        />
+        <DetailRow
+          label="Couleur des yeux"
+          value={profile.eye_color ? eyeColorLabels[profile.eye_color] : null}
+        />
+        <DetailRow
+          label="Couleur des cheveux"
+          value={
+            profile.hair_color ? hairColorLabels[profile.hair_color] : null
+          }
+        />
+        <DetailRow
+          label="Type de corps"
+          value={profile.body_type ? bodyTypeLabels[profile.body_type] : null}
+        />
+        <DetailRow
+          label="Niveau d'éducation"
+          value={
+            profile.education_level
+              ? educationLevelLabels[profile.education_level]
+              : null
+          }
+        />
         <DetailRow label="Profession" value={profile.occupation} />
-        <DetailRow label="Statut professionnel" value={profile.employment_status ? employmentStatusLabels[profile.employment_status] : null} />
+        <DetailRow
+          label="Statut professionnel"
+          value={
+            profile.employment_status
+              ? employmentStatusLabels[profile.employment_status]
+              : null
+          }
+        />
         <DetailRow
           label="Pays d'origine"
-          value={(profile.origin_country_codes ?? []).map((code) => worldCountryNameByCode[code] ?? code).join(", ")}
+          value={(profile.origin_country_codes ?? [])
+            .map((code) => worldCountryNameByCode[code] ?? code)
+            .join(", ")}
         />
         <DetailRow label="Ethnie" value={profile.ethnicity} />
-        <DetailRow label="Religion" value={profile.religion ? religionLabels[profile.religion] : null} />
-        <DetailRow label="Niveau de pratique" value={profile.religiosity_level ? religiosityLevelLabels[profile.religiosity_level] : null} />
-        <DetailRow label="Langues parlées" value={profile.languages_spoken?.map(languageLabel).join(", ")} />
-        <DetailRow label="Fumeur" value={profile.smoker ? smokerLabels[profile.smoker] : null} />
-        <DetailRow label="Consommation d'alcool" value={profile.drinker ? drinkerLabels[profile.drinker] : null} />
-        <DetailRow label="A des enfants" value={profile.has_children === null ? null : profile.has_children ? "Oui" : "Non"} />
-        <DetailRow label="Souhaite des enfants" value={profile.wants_children ? wantsChildrenLabels[profile.wants_children] : null} />
+        <DetailRow
+          label="Religion"
+          value={profile.religion ? religionLabels[profile.religion] : null}
+        />
+        <DetailRow
+          label="Niveau de pratique"
+          value={
+            profile.religiosity_level
+              ? religiosityLevelLabels[profile.religiosity_level]
+              : null
+          }
+        />
+        <DetailRow
+          label="Langues parlées"
+          value={profile.languages_spoken?.map(languageLabel).join(", ")}
+        />
+        <DetailRow
+          label="Fumeur"
+          value={profile.smoker ? smokerLabels[profile.smoker] : null}
+        />
+        <DetailRow
+          label="Consommation d'alcool"
+          value={profile.drinker ? drinkerLabels[profile.drinker] : null}
+        />
+        <DetailRow
+          label="A des enfants"
+          value={
+            profile.has_children === null
+              ? null
+              : profile.has_children
+                ? "Oui"
+                : "Non"
+          }
+        />
+        <DetailRow
+          label="Souhaite des enfants"
+          value={
+            profile.wants_children
+              ? wantsChildrenLabels[profile.wants_children]
+              : null
+          }
+        />
       </dl>
     </div>
   );
@@ -283,29 +366,65 @@ export function ProfileDetailPanel({
     </Link>
   ) : (
     <>
-      <ProfileDiscussion profileId={profile.id} buttonClassName="border-primary bg-primary text-on-primary hover:bg-primary/90" />
+      <ProfileDiscussion
+        profileId={profile.id}
+        buttonClassName="border-primary bg-primary text-on-primary hover:bg-primary/90"
+      />
       <button
         type="button"
-        onClick={() =>
-          isIgnored ? unignoreProfile.mutate(profile.id) : ignoreProfile.mutate(profile.id)
-        }
+        onClick={() => setConfirmIgnore(true)}
         disabled={ignoreProfile.isPending || unignoreProfile.isPending}
         aria-pressed={isIgnored}
         className="rounded-xl border border-line px-4 py-2 text-sm font-medium hover:bg-sunken disabled:opacity-60 dark:hover:bg-sunken"
       >
         {isIgnored ? "Ne plus ignorer" : "Ignorer"}
       </button>
+      <button
+        type="button"
+        aria-label="Signaler ce profil"
+        title="Signaler ce profil"
+        onClick={() => setReportOpen(true)}
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted hover:bg-sunken"
+      >
+        <Flag className="h-5 w-5" aria-hidden="true" />
+      </button>
     </>
   );
 
-  const photoLightbox = profile.photo_keys && profile.photo_keys.length > 0 && (
-    <PhotoLightbox
-      photos={photoKeys.map((_, i) => displayUrls[i] ?? thumbUrls[i] ?? "")}
-      index={lightboxIndex ?? 0}
-      onIndexChange={setLightboxIndex}
-      open={lightboxIndex !== null}
-      onOpenChange={(open) => !open && setLightboxIndex(null)}
-    />
+  const dialogs = !isOwnProfile && (
+    <>
+      <ConfirmDialog
+        open={confirmIgnore}
+        onOpenChange={setConfirmIgnore}
+        title={
+          isIgnored ? "Ne plus ignorer ce profil ?" : "Ignorer ce profil ?"
+        }
+        description={
+          isIgnored
+            ? "Ce profil pourra réapparaître dans vos recherches et votre messagerie."
+            : "Ce profil sera masqué de vos recherches et de votre messagerie. Cette personne pourra toujours voir votre profil et vous écrire."
+        }
+        confirmLabel={isIgnored ? "Ne plus ignorer" : "Ignorer"}
+        loading={ignoreProfile.isPending || unignoreProfile.isPending}
+        onConfirm={() =>
+          (isIgnored ? unignoreProfile : ignoreProfile).mutate(profile.id, {
+            onSuccess: () => setConfirmIgnore(false),
+          })
+        }
+      />
+      <Sheet
+        open={reportOpen}
+        onOpenChange={setReportOpen}
+        title="Signaler ce profil"
+      >
+        {reportOpen && (
+          <ReportForm
+            profileId={profile.id}
+            onDone={() => setReportOpen(false)}
+          />
+        )}
+      </Sheet>
+    </>
   );
 
   if (variant === "panel") {
@@ -314,19 +433,20 @@ export function ProfileDetailPanel({
     // ambiguity left for content to bleed through at.
     return (
       <div className="flex h-full min-h-0 flex-col">
+        {dialogs}
         <div className="min-h-0 flex-1 overflow-y-auto p-6">{content}</div>
         {!hideActions && (
           <div className="flex flex-wrap items-center gap-3 border-t border-line bg-raised px-6 py-4">
             {actionButtons}
           </div>
         )}
-        {photoLightbox}
       </div>
     );
   }
 
   return (
     <div className="flex flex-col gap-6">
+      {dialogs}
       {content}
       {/* bottom-16 clears the mobile tab bar, which only renders below sm;
           at sm and up it's hidden so bottom-0 is correct. This variant has
@@ -337,7 +457,6 @@ export function ProfileDetailPanel({
           {actionButtons}
         </div>
       )}
-      {photoLightbox}
     </div>
   );
 }

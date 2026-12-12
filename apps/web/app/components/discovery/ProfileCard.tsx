@@ -1,3 +1,5 @@
+import { OriginFlags } from "~/components/profile/OriginFlags";
+import type { ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { MapPin } from "lucide-react";
 import { relationshipGoalLabels } from "@rencontre/shared";
@@ -12,13 +14,21 @@ export function ProfileCard({
   cityName,
   relationshipGoal,
   primaryPhotoKey,
+  origins = [],
+  layout = "cards",
+  href,
+  actions,
 }: {
   id: string;
   nickname: string;
-  age: number;
+  age?: number;
+  layout?: "cards" | "rows";
+  href?: string;
+  actions?: ReactNode;
   cityName: string | undefined;
   relationshipGoal: string | null;
   primaryPhotoKey: string | null;
+  origins?: readonly string[] | null;
 }) {
   // Preserve the current filters when opening a preview — the old link built
   // `/discover?preview=x` from scratch and dropped every other search param.
@@ -28,8 +38,21 @@ export function ProfileCard({
 
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-raised transition-shadow hover:shadow-md">
-      <Link to={`/discover?${next}`} className="group flex flex-1 flex-col">
-        <div className="relative aspect-[4/5] w-full overflow-hidden bg-primary-soft">
+      <Link
+        to={href ?? `/discover?${next}`}
+        className={
+          layout === "rows"
+            ? "group flex items-start gap-3 p-3"
+            : "group flex flex-1 flex-col"
+        }
+      >
+        <div
+          className={
+            layout === "rows"
+              ? "relative h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-primary-soft"
+              : "relative aspect-[4/5] w-full overflow-hidden bg-primary-soft"
+          }
+        >
           {primaryPhotoKey ? (
             <PhotoImg
               photoKey={primaryPhotoKey}
@@ -46,11 +69,22 @@ export function ProfileCard({
           )}
         </div>
 
-        <div className="flex flex-1 flex-col gap-1 p-3">
-          <p className="font-serif text-base leading-tight text-ink">
-            {nickname}
-            <span className="tabular text-muted">, {age}</span>
-          </p>
+        <div
+          className={
+            layout === "rows"
+              ? "flex min-w-0 flex-1 flex-col gap-1"
+              : "flex flex-1 flex-col gap-1 p-3"
+          }
+        >
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <p className="font-serif text-base leading-tight text-ink">
+              {nickname}
+            </p>
+            <OriginFlags codes={origins} compact={layout === "rows"} />
+          </div>
+          {age !== undefined && (
+            <p className="tabular text-sm text-muted">{age} ans</p>
+          )}
           {cityName && (
             <p className="flex items-center gap-1 text-xs text-muted">
               <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -64,8 +98,9 @@ export function ProfileCard({
           )}
         </div>
       </Link>
-      <div className="flex justify-end px-3 pb-3 pt-1 empty:hidden">
+      <div className="flex flex-wrap items-center justify-end gap-1 px-3 pb-3 pt-1 empty:hidden">
         <ProfileDiscussion profileId={id} listOnly />
+        {actions}
       </div>
     </article>
   );

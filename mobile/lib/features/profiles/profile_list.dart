@@ -87,6 +87,15 @@ class ProfileResultsSliver extends ConsumerWidget {
                     (constraints.crossAxisExtent - (columns - 1) * 12) /
                     columns;
                 final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+                final maxOrigins = items.fold<int>(
+                  0,
+                  (count, item) =>
+                      item.origins.length > count ? item.origins.length : count,
+                );
+                final flagsPerLine = ((width - 44) / 38).floor().clamp(1, 10);
+                final originHeight = maxOrigins > 2
+                    ? (maxOrigins / flagsPerLine).ceil() * 38.0
+                    : 0.0;
                 return SliverGrid(
                   delegate: SliverChildBuilderDelegate((context, index) {
                     final profile = items[index];
@@ -104,7 +113,8 @@ class ProfileResultsSliver extends ConsumerWidget {
                         width * 1.15 +
                         110 * scale +
                         56 +
-                        (actions == null ? 0 : 48),
+                        (actions == null ? 0 : 48) +
+                        originHeight,
                   ),
                 );
               },
@@ -133,20 +143,16 @@ class ProfileListCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(
-            child: PhotoWithOrigins(
-              origins: profile.origins,
-              child: MemberPhoto(url: url, label: profile.nickname),
-            ),
+            child: MemberPhoto(url: url, label: profile.nickname),
           ),
           Padding(
             padding: const EdgeInsets.all(14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  profile.nickname,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                ProfileAlias(
+                  nickname: profile.nickname,
+                  origins: profile.origins,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 4),
@@ -257,11 +263,7 @@ class ProfileListRow extends StatelessWidget {
                   child: SizedBox(
                     width: 76,
                     height: 96,
-                    child: PhotoWithOrigins(
-                      origins: profile.origins,
-                      compact: true,
-                      child: MemberPhoto(url: url, label: profile.nickname),
-                    ),
+                    child: MemberPhoto(url: url, label: profile.nickname),
                   ),
                 ),
                 const SizedBox(width: 14),
@@ -270,8 +272,10 @@ class ProfileListRow extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        profile.nickname,
+                      ProfileAlias(
+                        nickname: profile.nickname,
+                        origins: profile.origins,
+                        compact: true,
                         style: Theme.of(context).textTheme.titleMedium
                             ?.copyWith(fontWeight: FontWeight.w600),
                       ),

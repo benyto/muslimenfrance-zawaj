@@ -99,8 +99,9 @@ class ProfileDetailScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 24),
                 ],
-                Text(
-                  profile.nickname,
+                ProfileAlias(
+                  nickname: profile.nickname,
+                  origins: profile.origins,
                   style: Theme.of(context).textTheme.headlineLarge,
                 ),
                 const SizedBox(height: 8),
@@ -129,14 +130,6 @@ class ProfileDetailScreen extends ConsumerWidget {
                           ),
                         ),
                       ],
-                    ),
-                  ),
-                if (profile.photoKeys.isEmpty && profile.origins.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 16),
-                    child: Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: OriginFlags(codes: profile.origins),
                     ),
                   ),
                 if (own == null &&

@@ -12,16 +12,16 @@ const reasonLabels: Record<string, string> = {
   other: "Autre",
 };
 
-export function ReportForm({ profileId, onDone }: { profileId: string; onDone: () => void }) {
+export function ReportForm({ profileId, messageId, onDone }: { profileId: string; messageId?: string; onDone: () => void }) {
   const [reason, setReason] = useState<string>("");
   const [description, setDescription] = useState("");
   const createReport = useCreateReport();
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (!reason) return;
+    if (!reason || createReport.isPending) return;
     createReport.mutate(
-      { contentType: "profile", contentId: profileId, reason: reason as (typeof reportReasons)[number], description },
+      { contentType: messageId ? "message" : "profile", contentId: messageId ?? profileId, reason: reason as (typeof reportReasons)[number], description },
       { onSuccess: onDone }
     );
   }
@@ -29,6 +29,8 @@ export function ReportForm({ profileId, onDone }: { profileId: string; onDone: (
   return (
     <form onSubmit={submit} className="mt-3 flex flex-col gap-3 rounded-xl border border-line p-4">
       <select
+        aria-label="Motif du signalement"
+        disabled={createReport.isPending}
         value={reason}
         onChange={(e) => setReason(e.target.value)}
         required
@@ -42,6 +44,9 @@ export function ReportForm({ profileId, onDone }: { profileId: string; onDone: (
         ))}
       </select>
       <textarea
+        aria-label="Détails (optionnel)"
+        maxLength={1000}
+        disabled={createReport.isPending}
         value={description}
         onChange={(e) => setDescription(e.target.value)}
         placeholder="Détails (optionnel)"
@@ -57,7 +62,7 @@ export function ReportForm({ profileId, onDone }: { profileId: string; onDone: (
         >
           {createReport.isPending ? "Envoi..." : "Envoyer le signalement"}
         </button>
-        <button type="button" onClick={onDone} className="rounded-xl px-4 py-2 text-sm text-muted">
+        <button type="button" disabled={createReport.isPending} onClick={onDone} className="rounded-xl px-4 py-2 text-sm text-muted">
           Annuler
         </button>
       </div>

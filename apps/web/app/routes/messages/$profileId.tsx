@@ -59,6 +59,7 @@ export default function ChatWithProfile() {
   const hasPhotoAccess = useHasPhotoAccessGrant(otherProfileId);
   const setPhotoAccess = useSetPhotoAccess();
   const [showBlockConfirm, setShowBlockConfirm] = useState(false);
+  const [reportMessageId, setReportMessageId] = useState<string | undefined>();
   const [showReportSheet, setShowReportSheet] = useState(false);
   const { data: conversationId, isLoading: conversationLoading } = useConversationWithProfile(
     myProfile?.id,
@@ -208,13 +209,10 @@ export default function ChatWithProfile() {
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         </Link>
 
-        {/* The right-hand panel already shows this exact profile at xl+
-            (same selectedProfileId derivation in MessagingWorkspaceLayout),
-            so navigating there on desktop would just replace this chat
-            thread with a "see the panel" placeholder — disabled there. */}
+        {/* Open the peer profile from the header on every screen size. */}
         <Link
           to={`/profile/${otherProfileId}`}
-          className="flex min-w-0 flex-1 items-center gap-3 rounded-xl xl:pointer-events-none"
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-xl"
         >
           <Avatar
             src={otherPhoto ?? null}
@@ -270,14 +268,14 @@ export default function ChatWithProfile() {
             at the bottom of a scrollable area behind the sticky action
             bar — easy to trigger and never see, which read as "does
             nothing". A Sheet makes the form impossible to miss. */}
-        <IconButton label="Signaler" size="md" onClick={() => setShowReportSheet(true)}>
+        <IconButton label="Signaler" size="md" onClick={() => { setReportMessageId(undefined); setShowReportSheet(true); }}>
           <Flag className="h-5 w-5" />
         </IconButton>
       </header>
 
-      <Sheet open={showReportSheet} onOpenChange={setShowReportSheet} title="Signaler ce profil">
+      <Sheet open={showReportSheet} onOpenChange={setShowReportSheet} title={reportMessageId ? "Signaler ce message" : "Signaler ce profil"}>
         {otherProfileId && (
-          <ReportForm profileId={otherProfileId} onDone={() => setShowReportSheet(false)} />
+          <ReportForm key={reportMessageId ?? "profile"} profileId={otherProfileId} messageId={reportMessageId} onDone={() => setShowReportSheet(false)} />
         )}
       </Sheet>
 
@@ -371,6 +369,7 @@ export default function ChatWithProfile() {
                     )}
                   >
                     {m.content}
+                    {!isMine && <button type="button" aria-label="Signaler ce message" title="Signaler ce message" onClick={() => { setReportMessageId(m.id); setShowReportSheet(true); }} className="ml-2 inline-flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-sunken"><Flag className="h-3 w-3" aria-hidden="true" /></button>}
                   </div>
                   {!sameAsNext && (
                     <span className="tabular flex items-center gap-1 px-1 font-mono text-[10px] text-muted">

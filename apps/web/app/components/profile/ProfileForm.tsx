@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useBlocker } from "react-router";
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, type FieldErrors } from "react-hook-form";
+import type { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   profileInputSchema,
@@ -64,6 +65,7 @@ export function ProfileForm({ completion }: { completion: number }) {
   const { data: profile, isLoading: profileLoading } = useMyProfile();
   const upsert = useUpsertProfile();
   const toast = useToast();
+  const [validationMessage, setValidationMessage] = useState<string | null>(null);
   const [showPendingNotice, setShowPendingNotice] = useState(false);
 
   const {
@@ -72,7 +74,7 @@ export function ProfileForm({ completion }: { completion: number }) {
     control,
     reset,
     formState: { errors, isSubmitting, isDirty },
-  } = useForm<ProfileInput>({
+  } = useForm<z.input<typeof profileInputSchema>, unknown, ProfileInput>({
     resolver: zodResolver(profileInputSchema),
     defaultValues: {
       nickname: "",
@@ -124,6 +126,7 @@ export function ProfileForm({ completion }: { completion: number }) {
   }, [profile, reset]);
 
   function onSubmit(values: ProfileInput) {
+    setValidationMessage(null);
     upsert.mutate(
       { input: values, recordConsent: !profile || !hasCurrentSpecialCategoryConsent(profile) },
       {
@@ -141,6 +144,17 @@ export function ProfileForm({ completion }: { completion: number }) {
           toast({ tone: "error", title: "Échec de l'enregistrement", description: (error as Error).message }),
       }
     );
+  }
+
+  function onInvalid(invalid: FieldErrors<z.input<typeof profileInputSchema>>) {
+    const message = invalid.specialCategoryConsent?.message ?? "Vérifiez les champs signalés avant d’enregistrer.";
+    setValidationMessage(message);
+    toast({ tone: "error", title: "Profil non enregistré", description: message });
+    // Wait for React Hook Form to render aria-invalid before bringing the
+    // first invalid control into view (the privacy section may be far below).
+    requestAnimationFrame(() => {
+      document.querySelector<HTMLElement>('[aria-invalid="true"]')?.scrollIntoView?.({ block: "center", behavior: "smooth" });
+    });
   }
 
   // In-app navigation (clicking Découvrir, Messages, etc.) — covered by
@@ -163,7 +177,7 @@ export function ProfileForm({ completion }: { completion: number }) {
   if (profileLoading) return null;
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6 pb-28">
+    <form onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate className="flex flex-col gap-6 pb-28">
       <Section title="Informations de base">
         <Field label="Prénom / pseudo" required error={errors.nickname?.message}>
           {(props) => <Input {...props} type="text" {...register("nickname")} />}
@@ -455,8 +469,9 @@ export function ProfileForm({ completion }: { completion: number }) {
 
       <Section title="Confidentialité">
         <Field error={errors.specialCategoryConsent?.message} full>
-          {() => (
+          {(props) => (
             <Checkbox
+              {...props}
               label={SPECIAL_CATEGORY_CONSENT_TEXT}
               {...register("specialCategoryConsent")}
             />
@@ -503,6 +518,7 @@ export function ProfileForm({ completion }: { completion: number }) {
               {upsert.isPending ? "Enregistrement..." : "Enregistrer mon profil"}
             </button>
           </div>
+          {validationMessage && <p role="alert" className="text-sm text-danger">{validationMessage}</p>}
           {isDirty && <span className="text-xs text-muted">Modifications non enregistrées</span>}
         </div>
       </div>

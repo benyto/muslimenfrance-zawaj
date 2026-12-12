@@ -1,26 +1,38 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { CircleCheck, X } from "lucide-react";
 import { ProfileForm } from "~/components/profile/ProfileForm";
 import { PhotoManager } from "~/components/profile/PhotoManager";
 import { PhotoAccessManager } from "~/components/profile/PhotoAccessManager";
 import { ProfileDetailPanel } from "~/components/profile/ProfileDetailPanel";
 import { useMyProfile } from "~/lib/queries/useMyProfile";
+import { useCommuneByCode } from "~/lib/queries/useGeography";
 import { usePhotos } from "~/lib/queries/usePhotos";
-import { computeProfileCompletion, PROFILE_COMPLETION_THRESHOLD } from "~/lib/profile-completion";
+import {
+  computeProfileCompletion,
+  PROFILE_COMPLETION_THRESHOLD,
+} from "~/lib/profile-completion";
 import { Card } from "~/components/ui/primitives";
-import { Sheet } from "~/components/ui/sheet";
 
 const statusLabels: Record<string, { label: string; className: string }> = {
-  pending: { label: "En cours de vérification", className: "bg-warning-soft text-warning" },
-  approved: { label: "Profil publié", className: "bg-success-soft text-success" },
+  pending: {
+    label: "En cours de vérification",
+    className: "bg-warning-soft text-warning",
+  },
+  approved: {
+    label: "Profil publié",
+    className: "bg-success-soft text-success",
+  },
   rejected: { label: "Profil refusé", className: "bg-danger-soft text-danger" },
   disabled: { label: "Profil désactivé", className: "bg-sunken text-muted" },
 };
 
 export default function MyProfile() {
+  const [params] = useSearchParams();
+  const edit = params.get("edit");
   const { data: profile } = useMyProfile();
   const { data: photos } = usePhotos(profile?.id);
+  const { data: commune } = useCommuneByCode(profile?.commune_insee_code);
   const status = profile ? statusLabels[profile.moderation_status] : null;
   const completion = computeProfileCompletion(profile, photos?.length ?? 0);
   const isIncomplete = completion < PROFILE_COMPLETION_THRESHOLD;
@@ -30,15 +42,11 @@ export default function MyProfile() {
   // click. It comes back next time the page loads if the profile is still
   // under the threshold.
   const [bannerDismissed, setBannerDismissed] = useState(false);
-  const [showPreview, setShowPreview] = useState(false);
 
-  // First save of a brand-new profile: the photo manager only exists once the
-  // profile does, and it renders at the top — but the save button is at the
-  // bottom of a very long form, so the page used to stay down there with the
-  // new section out of sight. Bring them up to it, with a pointer to the
-  // next step. Only on that first creation: later saves keep their scroll
-  // position (a toast confirms them).
-  const profileState = profile === undefined ? "loading" : profile ? "exists" : "none";
+  // After first creation, point the member to the separate photo editor.
+  // Later saves preserve their scroll position and use the form's feedback.
+  const profileState =
+    profile === undefined ? "loading" : profile ? "exists" : "none";
   const previousProfileState = useRef(profileState);
   const [justCreated, setJustCreated] = useState(false);
   useEffect(() => {
@@ -55,41 +63,41 @@ export default function MyProfile() {
       <div>
         <div className="flex items-center justify-between gap-3">
           <h1 className="text-xl font-semibold">Mon profil</h1>
-          {profile?.moderation_status === "approved" && (
-            <button
-              type="button"
-              onClick={() => setShowPreview(true)}
-              className="text-sm font-medium text-primary hover:underline"
-            >
-              Voir mon profil →
-            </button>
-          )}
         </div>
         {status && (
-          <span className={`mt-2 inline-block rounded-full px-3 py-1 text-xs font-medium ${status.className}`}>
+          <span
+            className={`mt-2 inline-block rounded-full px-3 py-1 text-xs font-medium ${status.className}`}
+          >
             {status.label}
           </span>
         )}
         {profile && profile.moderation_status !== "approved" && (
-          <Link to="/verification" className="mt-2 block text-sm font-medium text-primary hover:underline">
+          <Link
+            to="/verification"
+            className="mt-2 block text-sm font-medium text-primary hover:underline"
+          >
             Voir l&apos;état de ma vérification →
           </Link>
         )}
         {!profile && (
           <p className="mt-2 text-sm text-muted">
-            Complétez votre profil pour commencer — il sera vérifié par notre équipe avant d&apos;être visible par
-            les autres membres.
+            Complétez votre profil pour commencer — il sera vérifié par notre
+            équipe avant d&apos;être visible par les autres membres.
           </p>
         )}
       </div>
       {profile && showPhotosPrompt && (
         <Card className="flex items-start gap-3 border-success/40 bg-success-soft p-4">
-          <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden="true" />
+          <CircleCheck
+            className="mt-0.5 h-5 w-5 shrink-0 text-success"
+            aria-hidden="true"
+          />
           <div className="text-sm text-success">
             <p className="font-medium">Profil enregistré !</p>
             <p className="mt-0.5">
-              Dernière étape : ajoutez vos photos ci-dessous. Notre équipe vérifiera ensuite votre profil et
-              vous préviendra par email.
+              Dernière étape : ouvrez « Modifier mes photos » pour ajouter vos
+              photos. Notre équipe vérifiera ensuite votre profil et vous
+              préviendra par email.
             </p>
           </div>
         </Card>
@@ -97,8 +105,9 @@ export default function MyProfile() {
       {profile && isIncomplete && !bannerDismissed && !showPhotosPrompt && (
         <Card className="relative border-warning/40 bg-warning-soft p-4 pr-12">
           <p className="text-sm text-warning">
-            Un profil plus complet augmente vos chances d&apos;être remarqué·e par les membres qui vous recherchent.
-            Ajoutez quelques informations de plus ci-dessous pour vous démarquer.
+            Un profil plus complet augmente vos chances d&apos;être remarqué·e
+            par les membres qui vous recherchent. Ouvrez « Modifier mon profil »
+            pour compléter vos informations.
           </p>
           <button
             type="button"
@@ -110,20 +119,59 @@ export default function MyProfile() {
           </button>
         </Card>
       )}
-      {profile && <PhotoManager profileId={profile.id} />}
-      {profile && <PhotoAccessManager />}
-      <ProfileForm completion={completion} />
-
-      {/* Same Sheet primitive as the discovery filters — a right-hand panel
-          rather than a navigation away from the form, so in-progress edits
-          are never at risk of being lost just to check how the profile
-          reads to other members. */}
       {profile && (
-        <Sheet open={showPreview} onOpenChange={setShowPreview} title="Aperçu de mon profil">
-          {/* Mounted only while open, not just hidden — no reason to fire the
-              get_profile_detail fetch on every visit to this page. */}
-          {showPreview && <ProfileDetailPanel profileId={profile.id} hideActions />}
-        </Sheet>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            to="/profile/me"
+            className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm"
+          >
+            Mon profil
+          </Link>
+          <Link
+            to="/profile/me?edit=profile"
+            className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-medium text-on-primary"
+          >
+            Modifier mon profil
+          </Link>
+          <Link
+            to="/profile/me?edit=photos"
+            className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm"
+          >
+            Modifier mes photos
+          </Link>
+        </div>
+      )}
+      {profile && edit === "photos" ? (
+        <>
+          <PhotoManager profileId={profile.id} />
+          <PhotoAccessManager />
+        </>
+      ) : !profile || edit === "profile" ? (
+        <ProfileForm completion={completion} />
+      ) : (
+        <ProfileDetailPanel
+          profileId={profile.id}
+          hideActions
+          ownerProfile={{
+            ...profile,
+            age:
+              new Date().getUTCFullYear() -
+              Number(profile.birthdate.slice(0, 4)) -
+              (new Date().toISOString().slice(5, 10) <
+              profile.birthdate.slice(5, 10)
+                ? 1
+                : 0),
+            commune_nom: commune?.nom_standard ?? "",
+            department_name: commune?.dep_nom ?? "",
+            region_name: "",
+            photo_keys: (photos ?? []).map((p) => p.storage_key),
+            private_photo_count: 0,
+            photo_access_status: "granted",
+            bio: profile.bio_pending ?? profile.bio ?? "",
+            looking_for:
+              profile.looking_for_pending ?? profile.looking_for ?? "",
+          }}
+        />
       )}
     </div>
   );

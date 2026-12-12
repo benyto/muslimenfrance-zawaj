@@ -32,11 +32,12 @@ export function useRequestPhotoAccess() {
   const queryClient = useQueryClient();
 
   return useMutation({
+    retry: false,
     mutationFn: async (ownerProfileId: string) => {
       const { error } = await supabase.rpc("request_photo_access", { p_owner_profile_id: ownerProfileId });
       if (error) throw error;
     },
-    onSuccess: (_data, ownerProfileId) => {
+    onSettled: (_data, _error, ownerProfileId) => {
       queryClient.invalidateQueries({ queryKey: ["profile-detail", ownerProfileId] });
     },
   });
@@ -48,6 +49,7 @@ export function useSetPhotoAccess() {
   const queryClient = useQueryClient();
 
   return useMutation({
+    retry: false,
     mutationFn: async ({ viewerProfileId, grant }: { viewerProfileId: string; grant: boolean }) => {
       const { error } = await supabase.rpc("set_photo_access", {
         p_viewer_profile_id: viewerProfileId,
@@ -55,8 +57,12 @@ export function useSetPhotoAccess() {
       });
       if (error) throw error;
     },
-    onSuccess: () => {
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["photo-access"] });
+      queryClient.invalidateQueries({ queryKey: ["profile-detail"] });
+      queryClient.removeQueries({ queryKey: ["photo-url"] });
+      queryClient.invalidateQueries({ queryKey: ["favorites"] });
+      queryClient.invalidateQueries({ queryKey: ["conversations"] });
     },
   });
 }

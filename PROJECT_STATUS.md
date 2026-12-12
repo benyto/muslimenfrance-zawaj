@@ -10,6 +10,47 @@ This file is a snapshot of what's built and what's left — read it before
 picking work back up after a break. For the full original architecture
 rationale and decision log, see the plan file the project was built from.
 
+## Profile-save validation (13 December 2026)
+
+The web form now uses the Zod 4-compatible React Hook Form resolver (5.2.2).
+Missing current consent and other invalid fields appear inline, in a persistent
+save-bar alert and in an error toast instead of an unhandled rejected promise.
+The consent checkbox is linked to its error for accessibility; consent still
+requires explicit acceptance. Country edits preserve already-current consent.
+
+## Discovery-origin deployment (13 December 2026)
+
+Applied `20261206010000_discovery_origin_flags.sql` to the linked database after
+confirming live discovery omitted origins while detail returned them. The scoped
+CLI dry run included only this migration; no other pending migrations were applied.
+The discovery projection now supplies the origin array used by web/native badges.
+Refresh existing client lists to replace cached responses without that field.
+
+## Native/web UX alignment (12 December 2026)
+
+- Web and native origin-country flags appear beside profile aliases on cards,
+  compact rows and profile details, independently of photo availability. Web uses
+  bundled SVG flags and places age below the alias; galleries contain no flag overlays.
+  All selected country flags are shown, wrapping as needed; accessible labels name all countries.
+- Web member galleries include one locked tile per approved private photo the
+  viewer cannot access, both inline and in the fullscreen viewer. Request access
+  there; pending state is immediate, private-only galleries work, and authorized
+  photos replace placeholders after refresh/grant. No private paths are inferred.
+- `/profile/me` displays saved owner data, including pending owner-only content.
+  Profile and photo editors are separate views (`?edit=profile` / `?edit=photos`);
+  photo access management is in the photo editor. Unsaved profile edits retain
+  the existing navigation guard.
+- Discovery and `/favorites` share a persisted icon-only cards/list switch. The
+  home discovery screen links directly to Favorites. Favorites open profile
+  details, with a separate chat action only for existing conversations.
+- Chat headers open the peer profile at every screen size. Received messages and
+  profile details offer reporting; ignoring from a profile requires confirmation
+  and explains the existing directional behavior.
+- Existing settings, GDPR operations and in-app message notifications are retained.
+  This alignment needs no migration or API change. Web verification: 40 tests,
+  TypeScript checking and a production SPA build passed. Cross-account visual
+  checks against the hosted environment remain pending.
+
 ## Stack
 
 | Piece | Choice |

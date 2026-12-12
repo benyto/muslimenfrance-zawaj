@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 import {
   genderOptions,
@@ -35,10 +35,12 @@ export function DiscoveryFilters({
   filters,
   onChange,
   resultCount,
+  layoutSwitch,
 }: {
   filters: DiscoverFilters;
   onChange: (next: DiscoverFilters) => void;
   resultCount?: number;
+  layoutSwitch?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const { data: regions } = useRegions();
@@ -92,6 +94,7 @@ export function DiscoveryFilters({
           )}
         </Button>
 
+        {layoutSwitch}
         {resultCount !== undefined && (
           <p className="text-sm text-muted">
             <span className="tabular font-medium text-ink">{resultCount}</span>{" "}
