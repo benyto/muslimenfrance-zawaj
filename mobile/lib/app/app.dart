@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../features/discovery/discovery_controller.dart';
 import '../features/photos/photo_repository.dart';
+import '../features/settings/account_controller.dart';
+import '../features/settings/account_export.dart';
 import '../features/relationships/relationship_controller.dart';
 import '../features/photos/photo_access_controller.dart';
 import '../features/messaging/messaging_controller.dart';
@@ -37,6 +40,7 @@ class _RencontreAppState extends ConsumerState<RencontreApp>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed &&
         ref.read(authStateProvider).asData?.value != null) {
+      ref.invalidate(memberSettingsProvider);
       ref.invalidate(myProfileProvider);
       ref.invalidate(discoveryProvider);
       ref.invalidate(profileDetailProvider);
@@ -59,8 +63,12 @@ class _RencontreAppState extends ConsumerState<RencontreApp>
       final oldId = previous?.asData?.value?.id;
       final newId = next.asData?.value?.id;
       if (oldId != null && oldId != newId) {
+        unawaited(
+          ref.read(accountExportProvider).clear().catchError((Object _) {}),
+        );
         PaintingBinding.instance.imageCache.clear();
         PaintingBinding.instance.imageCache.clearLiveImages();
+        ref.invalidate(memberSettingsProvider);
         ref.invalidate(myProfileProvider);
         ref.invalidate(profileDetailProvider);
         ref.invalidate(discoveryProvider);

@@ -90,11 +90,20 @@ Supabase accounts/database and Fastify API.
 - Profile reporting from the overflow menu and received-message reporting by long
   press. Localized reason selection and optional details use the existing report
   API, with duplicate/rate-limit handling and no automatic submission retries.
+- Account privacy/email settings save independently of the profile form: online
+  visibility, new-message email opt-in and per-conversation cooldown (including
+  existing custom values). Failed writes reload server state without automatic retries.
+- Account data export uses the authenticated GDPR API and the native share sheet
+  to save/share JSON. Temporary export files are removed after sharing; export
+  caches are cleared at startup and account changes. A late export is discarded
+  after logout or an identity change.
+- Account deletion requires explicit confirmation, validates the API success
+  response and clears export caches, local auth and account image/provider caches.
+  A failed or uncertain API result keeps the member signed in; there is no
+  automatic deletion retry. Subscription cancellation remains server-owned.
 - Authenticated API verification via `/health/me`, account cache cleanup and foreground refresh.
 
-Member notification/online-status preferences, subscription billing, push,
-data export and account deletion
-are still on the roadmap. Administration stays on the web. This is an internal
+Subscription billing and push notifications are still on the roadmap. Administration stays on the web. This is an internal
 foundation build, not a feature-complete store release.
 
 ## Requirements
@@ -239,13 +248,14 @@ multi-architecture `lipo` issue with this Flutter SDK. iOS signing is intentiona
 not tied to a developer account; choose your team in Xcode before physical-device
 installation. Android release signing is not configured for store distribution.
 
-Local verification: analysis is clean and all 182 tests pass. Android debug APK
+Local verification: analysis is clean and all 191 tests pass. Android debug APK
 and iOS simulator builds succeed with the native photo picker. Tests cover OTP,
 profile editing, sticky controls, photo mutations/recovery, authorized payloads,
 large text and all locale/theme combinations. Native startup was visually checked
 previously in English/light and Arabic/dark.
 
-After adding the native picker, stop and relaunch with the VS Code launch task;
+After adding a native plugin (photo picker or export sharing), stop and relaunch
+with the VS Code launch task;
 hot reload alone cannot register the new plugin. Real-device camera/HEIC selection
 and live upload/delete/visibility still need staging device checks. The picker uses
 native selection and system permissions; iOS simulator HEIC limitations are noted
@@ -272,5 +282,11 @@ open in the foreground: peer-to-peer WebRTC, Supabase signaling and Cloudflare
 managed TURN as a connectivity fallback. See the
 [deferred calling plan](FLUTTER_IMPLEMENTATION_PLAN.md#deferred-native-audiovideo-calls)
 for scope, authorization, cost references and acceptance checks.
+
+Export sharing uses pinned `share_plus` 13.3.1 with `path_provider`. Android's
+Gradle plugin is 8.12.1 to satisfy the sharing plugin's requirements. A full rebuild
+is required to register this plugin; hot reload/hot restart alone is insufficient.
+Native share/save destinations and successful/failed account deletion still need
+staging-device checks with disposable accounts; automated deletion tests use fakes.
 
 See [the implementation plan](FLUTTER_IMPLEMENTATION_PLAN.md) for the full roadmap.

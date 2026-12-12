@@ -355,5 +355,31 @@
   "reasonFake": "Faux profil",
   "reasonViolence": "Violence",
   "reasonHate": "Discours haineux",
-  "reasonOther": "Autre"
+  "reasonOther": "Autre",
+  "privacyNotifications": "Confidentialité et notifications",
+  "onlineVisibility": "Afficher ma présence en ligne",
+  "onlineVisibilityHint": "Si vous masquez votre présence, vous ne verrez pas celle des autres membres.",
+  "emailMessages": "Emails pour les nouveaux messages",
+  "emailCooldown": "Délai entre emails par conversation",
+  "emailEveryMessage": "À chaque message",
+  "email15Minutes": "15 minutes",
+  "email30Minutes": "30 minutes",
+  "email1Hour": "1 heure",
+  "email3Hours": "3 heures",
+  "email24Hours": "24 heures",
+  "emailMinutes": "{minutes} min",
+  "personalData": "Mes données personnelles",
+  "exportData": "Exporter mes données",
+  "exportDataHint": "Enregistrez ou partagez une copie de vos données au format JSON.",
+  "deleteAccount": "Supprimer mon compte",
+  "deleteAccountHint": "Cette action est définitive. Votre compte, profil, photos et messages seront supprimés. Les abonnements Stripe en cours seront annulés. Voulez-vous continuer ?",
+  "deletePermanently": "Supprimer définitivement",
+  "finishSignOut": "Terminer la déconnexion",
+  "@emailMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  }
 }

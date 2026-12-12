@@ -22,7 +22,8 @@ abstract interface class AuthRepository {
 }
 
 class SupabaseAuthRepository implements AuthRepository {
-  SupabaseAuthRepository(this.client);
+  SupabaseAuthRepository(this.client, {this.clearPersistedSession});
+  final Future<void> Function()? clearPersistedSession;
   final SupabaseClient client;
   @override
   bool get isAvailable => true;
@@ -52,7 +53,15 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> signOut() => client.auth.signOut(scope: SignOutScope.local);
+  Future<void> signOut() async {
+    try {
+      await client.auth.signOut(scope: SignOutScope.local);
+    } finally {
+      if (client.auth.currentSession == null) {
+        await clearPersistedSession?.call();
+      }
+    }
+  }
 }
 
 class UnavailableAuthRepository implements AuthRepository {

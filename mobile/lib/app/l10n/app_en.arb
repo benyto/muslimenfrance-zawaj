@@ -275,5 +275,31 @@
   "reasonFake": "Fake profile",
   "reasonViolence": "Violence",
   "reasonHate": "Hate speech",
-  "reasonOther": "Other"
+  "reasonOther": "Other",
+  "privacyNotifications": "Privacy and notifications",
+  "onlineVisibility": "Show my online status",
+  "onlineVisibilityHint": "If you hide your status, you cannot see other members’ status.",
+  "emailMessages": "Emails for new messages",
+  "emailCooldown": "Email interval per conversation",
+  "emailEveryMessage": "Every message",
+  "email15Minutes": "15 minutes",
+  "email30Minutes": "30 minutes",
+  "email1Hour": "1 hour",
+  "email3Hours": "3 hours",
+  "email24Hours": "24 hours",
+  "emailMinutes": "{minutes} min",
+  "personalData": "My personal data",
+  "exportData": "Export my data",
+  "exportDataHint": "Save or share a copy of your data as a JSON file.",
+  "deleteAccount": "Delete my account",
+  "deleteAccountHint": "This is permanent. Your account, profile, photos and messages will be deleted. Active Stripe subscriptions will be cancelled. Continue?",
+  "deletePermanently": "Delete permanently",
+  "finishSignOut": "Finish signing out",
+  "@emailMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  }
 }

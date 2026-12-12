@@ -8,6 +8,8 @@ import '../core/config/app_config.dart';
 import '../core/config/reference_catalog.dart';
 import '../core/network/api_client.dart';
 import '../features/profiles/member_repository.dart';
+import '../features/settings/account_repository.dart';
+import '../features/settings/account_export.dart';
 import '../features/photos/photo_repository.dart';
 import '../features/relationships/relationship_repository.dart';
 import '../features/photos/photo_picker.dart';
@@ -23,12 +25,20 @@ Future<ProviderContainer> bootstrap() async {
     await SharedPreferences.getInstance(),
   );
   final catalog = await ReferenceCatalog.load();
+  final exporter = NativeAccountExport();
+  try {
+    await exporter.clear();
+  } catch (_) {}
   final photoPicker = NativePhotoPicker(preferences.storage);
   try {
     await photoPicker.restoreLostSelection();
   } catch (_) {
     /* Recovery cannot block app startup. */
   }
+  final sessionStorage = SecureSessionStorage(
+    key:
+        'rencontre.session.${Uri.parse(config.supabaseUrl.isEmpty ? 'https://unconfigured.invalid' : config.supabaseUrl).authority}',
+  );
   SupabaseClient? client;
   if (config.isConfigured) {
     await Supabase.initialize(
@@ -37,9 +47,7 @@ Future<ProviderContainer> bootstrap() async {
       debug: false,
       authOptions: FlutterAuthClientOptions(
         detectSessionInUri: false,
-        localStorage: SecureSessionStorage(
-          key: 'rencontre.session.${Uri.parse(config.supabaseUrl).authority}',
-        ),
+        localStorage: sessionStorage,
       ),
     );
     client = Supabase.instance.client;
@@ -62,13 +70,21 @@ Future<ProviderContainer> bootstrap() async {
   final container = ProviderContainer(
     overrides: [
       configProvider.overrideWithValue(config),
+      accountExportProvider.overrideWithValue(exporter),
+      if (backend != null)
+        accountRepositoryProvider.overrideWithValue(
+          SupabaseAccountRepository(backend, api!),
+        ),
       catalogProvider.overrideWithValue(catalog),
       photoPickerProvider.overrideWithValue(photoPicker),
       preferencesRepositoryProvider.overrideWithValue(preferences),
       authRepositoryProvider.overrideWithValue(
         backend == null
             ? UnavailableAuthRepository()
-            : SupabaseAuthRepository(backend),
+            : SupabaseAuthRepository(
+                backend,
+                clearPersistedSession: sessionStorage.removePersistedSession,
+              ),
       ),
       if (backend != null)
         relationshipRepositoryProvider.overrideWithValue(

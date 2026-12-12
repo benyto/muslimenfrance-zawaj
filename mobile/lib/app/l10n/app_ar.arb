@@ -275,5 +275,31 @@
   "reasonFake": "ملف مزيف",
   "reasonViolence": "عنف",
   "reasonHate": "خطاب كراهية",
-  "reasonOther": "آخر"
+  "reasonOther": "آخر",
+  "privacyNotifications": "الخصوصية والإشعارات",
+  "onlineVisibility": "إظهار حالة اتصالي",
+  "onlineVisibilityHint": "إذا أخفيت حالتك، فلن تتمكن من رؤية حالة اتصال الأعضاء الآخرين.",
+  "emailMessages": "رسائل بريد للرسائل الجديدة",
+  "emailCooldown": "الفاصل بين رسائل البريد لكل محادثة",
+  "emailEveryMessage": "مع كل رسالة",
+  "email15Minutes": "15 دقيقة",
+  "email30Minutes": "30 دقيقة",
+  "email1Hour": "ساعة واحدة",
+  "email3Hours": "3 ساعات",
+  "email24Hours": "24 ساعة",
+  "emailMinutes": "{minutes} دقيقة",
+  "personalData": "بياناتي الشخصية",
+  "exportData": "تصدير بياناتي",
+  "exportDataHint": "احفظ نسخة من بياناتك أو شاركها كملف JSON.",
+  "deleteAccount": "حذف حسابي",
+  "deleteAccountHint": "هذا الإجراء نهائي. سيُحذف حسابك وملفك وصورك ورسائلك، وستُلغى اشتراكات Stripe النشطة. هل تريد المتابعة؟",
+  "deletePermanently": "الحذف نهائيًا",
+  "finishSignOut": "إكمال تسجيل الخروج",
+  "@emailMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  }
 }

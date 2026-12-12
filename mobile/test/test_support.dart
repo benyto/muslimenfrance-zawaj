@@ -1,3 +1,5 @@
+import 'package:rencontre/features/settings/account_repository.dart';
+import 'package:rencontre/features/settings/account_export.dart';
 import 'package:rencontre/features/relationships/relationship_repository.dart';
 import 'package:rencontre/features/photos/photo_access_repository.dart';
 import 'package:rencontre/features/messaging/messaging_repository.dart';
@@ -221,6 +223,8 @@ Future<TestHarness> pumpApp(
   FakePhotos? photos,
   PhotoAccessRepository? photoAccess,
   RelationshipRepository? relationships,
+  AccountRepository? account,
+  AccountExport? exporter,
   MessagingRepository? messaging,
   FakePhotoPicker? photoPicker,
   Map<String, Object> preferences = const {'rencontre.locale': 'fr'},
@@ -234,6 +238,8 @@ Future<TestHarness> pumpApp(
   final backend = members ?? FakeMembers();
   final container = ProviderContainer(
     overrides: [
+      accountRepositoryProvider.overrideWithValue(account ?? FakeAccount()),
+      accountExportProvider.overrideWithValue(exporter ?? FakeExport()),
       configProvider.overrideWithValue(const AppConfig(resendSeconds: 60)),
       preferencesRepositoryProvider.overrideWithValue(repository),
       catalogProvider.overrideWithValue(catalog),
@@ -420,5 +426,67 @@ class FakeRelationships implements RelationshipRepository {
   ) async {
     reports.add((type, id, reason, description));
     if (failure != null) throw failure!;
+  }
+}
+
+class FakeAccount implements AccountRepository {
+  MemberSettings value = const MemberSettings();
+  final writes = <Map<String, Object?>>[];
+  int exports = 0, deletions = 0;
+  Object? failure;
+  Completer<void>? gate;
+  @override
+  Future<MemberSettings> settings(String userId) async => value;
+  @override
+  Future<void> save(
+    String userId, {
+    bool? online,
+    bool? email,
+    int? cooldown,
+  }) async {
+    writes.add({
+      'userId': userId,
+      'online': online,
+      'email': email,
+      'cooldown': cooldown,
+    });
+    if (failure != null) throw failure!;
+    value = MemberSettings(
+      online: online ?? value.online,
+      email: email ?? value.email,
+      cooldown: cooldown ?? value.cooldown,
+    );
+  }
+
+  @override
+  Future<Map<String, dynamic>> export() async {
+    exports++;
+    if (gate != null) await gate!.future;
+    if (failure != null) throw failure!;
+    return {
+      'exportedAt': '2026-12-12T12:00:00Z',
+      'account': {'id': 'user-1'},
+    };
+  }
+
+  @override
+  Future<void> delete() async {
+    deletions++;
+    if (gate != null) await gate!.future;
+    if (failure != null) throw failure!;
+  }
+}
+
+class FakeExport implements AccountExport {
+  final shared = <Map<String, dynamic>>[];
+  int clears = 0;
+  @override
+  Future<void> share(Map<String, dynamic> data, Rect origin) async {
+    shared.add(data);
+  }
+
+  @override
+  Future<void> clear() async {
+    clears++;
   }
 }

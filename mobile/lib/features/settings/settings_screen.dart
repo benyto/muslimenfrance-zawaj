@@ -5,6 +5,7 @@ import '../../app/providers.dart';
 import '../../core/network/app_failure.dart';
 import '../../core/widgets/common.dart';
 import 'legal_links.dart';
+import 'account_settings_panel.dart';
 import 'package:go_router/go_router.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -222,6 +223,7 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                     ),
                   ),
+                if (identity != null) const AccountSettingsPanel(),
                 const SizedBox(height: 16),
                 const LegalLinks(),
               ],
