@@ -1,4 +1,32 @@
 {
+  "photoAccessShare": "مشاركة صوري الخاصة",
+  "photoAccessShareBody": "هل تسمح لـ {name} برؤية صورك الخاصة؟",
+  "@photoAccessShareBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "photoAccessTitle": "الوصول إلى الصور الخاصة",
+  "photoAccessIntro": "تحكم في الأعضاء الذين يمكنهم رؤية صورك الخاصة.",
+  "photoAccessEmpty": "لا توجد طلبات أو أذونات بعد.",
+  "photoAccessRequests": "الطلبات المعلقة",
+  "photoAccessGranted": "الأعضاء المسموح لهم",
+  "photoAccessAllow": "السماح بالوصول",
+  "photoAccessDeny": "رفض",
+  "photoAccessRevoke": "إلغاء الوصول",
+  "photoAccessRevokeBody": "هل تريد إلغاء وصول {name} إلى صورك الخاصة؟",
+  "photoAccessRequest": "طلب الوصول",
+  "photoAccessSent": "تم إرسال الطلب",
+  "photoAccessPrivateHint": "تظهر فقط بإذن من العضو.",
+  "@photoAccessRevokeBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "newMessageFrom": "رسالة جديدة من {name}",
   "@newMessageFrom": {
     "placeholders": {
@@ -7,7 +35,6 @@
       }
     }
   },
-
   "discussion": "محادثة",
   "startDiscussion": "بدء محادثة",
   "resumeDiscussion": "متابعة المحادثة",
@@ -27,7 +54,6 @@
       }
     }
   },
-
   "messages": "الرسائل",
   "noConversations": "لا توجد محادثات بعد",
   "noConversationsBody": "اكتشف الملفات الشخصية وأرسل رسالتك الأولى.",
@@ -51,7 +77,6 @@
       }
     }
   },
-
   "editPhotos": "تعديل الصور",
   "@@locale": "ar",
   "appName": "لقاء",
@@ -225,5 +250,30 @@
   "photoLimit": "يمكنك إضافة 10 صور كحد أقصى.",
   "photoPermission": "اسمح بالوصول إلى الكاميرا أو الصور من إعدادات هاتفك.",
   "recoveredPhotoTitle": "صورة مستعادة",
-  "recoveredPhotoBody": "تم استعادة صورة بعد انقطاع الاختيار. هل تريد إضافتها إلى هذا الملف؟"
+  "recoveredPhotoBody": "تم استعادة صورة بعد انقطاع الاختيار. هل تريد إضافتها إلى هذا الملف؟",
+  "favorites": "المفضلة",
+  "addFavorite": "إضافة إلى المفضلة",
+  "removeFavorite": "إزالة من المفضلة",
+  "ignoredProfiles": "الملفات المتجاهلة",
+  "ignoreProfile": "تجاهل",
+  "unignoreProfile": "إلغاء التجاهل",
+  "ignoreHint": "سيُخفى هذا الملف من الاستكشاف وصندوق الوارد لديك. وسيظل بإمكان صاحبه رؤية ملفك وإرسال رسائل إليك.",
+  "unignoreHint": "يمكن أن يظهر هذا الملف مجددًا في الاستكشاف وصندوق الوارد.",
+  "noFavorites": "لا توجد ملفات مفضلة بعد.",
+  "noIgnoredProfiles": "لا توجد ملفات متجاهلة.",
+  "reportProfile": "الإبلاغ عن الملف",
+  "reportMessage": "الإبلاغ عن الرسالة",
+  "reportReason": "السبب",
+  "reportDescription": "تفاصيل (اختياري)",
+  "sendReport": "إرسال البلاغ",
+  "reportSent": "تم استلام البلاغ. شكرًا لك.",
+  "reportAlreadySent": "لقد أبلغت عن هذا المحتوى بالفعل، وهو قيد المراجعة.",
+  "reportInvalid": "تحقق من سبب البلاغ وتفاصيله.",
+  "reasonSpam": "رسائل مزعجة",
+  "reasonInappropriate": "محتوى غير لائق",
+  "reasonHarassment": "تحرش",
+  "reasonFake": "ملف مزيف",
+  "reasonViolence": "عنف",
+  "reasonHate": "خطاب كراهية",
+  "reasonOther": "آخر"
 }

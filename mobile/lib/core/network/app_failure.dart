@@ -20,6 +20,8 @@ enum FailureKind {
   subscriptionRequired,
   messagingForbidden,
   invalidMessage,
+  reportAlreadySent,
+  invalidReport,
 }
 
 class AppFailure implements Exception {
@@ -56,6 +58,8 @@ class AppFailure implements Exception {
     FailureKind.subscriptionRequired => l10n.messageSubscriptionRequired,
     FailureKind.messagingForbidden => l10n.messageForbidden,
     FailureKind.invalidMessage => l10n.messageInvalid,
+    FailureKind.reportAlreadySent => l10n.reportAlreadySent,
+    FailureKind.invalidReport => l10n.reportInvalid,
     FailureKind.unavailable => l10n.authUnavailable,
     FailureKind.network => l10n.errorNetwork,
     FailureKind.rateLimit => l10n.errorRateLimit,

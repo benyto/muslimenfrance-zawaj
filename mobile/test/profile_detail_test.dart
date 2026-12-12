@@ -8,6 +8,7 @@ import 'package:rencontre/core/widgets/origin_flags.dart';
 import 'test_support.dart';
 
 class DetailMembers extends FakeMembers {
+  int hiddenPhotos = 2;
   List<String> photos = [
     'member-2/photo-a',
     'member-2/photo-b',
@@ -43,7 +44,7 @@ class DetailMembers extends FakeMembers {
     'smoker': 'no',
     'interests': ['Lecture', 'Voyages', 'Cuisine'],
     'photo_keys': photos,
-    'private_photo_count': 2,
+    'private_photo_count': hiddenPhotos,
   });
   @override
   Future<Map<String, String>> signPhotos(
@@ -97,7 +98,7 @@ void main() {
       expect(find.text('À propos'), findsOneWidget);
       expect(find.text('Sa recherche'), findsOneWidget);
       expect(find.text('Famille et mode de vie'), findsOneWidget);
-      expect(find.text('2 photos privées'), findsOneWidget);
+      expect(find.byIcon(Icons.lock_outline), findsWidgets);
       expect(find.text('Mariage'), findsOneWidget);
       expect(find.text('Islam'), findsOneWidget);
       expect(find.text('Tranche de revenus'), findsNothing);
@@ -115,15 +116,15 @@ void main() {
       final carousel = find.byKey(const ValueKey('profile-photo-carousel'));
       await tester.drag(carousel, const Offset(-700, 0));
       await tester.pumpAndSettle();
-      expect(find.text('2 sur 3'), findsOneWidget);
+      expect(find.text('2 sur 5'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('profile-photo-1')));
       await tester.pumpAndSettle();
       expect(find.byType(NavigationBar), findsNothing);
-      expect(find.text('2 sur 3'), findsOneWidget);
+      expect(find.text('2 sur 5'), findsOneWidget);
       final pages = find.byKey(const ValueKey('fullscreen-photo-pages'));
       await tester.drag(pages, const Offset(-700, 0));
       await tester.pumpAndSettle();
-      expect(find.text('3 sur 3'), findsOneWidget);
+      expect(find.text('3 sur 5'), findsOneWidget);
       await tester.tap(find.byTooltip('Agrandir la photo'));
       await tester.pumpAndSettle();
       final viewer = tester.widget<InteractiveViewer>(
@@ -139,11 +140,11 @@ void main() {
       expect(viewer.transformationController!.value.getMaxScaleOnAxis(), 1);
       await tester.tap(find.byTooltip('Photo précédente'));
       await tester.pumpAndSettle();
-      expect(find.text('2 sur 3'), findsOneWidget);
+      expect(find.text('2 sur 5'), findsOneWidget);
       await tester.tap(find.byTooltip('Fermer'));
       await tester.pumpAndSettle();
       expect(find.byType(NavigationBar), findsOneWidget);
-      expect(find.text('2 sur 3'), findsOneWidget);
+      expect(find.text('2 sur 5'), findsOneWidget);
       expect(members.signedKeys.last.toSet(), members.photos.toSet());
     },
   );
@@ -215,7 +216,7 @@ void main() {
           .read(routerProvider)
           .go('/profile/member-2/photos?index=999');
       await tester.pumpAndSettle();
-      expect(find.text('3 sur 3'), findsOneWidget);
+      expect(find.text('5 sur 5'), findsOneWidget);
       await tester.tap(find.byTooltip('Fermer'));
       await tester.pumpAndSettle();
       expect(
@@ -223,6 +224,7 @@ void main() {
         findsOneWidget,
       );
       members.photos = [];
+      members.hiddenPhotos = 0;
       harness.container
           .read(routerProvider)
           .go('/profile/member-3/photos?index=-1');

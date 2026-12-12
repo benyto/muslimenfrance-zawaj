@@ -5,6 +5,7 @@ import '../../app/providers.dart';
 import '../../core/network/app_failure.dart';
 import '../../core/widgets/common.dart';
 import 'legal_links.dart';
+import 'package:go_router/go_router.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -127,6 +128,34 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 24),
+                if (ref.watch(myProfileProvider).value?.isApproved == true) ...[
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.favorite_border),
+                      title: Text(l10n.favorites),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.push('/favorites'),
+                    ),
+                  ),
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.person_off_outlined),
+                      title: Text(l10n.ignoredProfiles),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.push('/ignored'),
+                    ),
+                  ),
+                ],
+                if (identity != null &&
+                    ref.watch(myProfileProvider).value != null)
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.lock_person_outlined),
+                      title: Text(l10n.photoAccessTitle),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.push('/photo-access'),
+                    ),
+                  ),
                 if (identity != null)
                   Card(
                     child: Padding(

@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../core/widgets/common.dart';
 import '../features/authentication/login_screen.dart';
+import '../features/relationships/saved_profiles_screen.dart';
 import '../features/photos/photos_editor_screen.dart';
+import '../features/photos/photo_access_screen.dart';
 import '../features/discovery/discovery_screen.dart';
 import '../features/profiles/profile_detail_screen.dart';
 import '../features/profiles/profile_gallery_screen.dart';
@@ -50,6 +52,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             location == '/profile' ||
             location == '/profile/edit' ||
             location == '/profile/photos/edit' ||
+            location == '/photo-access' ||
             location == '/profile/${own.id}' ||
             location == '/profile/${own.id}/photos';
         return ownRoute ? null : '/profile';
@@ -59,6 +62,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
+      GoRoute(
+        path: '/favorites',
+        builder: (_, _) => const SavedProfilesScreen(),
+      ),
+      GoRoute(
+        path: '/ignored',
+        builder: (_, _) => const SavedProfilesScreen(ignored: true),
+      ),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(
         path: '/loading',
@@ -94,13 +105,22 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/profile/photos/edit',
             builder: (_, _) => const PhotosEditorScreen(),
           ),
-          GoRoute(
-            path: '/profile/:id',
-            builder: (_, state) =>
-                ProfileDetailScreen(profileId: state.pathParameters['id']!),
-          ),
           GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
         ],
+      ),
+      // Member detail can be pushed from chat/gallery/root routes. Keep it on
+      // the root navigator so returning to a member page never mounts a second
+      // instance of the tab navigator already retained beneath the chat.
+      GoRoute(
+        path: '/profile/:id',
+        builder: (_, state) => _MemberShell(
+          location: state.uri.path,
+          child: ProfileDetailScreen(profileId: state.pathParameters['id']!),
+        ),
+      ),
+      GoRoute(
+        path: '/photo-access',
+        builder: (_, _) => const PhotoAccessScreen(),
       ),
       GoRoute(
         path: '/messages/:profileId',

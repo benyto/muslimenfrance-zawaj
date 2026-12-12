@@ -8,6 +8,8 @@ import '../../core/network/app_failure.dart';
 import '../../core/widgets/common.dart';
 import 'message_models.dart';
 import 'message_notifications.dart';
+import '../photos/photo_access_toggle.dart';
+import '../relationships/relationship_controls.dart';
 import 'messaging_controller.dart';
 
 class ChatScreen extends ConsumerStatefulWidget {
@@ -163,18 +165,37 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
             }
           },
         ),
-        title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: Tooltip(
+          message: l10n.profileDetails,
+          child: TextButton(
+            key: const ValueKey('chat-peer-profile'),
+            onPressed: () => context.push('/profile/${widget.peerId}'),
+            style: TextButton.styleFrom(
+              alignment: AlignmentDirectional.centerStart,
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              foregroundColor: Theme.of(context).colorScheme.onSurface,
+            ),
+            child: Text(
+              name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ),
+        ),
         actions: [
+          RelationshipControls(
+            peerId: widget.peerId,
+            showFavorite: false,
+            onRefresh: () =>
+                ref.read(threadProvider(widget.peerId).notifier).refresh(),
+          ),
+          PhotoAccessToggle(peerId: widget.peerId, nickname: name),
           IconButton(
+            key: const ValueKey('chat-peer-profile-icon'),
             tooltip: l10n.profileDetails,
             onPressed: () => context.push('/profile/${widget.peerId}'),
             icon: const Icon(Icons.person_outline),
-          ),
-          IconButton(
-            tooltip: l10n.refresh,
-            onPressed: () =>
-                ref.read(threadProvider(widget.peerId).notifier).refresh(),
-            icon: const Icon(Icons.refresh),
           ),
         ],
       ),
@@ -253,13 +274,22 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                           }
                           final message = state.messages[index];
                           final mine = message.senderId == myId;
-                          return _MessageBubble(
-                            key: _messageKeys.putIfAbsent(
-                              message.id,
-                              GlobalKey.new,
+                          return GestureDetector(
+                            onLongPress: mine
+                                ? null
+                                : () => showReportDialog(
+                                    context,
+                                    type: 'message',
+                                    id: message.id,
+                                  ),
+                            child: _MessageBubble(
+                              key: _messageKeys.putIfAbsent(
+                                message.id,
+                                GlobalKey.new,
+                              ),
+                              message: message,
+                              mine: mine,
                             ),
-                            message: message,
-                            mine: mine,
                           );
                         },
                       ),

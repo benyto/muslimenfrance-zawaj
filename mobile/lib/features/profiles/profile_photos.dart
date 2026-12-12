@@ -6,6 +6,7 @@ import '../../core/widgets/origin_flags.dart';
 import '../discovery/discovery_controller.dart';
 import '../discovery/discovery_screen.dart';
 import 'profile_models.dart';
+import '../photos/private_photo_access.dart';
 
 class ProfilePhotos extends ConsumerStatefulWidget {
   const ProfilePhotos({super.key, required this.profile});
@@ -30,7 +31,7 @@ class _ProfilePhotosState extends ConsumerState<ProfilePhotos> {
     if (mounted &&
         index != null &&
         index >= 0 &&
-        index < widget.profile.photoKeys.length) {
+        index < widget.profile.galleryPhotoCount) {
       _pages.jumpToPage(index);
     }
   }
@@ -60,20 +61,24 @@ class _ProfilePhotosState extends ConsumerState<ProfilePhotos> {
                 PageView.builder(
                   key: const ValueKey('profile-photo-carousel'),
                   controller: _pages,
-                  itemCount: profile.photoKeys.length,
+                  itemCount: profile.galleryPhotoCount,
                   onPageChanged: (index) => setState(() => _index = index),
-                  itemBuilder: (context, index) => Semantics(
-                    button: true,
-                    label: context.l10n.openPhoto(index + 1),
-                    child: GestureDetector(
-                      key: ValueKey('profile-photo-$index'),
-                      onTap: _open,
-                      child: MemberPhoto(
-                        url: urls['${profile.photoKeys[index]}/display.webp'],
-                        label: profile.nickname,
-                      ),
-                    ),
-                  ),
+                  itemBuilder: (context, index) =>
+                      index >= profile.photoKeys.length
+                      ? PrivatePhotoAccess(profile: profile, gallery: true)
+                      : Semantics(
+                          button: true,
+                          label: context.l10n.openPhoto(index + 1),
+                          child: GestureDetector(
+                            key: ValueKey('profile-photo-$index'),
+                            onTap: _open,
+                            child: MemberPhoto(
+                              url:
+                                  urls['${profile.photoKeys[index]}/display.webp'],
+                              label: profile.nickname,
+                            ),
+                          ),
+                        ),
                 ),
                 PositionedDirectional(
                   top: 12,
@@ -113,7 +118,7 @@ class _ProfilePhotosState extends ConsumerState<ProfilePhotos> {
                       child: Text(
                         context.l10n.photoPosition(
                           _index + 1,
-                          profile.photoKeys.length,
+                          profile.galleryPhotoCount,
                         ),
                         style: const TextStyle(color: Colors.white),
                       ),
@@ -124,27 +129,35 @@ class _ProfilePhotosState extends ConsumerState<ProfilePhotos> {
             ),
           ),
         ),
-        if (profile.photoKeys.length > 1)
+        if (profile.galleryPhotoCount > 1)
           Padding(
             padding: const EdgeInsets.only(top: 12),
             child: Wrap(
               alignment: WrapAlignment.center,
               spacing: 4,
               children: [
-                for (var index = 0; index < profile.photoKeys.length; index++)
+                for (var index = 0; index < profile.galleryPhotoCount; index++)
                   Semantics(
                     selected: _index == index,
                     child: IconButton(
                       visualDensity: VisualDensity.compact,
-                      tooltip: context.l10n.openPhoto(index + 1),
+                      tooltip: index >= profile.photoKeys.length
+                          ? '${context.l10n.privatePhotoCount(1)} · ${context.l10n.photoPosition(index + 1, profile.galleryPhotoCount)}'
+                          : context.l10n.openPhoto(index + 1),
                       onPressed: () => _pages.animateToPage(
                         index,
                         duration: const Duration(milliseconds: 220),
                         curve: Curves.easeOut,
                       ),
                       icon: Icon(
-                        _index == index ? Icons.circle : Icons.circle_outlined,
-                        size: 9,
+                        index >= profile.photoKeys.length
+                            ? (_index == index
+                                  ? Icons.lock
+                                  : Icons.lock_outline)
+                            : (_index == index
+                                  ? Icons.circle
+                                  : Icons.circle_outlined),
+                        size: index >= profile.photoKeys.length ? 14 : 9,
                         color: Theme.of(context).colorScheme.primary,
                       ),
                     ),

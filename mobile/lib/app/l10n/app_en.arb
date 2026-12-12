@@ -1,4 +1,32 @@
 {
+  "photoAccessShare": "Share my private photos",
+  "photoAccessShareBody": "Allow {name} to view your private photos?",
+  "@photoAccessShareBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "photoAccessTitle": "Private photo access",
+  "photoAccessIntro": "Manage who can view your private photos.",
+  "photoAccessEmpty": "No requests or grants yet.",
+  "photoAccessRequests": "Pending requests",
+  "photoAccessGranted": "Members with access",
+  "photoAccessAllow": "Allow access",
+  "photoAccessDeny": "Decline",
+  "photoAccessRevoke": "Revoke access",
+  "photoAccessRevokeBody": "Remove {name}’s access to your private photos?",
+  "photoAccessRequest": "Request access",
+  "photoAccessSent": "Request sent",
+  "photoAccessPrivateHint": "Visible only with the member’s permission.",
+  "@photoAccessRevokeBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "newMessageFrom": "New message from {name}",
   "@newMessageFrom": {
     "placeholders": {
@@ -7,7 +35,6 @@
       }
     }
   },
-
   "discussion": "Discussion",
   "startDiscussion": "Start discussion",
   "resumeDiscussion": "Resume discussion",
@@ -27,7 +54,6 @@
       }
     }
   },
-
   "messages": "Messages",
   "noConversations": "No conversations yet",
   "noConversationsBody": "Discover profiles and send a first message.",
@@ -51,7 +77,6 @@
       }
     }
   },
-
   "editPhotos": "Edit photos",
   "@@locale": "en",
   "appName": "Rencontre",
@@ -225,5 +250,30 @@
   "photoLimit": "You can add up to 10 photos.",
   "photoPermission": "Allow camera or photo access in your phone settings.",
   "recoveredPhotoTitle": "Recovered photo",
-  "recoveredPhotoBody": "A photo was recovered after selection was interrupted. Add it to this profile?"
+  "recoveredPhotoBody": "A photo was recovered after selection was interrupted. Add it to this profile?",
+  "favorites": "Favorites",
+  "addFavorite": "Add to favorites",
+  "removeFavorite": "Remove from favorites",
+  "ignoredProfiles": "Ignored profiles",
+  "ignoreProfile": "Ignore",
+  "unignoreProfile": "Stop ignoring",
+  "ignoreHint": "This profile will be hidden from your discovery and inbox. They can still view your profile and send you messages.",
+  "unignoreHint": "This profile can appear in your discovery and inbox again.",
+  "noFavorites": "No favorites yet.",
+  "noIgnoredProfiles": "No ignored profiles.",
+  "reportProfile": "Report profile",
+  "reportMessage": "Report message",
+  "reportReason": "Reason",
+  "reportDescription": "Details (optional)",
+  "sendReport": "Submit report",
+  "reportSent": "Report received. Thank you.",
+  "reportAlreadySent": "You have already reported this content. It is under review.",
+  "reportInvalid": "Check the report reason and details.",
+  "reasonSpam": "Spam",
+  "reasonInappropriate": "Inappropriate content",
+  "reasonHarassment": "Harassment",
+  "reasonFake": "Fake profile",
+  "reasonViolence": "Violence",
+  "reasonHate": "Hate speech",
+  "reasonOther": "Other"
 }

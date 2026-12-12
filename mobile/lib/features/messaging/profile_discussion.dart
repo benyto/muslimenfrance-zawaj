@@ -108,6 +108,7 @@ class ProfileDiscussion extends ConsumerWidget {
     );
     return Align(
       key: ValueKey('discussion-$profileId'),
+      widthFactor: listOnly ? 1 : null,
       alignment: AlignmentDirectional.centerEnd,
       child: Semantics(
         button: true,
@@ -118,6 +119,13 @@ class ProfileDiscussion extends ConsumerWidget {
           excludeFromSemantics: true,
           child: filled
               ? FilledButton(
+                  key: actionKey,
+                  onPressed: open,
+                  style: style,
+                  child: content,
+                )
+              : listOnly
+              ? TextButton(
                   key: actionKey,
                   onPressed: open,
                   style: style,

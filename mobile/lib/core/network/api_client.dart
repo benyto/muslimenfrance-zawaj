@@ -105,6 +105,20 @@ class ApiClient {
         throw const AppFailure(FailureKind.invalidMessage);
       }
     }
+    if (request.url.path.endsWith('/reports')) {
+      if (response.statusCode == 409) {
+        throw const AppFailure(FailureKind.reportAlreadySent);
+      }
+      if (response.statusCode == 400) {
+        throw const AppFailure(FailureKind.invalidReport);
+      }
+      if (response.statusCode == 404) {
+        throw const AppFailure(FailureKind.notFound);
+      }
+      if (response.statusCode == 403) {
+        throw const AppFailure(FailureKind.unauthorized);
+      }
+    }
     if (response.statusCode == 413) {
       throw const AppFailure(FailureKind.photoTooLarge);
     }

@@ -10,6 +10,9 @@ import 'profile_models.dart';
 import 'profile_section.dart';
 import 'profile_completion.dart';
 import 'profile_photos.dart';
+import '../relationships/relationship_controls.dart';
+import '../discovery/discovery_controller.dart';
+import '../photos/photo_access_controller.dart';
 import '../messaging/profile_discussion.dart';
 
 class ProfileDetailScreen extends ConsumerWidget {
@@ -22,8 +25,39 @@ class ProfileDetailScreen extends ConsumerWidget {
         ? ownState.value
         : null;
     final result = ref.watch(profileDetailProvider(profileId));
+    final pendingAccess = own == null
+        ? 0
+        : (ref.watch(myPhotoAccessProvider).asData?.value ?? [])
+              .where((row) => row.status == 'pending')
+              .length;
     return Scaffold(
       appBar: AppBar(
+        actions: [
+          if (own == null && result.hasValue)
+            RelationshipControls(peerId: profileId),
+          if (own != null)
+            IconButton(
+              key: const ValueKey('manage-photo-access'),
+              tooltip: context.l10n.photoAccessTitle,
+              onPressed: () => context.push('/photo-access'),
+              icon: Badge(
+                isLabelVisible: pendingAccess > 0,
+                label: Text(pendingAccess > 99 ? '99+' : '$pendingAccess'),
+                child: const Icon(Icons.lock_person_outlined),
+              ),
+            ),
+          IconButton(
+            tooltip: context.l10n.refresh,
+            onPressed: () {
+              ref.invalidate(profileDetailProvider(profileId));
+              ref.invalidate(photoUrlsProvider);
+              ref.invalidate(myPhotoAccessProvider);
+              PaintingBinding.instance.imageCache.clear();
+              PaintingBinding.instance.imageCache.clearLiveImages();
+            },
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
         title: Text(
           own == null ? context.l10n.profileDetails : context.l10n.profileTitle,
         ),
@@ -56,9 +90,11 @@ class ProfileDetailScreen extends ConsumerWidget {
                     padding: const EdgeInsets.only(bottom: 16),
                     child: Text(context.l10n.pendingTexts),
                   ),
-                if (profile.photoKeys.isNotEmpty) ...[
+                if (profile.galleryPhotoCount > 0) ...[
                   ProfilePhotos(
-                    key: ValueKey(profile.photoKeys.join('|')),
+                    key: ValueKey(
+                      '${profile.photoKeys.join('|')}:${profile.privatePhotoCount}',
+                    ),
                     profile: profile,
                   ),
                   const SizedBox(height: 24),
@@ -113,33 +149,6 @@ class ProfileDetailScreen extends ConsumerWidget {
                   ),
                 ],
                 const SizedBox(height: 24),
-                if (profile.privatePhotoCount > 0)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 20),
-                    child: Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: context.appColors.soft,
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.lock_outline,
-                            color: Theme.of(context).colorScheme.primary,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              context.l10n.privatePhotoCount(
-                                profile.privatePhotoCount,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
                 if (profile.bio?.trim().isNotEmpty == true)
                   ProfileSection(
                     title: context.l10n.aboutMember,

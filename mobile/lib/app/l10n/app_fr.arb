@@ -1,4 +1,32 @@
 {
+  "photoAccessShare": "Partager mes photos privées",
+  "photoAccessShareBody": "Autoriser {name} à voir vos photos privées ?",
+  "@photoAccessShareBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "photoAccessTitle": "Accès aux photos privées",
+  "photoAccessIntro": "Gérez les membres qui peuvent voir vos photos privées.",
+  "photoAccessEmpty": "Aucune demande ni autorisation pour le moment.",
+  "photoAccessRequests": "Demandes en attente",
+  "photoAccessGranted": "Membres autorisés",
+  "photoAccessAllow": "Autoriser",
+  "photoAccessDeny": "Refuser",
+  "photoAccessRevoke": "Retirer l’accès",
+  "photoAccessRevokeBody": "Retirer à {name} l’accès à vos photos privées ?",
+  "photoAccessRequest": "Demander l’accès",
+  "photoAccessSent": "Demande envoyée",
+  "photoAccessPrivateHint": "Visibles uniquement avec l’autorisation du membre.",
+  "@photoAccessRevokeBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "newMessageFrom": "Nouveau message de {name}",
   "@newMessageFrom": {
     "placeholders": {
@@ -7,7 +35,6 @@
       }
     }
   },
-
   "discussion": "Discussion",
   "startDiscussion": "Commencer une discussion",
   "resumeDiscussion": "Reprendre la discussion",
@@ -27,7 +54,6 @@
       }
     }
   },
-
   "messages": "Messages",
   "noConversations": "Aucune conversation",
   "noConversationsBody": "Découvrez les profils et envoyez un premier message.",
@@ -51,7 +77,6 @@
       }
     }
   },
-
   "editPhotos": "Modifier les photos",
   "@@locale": "fr",
   "appName": "Rencontre",
@@ -305,5 +330,30 @@
         "type": "int"
       }
     }
-  }
+  },
+  "favorites": "Favoris",
+  "addFavorite": "Ajouter aux favoris",
+  "removeFavorite": "Retirer des favoris",
+  "ignoredProfiles": "Profils ignorés",
+  "ignoreProfile": "Ignorer",
+  "unignoreProfile": "Ne plus ignorer",
+  "ignoreHint": "Ce profil sera masqué de vos découvertes et de votre messagerie. Cette personne pourra toujours voir votre profil et vous envoyer des messages.",
+  "unignoreHint": "Ce profil pourra réapparaître dans vos découvertes et votre messagerie.",
+  "noFavorites": "Aucun favori pour le moment.",
+  "noIgnoredProfiles": "Aucun profil ignoré.",
+  "reportProfile": "Signaler ce profil",
+  "reportMessage": "Signaler ce message",
+  "reportReason": "Motif",
+  "reportDescription": "Précisions (facultatif)",
+  "sendReport": "Envoyer le signalement",
+  "reportSent": "Signalement reçu. Merci.",
+  "reportAlreadySent": "Ce contenu a déjà été signalé et est en cours de vérification.",
+  "reportInvalid": "Vérifiez le motif et les précisions du signalement.",
+  "reasonSpam": "Spam",
+  "reasonInappropriate": "Contenu inapproprié",
+  "reasonHarassment": "Harcèlement",
+  "reasonFake": "Faux profil",
+  "reasonViolence": "Violence",
+  "reasonHate": "Discours haineux",
+  "reasonOther": "Autre"
 }

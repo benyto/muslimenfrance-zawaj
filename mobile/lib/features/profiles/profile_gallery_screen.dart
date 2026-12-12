@@ -6,6 +6,7 @@ import '../../app/theme/app_theme.dart';
 import '../../core/widgets/common.dart';
 import '../discovery/discovery_controller.dart';
 import 'profile_models.dart';
+import '../photos/private_photo_access.dart';
 
 // A root route keeps the member navigation out of the viewer, while retaining
 // the router's session and approval guards. Never pass a snapshot of signed URLs.
@@ -59,7 +60,9 @@ class ProfileGalleryScreen extends ConsumerWidget {
             ),
           ),
           data: (profile) => _Gallery(
-            key: ValueKey('${profile.id}:${profile.photoKeys.join('|')}'),
+            key: ValueKey(
+              '${profile.id}:${profile.photoKeys.join('|')}:${profile.privatePhotoCount}',
+            ),
             profile: profile,
             initialIndex: initialIndex,
           ),
@@ -88,9 +91,9 @@ class _Gallery extends ConsumerStatefulWidget {
 }
 
 class _GalleryState extends ConsumerState<_Gallery> {
-  late final int _start = widget.profile.photoKeys.isEmpty
+  late final int _start = widget.profile.galleryPhotoCount == 0
       ? 0
-      : widget.initialIndex.clamp(0, widget.profile.photoKeys.length - 1);
+      : widget.initialIndex.clamp(0, widget.profile.galleryPhotoCount - 1);
   late int _index = _start;
   late final PageController _pages = PageController(initialPage: _start);
   late final _photoStates = List.generate(
@@ -130,7 +133,17 @@ class _GalleryState extends ConsumerState<_Gallery> {
           overflow: TextOverflow.ellipsis,
         ),
         actions: [
-          if (profile.photoKeys.isNotEmpty)
+          IconButton(
+            tooltip: l10n.refresh,
+            onPressed: () {
+              ref.invalidate(profileDetailProvider(profile.id));
+              ref.invalidate(photoUrlsProvider);
+              PaintingBinding.instance.imageCache.clear();
+              PaintingBinding.instance.imageCache.clearLiveImages();
+            },
+            icon: const Icon(Icons.refresh),
+          ),
+          if (_index < profile.photoKeys.length)
             IconButton(
               tooltip: _zoomed ? l10n.resetPhotoZoom : l10n.zoomPhoto,
               onPressed: () => _photoStates[_index].currentState?.toggleZoom(),
@@ -138,7 +151,7 @@ class _GalleryState extends ConsumerState<_Gallery> {
             ),
         ],
       ),
-      body: profile.photoKeys.isEmpty
+      body: profile.galleryPhotoCount == 0
           ? Center(child: Text(l10n.noPhoto))
           : Column(
               children: [
@@ -149,25 +162,30 @@ class _GalleryState extends ConsumerState<_Gallery> {
                     physics: _zoomed
                         ? const NeverScrollableScrollPhysics()
                         : const PageScrollPhysics(),
-                    itemCount: profile.photoKeys.length,
+                    itemCount: profile.galleryPhotoCount,
                     onPageChanged: (index) => setState(() {
                       _index = index;
                       _zoomed = false;
                     }),
-                    itemBuilder: (context, index) => _ZoomablePhoto(
-                      key: _photoStates[index],
-                      active: _index == index,
-                      url: urls['${profile.photoKeys[index]}/display.webp'],
-                      loading: result.isLoading,
-                      label:
-                          '${profile.nickname}, ${l10n.photoPosition(index + 1, profile.photoKeys.length)}',
-                      onRetry: () => ref.invalidate(photoUrlsProvider(batch)),
-                      onZoomChanged: (zoomed) {
-                        if (index == _index && zoomed != _zoomed) {
-                          setState(() => _zoomed = zoomed);
-                        }
-                      },
-                    ),
+                    itemBuilder: (context, index) =>
+                        index >= profile.photoKeys.length
+                        ? PrivatePhotoAccess(profile: profile, gallery: true)
+                        : _ZoomablePhoto(
+                            key: _photoStates[index],
+                            active: _index == index,
+                            url:
+                                urls['${profile.photoKeys[index]}/display.webp'],
+                            loading: result.isLoading,
+                            label:
+                                '${profile.nickname}, ${l10n.photoPosition(index + 1, profile.galleryPhotoCount)}',
+                            onRetry: () =>
+                                ref.invalidate(photoUrlsProvider(batch)),
+                            onZoomChanged: (zoomed) {
+                              if (index == _index && zoomed != _zoomed) {
+                                setState(() => _zoomed = zoomed);
+                              }
+                            },
+                          ),
                   ),
                 ),
                 SafeArea(
@@ -189,7 +207,7 @@ class _GalleryState extends ConsumerState<_Gallery> {
                                 child: Text(
                                   l10n.photoPosition(
                                     _index + 1,
-                                    profile.photoKeys.length,
+                                    profile.galleryPhotoCount,
                                   ),
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(color: Colors.white),
@@ -198,20 +216,22 @@ class _GalleryState extends ConsumerState<_Gallery> {
                             ),
                             IconButton(
                               tooltip: l10n.nextPhoto,
-                              onPressed: _index < profile.photoKeys.length - 1
+                              onPressed: _index < profile.galleryPhotoCount - 1
                                   ? () => _move(1)
                                   : null,
                               icon: const Icon(Icons.arrow_forward),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          l10n.galleryHint,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(color: Colors.white70),
-                        ),
+                        if (_index < profile.photoKeys.length) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            l10n.galleryHint,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(color: Colors.white70),
+                          ),
+                        ],
                       ],
                     ),
                   ),

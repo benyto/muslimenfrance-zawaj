@@ -72,10 +72,28 @@ Supabase accounts/database and Fastify API.
   on tap, and dismiss automatically or with Close. They stay silent for read
   updates, duplicate deliveries, ignored senders, background delivery and a chat
   already visible at its latest messages. Banners clear on background/logout.
+- Locked placeholders appear for hidden private photos in the profile carousel
+  and fullscreen gallery, including private-only profiles. Each slot offers the
+  access-request action or shows Request sent, without fetching a private URL.
+- Private-photo access requests on member details, pending/granted management
+  from My profile and Settings, and confirmed sharing/revocation from chat.
+  Owners can approve/decline and revoke grants even while their profile is pending.
+  Requesters see declined/revoked requests as pending, matching backend privacy
+  rules. Refresh/resume reloads authorized photo keys and signed URLs; clients
+  never infer private paths or write access rows directly. No new migration is needed.
+- Favorites reuse discovery photo cards/compact rows, authorized thumbnails,
+  age/city/origin details and chat indicators, sharing the saved layout preference.
+- Profile favorite toggle, saved profiles and ignored profiles in Settings, and
+  confirmed ignore/undo actions on member details and chat. Ignore preserves the
+  web's directional behavior: it hides discovery/inbox entries without preventing
+  the other member from viewing the profile or sending messages.
+- Profile reporting from the overflow menu and received-message reporting by long
+  press. Localized reason selection and optional details use the existing report
+  API, with duplicate/rate-limit handling and no automatic submission retries.
 - Authenticated API verification via `/health/me`, account cache cleanup and foreground refresh.
 
-Photo-access request/grant management, favorites/ignores/reports,
-subscription billing, push, data export and account deletion
+Member notification/online-status preferences, subscription billing, push,
+data export and account deletion
 are still on the roadmap. Administration stays on the web. This is an internal
 foundation build, not a feature-complete store release.
 
@@ -221,7 +239,7 @@ multi-architecture `lipo` issue with this Flutter SDK. iOS signing is intentiona
 not tied to a developer account; choose your team in Xcode before physical-device
 installation. Android release signing is not configured for store distribution.
 
-Local verification: analysis is clean and all 146 tests pass. Android debug APK
+Local verification: analysis is clean and all 182 tests pass. Android debug APK
 and iOS simulator builds succeed with the native photo picker. Tests cover OTP,
 profile editing, sticky controls, photo mutations/recovery, authorized payloads,
 large text and all locale/theme combinations. Native startup was visually checked
@@ -238,9 +256,21 @@ no live backend calls. They verify
 OTP flows, guarded navigation, identity cleanup, state preservation and narrow
 layouts with large text in both themes and all three locales. Live email delivery,
 secure-storage persistence on real devices, two-platform backend integration and
-store signing remain integration/release checks. Messaging still needs a staging
+store signing remain integration/release checks. Private-photo request/grant
+parity across two real accounts still needs staging verification; private photos
+must be approved to appear as member-gallery placeholders. Favorites, ignore/undo
+and profile/message reporting also need cross-account staging verification. Revocation
+prevents newly issued signed URLs; previously issued URLs can remain usable for
+up to their existing 10-minute lifetime, as on the web. Messaging still needs a staging
 test with two accounts across web/mobile and physical devices, including
 reconnects, read receipts and subscription denial. Typing indicators and push
 notifications are deferred.
+
+Audio/video calling is deferred until the core native implementation is complete.
+The agreed first version is iOS/Android only, with both users online and both apps
+open in the foreground: peer-to-peer WebRTC, Supabase signaling and Cloudflare
+managed TURN as a connectivity fallback. See the
+[deferred calling plan](FLUTTER_IMPLEMENTATION_PLAN.md#deferred-native-audiovideo-calls)
+for scope, authorization, cost references and acceptance checks.
 
 See [the implementation plan](FLUTTER_IMPLEMENTATION_PLAN.md) for the full roadmap.

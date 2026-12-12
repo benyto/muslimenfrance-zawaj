@@ -9,7 +9,9 @@ import '../core/config/reference_catalog.dart';
 import '../core/network/api_client.dart';
 import '../features/profiles/member_repository.dart';
 import '../features/photos/photo_repository.dart';
+import '../features/relationships/relationship_repository.dart';
 import '../features/photos/photo_picker.dart';
+import '../features/photos/photo_access_repository.dart';
 import '../features/messaging/messaging_repository.dart';
 import 'preferences/preferences_controller.dart';
 import 'preferences/preferences_repository.dart';
@@ -69,8 +71,16 @@ Future<ProviderContainer> bootstrap() async {
             : SupabaseAuthRepository(backend),
       ),
       if (backend != null)
+        relationshipRepositoryProvider.overrideWithValue(
+          SupabaseRelationshipRepository(backend, api!),
+        ),
+      if (backend != null)
         messagingRepositoryProvider.overrideWithValue(
           SupabaseMessagingRepository(backend, api!),
+        ),
+      if (backend != null)
+        photoAccessRepositoryProvider.overrideWithValue(
+          SupabasePhotoAccessRepository(backend),
         ),
       if (backend != null)
         photoRepositoryProvider.overrideWithValue(

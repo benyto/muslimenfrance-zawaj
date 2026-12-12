@@ -14,6 +14,7 @@ import 'package:rencontre/features/messaging/message_models.dart';
 import 'package:rencontre/features/messaging/messaging_controller.dart';
 import 'package:rencontre/features/messaging/messaging_repository.dart';
 import 'package:rencontre/features/profiles/profile_models.dart';
+import 'package:rencontre/features/profiles/profile_detail_screen.dart';
 import 'test_support.dart';
 
 ChatMessage incoming(int index, {bool mine = false, DateTime? at}) =>
@@ -209,6 +210,77 @@ void main() {
       harness.container.read(routerProvider).pop();
       await tester.pumpAndSettle();
       expect(find.byType(NavigationBar), findsOneWidget);
+    },
+  );
+  for (final target in ['chat-peer-profile', 'chat-peer-profile-icon']) {
+    testWidgets(
+      'inbox to chat to peer profile through $target does not duplicate navigators',
+      (tester) async {
+        final repo = FakeMessaging()
+          ..inbox = [summary]
+          ..conversationId = 'conversation-1';
+        addTearDown(repo.close);
+        final harness = await pumpApp(
+          tester,
+          messaging: repo,
+          auth: FakeAuth(
+            identity: const AuthIdentity('user-1', 'a@example.test'),
+          ),
+        );
+        harness.container.read(routerProvider).go('/messages');
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey('conversation-conversation-1')),
+        );
+        await tester.pumpAndSettle();
+        await tester.enterText(
+          find.byKey(const ValueKey('message-draft')),
+          'Keep my draft',
+        );
+        await tester.pump();
+        await tester.tap(find.byKey(ValueKey(target)));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), null);
+        expect(find.byType(ProfileDetailScreen), findsOneWidget);
+        harness.container.read(routerProvider).pop();
+        await tester.pumpAndSettle();
+        expect(
+          tester
+              .widget<TextField>(find.byKey(const ValueKey('message-draft')))
+              .controller!
+              .text,
+          'Keep my draft',
+        );
+      },
+    );
+  }
+  testWidgets(
+    'tapping the chat header opens the peer profile and back preserves the draft',
+    (tester) async {
+      final harness = await showChat(tester, FakeMessaging());
+      await tester.enterText(
+        find.byKey(const ValueKey('message-draft')),
+        'Keep my draft',
+      );
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('chat-peer-profile')));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<ProfileDetailScreen>(find.byType(ProfileDetailScreen))
+            .profileId,
+        'member-2',
+      );
+      expect(find.text('Profil du membre'), findsOneWidget);
+      harness.container.read(routerProvider).pop();
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<TextField>(find.byKey(const ValueKey('message-draft')))
+            .controller!
+            .text,
+        'Keep my draft',
+      );
     },
   );
   testWidgets(

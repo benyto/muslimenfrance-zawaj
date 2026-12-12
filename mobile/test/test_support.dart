@@ -1,3 +1,5 @@
+import 'package:rencontre/features/relationships/relationship_repository.dart';
+import 'package:rencontre/features/photos/photo_access_repository.dart';
 import 'package:rencontre/features/messaging/messaging_repository.dart';
 import 'package:rencontre/features/messaging/message_models.dart';
 import 'dart:async';
@@ -217,6 +219,8 @@ Future<TestHarness> pumpApp(
   FakeAuth? auth,
   FakeMembers? members,
   FakePhotos? photos,
+  PhotoAccessRepository? photoAccess,
+  RelationshipRepository? relationships,
   MessagingRepository? messaging,
   FakePhotoPicker? photoPicker,
   Map<String, Object> preferences = const {'rencontre.locale': 'fr'},
@@ -237,6 +241,12 @@ Future<TestHarness> pumpApp(
       memberRepositoryProvider.overrideWithValue(backend),
       messagingRepositoryProvider.overrideWithValue(
         messaging ?? FakeMessaging(),
+      ),
+      relationshipRepositoryProvider.overrideWithValue(
+        relationships ?? FakeRelationships(),
+      ),
+      photoAccessRepositoryProvider.overrideWithValue(
+        photoAccess ?? FakePhotoAccess(),
       ),
       photoRepositoryProvider.overrideWithValue(photos ?? FakePhotos()),
       photoPickerProvider.overrideWithValue(photoPicker ?? FakePhotoPicker()),
@@ -327,5 +337,88 @@ class FakeMessaging implements MessagingRepository {
   Future<void> close() async {
     await inboxChanges.close();
     await threadChanges.close();
+  }
+}
+
+class FakePhotoAccess implements PhotoAccessRepository {
+  List<PhotoAccessEntry> rows = [];
+  final requests = <String>[];
+  final decisions = <(String, bool)>[];
+  Object? failure;
+  Completer<void>? gate;
+  @override
+  Future<List<PhotoAccessEntry>> entries() async => rows;
+  @override
+  Future<void> request(String ownerId) async {
+    requests.add(ownerId);
+    await gate?.future;
+    if (failure != null) throw failure!;
+  }
+
+  @override
+  Future<void> setAccess(String viewerId, {required bool grant}) async {
+    decisions.add((viewerId, grant));
+    await gate?.future;
+    if (failure != null) throw failure!;
+    if (grant && !rows.any((row) => row.viewerId == viewerId)) {
+      rows = [
+        ...rows,
+        PhotoAccessEntry(
+          viewerId: viewerId,
+          nickname: 'Yasmine',
+          status: 'granted',
+        ),
+      ];
+      return;
+    }
+    rows = [
+      for (final row in rows)
+        if (row.viewerId != viewerId)
+          row
+        else if (grant)
+          PhotoAccessEntry(
+            viewerId: row.viewerId,
+            nickname: row.nickname,
+            status: 'granted',
+            photoKey: row.photoKey,
+          ),
+    ];
+  }
+}
+
+class FakeRelationships implements RelationshipRepository {
+  List<SavedProfile> saved = [], hidden = [];
+  final writes = <(String, String, String, bool)>[];
+  final reports = <(String, String, String, String)>[];
+  Object? failure;
+  @override
+  Future<List<SavedProfile>> favorites() async => List.of(saved);
+  @override
+  Future<List<SavedProfile>> ignored() async => List.of(hidden);
+  @override
+  Future<void> favorite(String ownId, String peerId, bool value) async {
+    writes.add(('favorite', ownId, peerId, value));
+    if (failure != null) throw failure!;
+    saved.removeWhere((r) => r.id == peerId);
+    if (value) saved.add(SavedProfile(peerId, 'Yasmine'));
+  }
+
+  @override
+  Future<void> ignore(String ownId, String peerId, bool value) async {
+    writes.add(('ignore', ownId, peerId, value));
+    if (failure != null) throw failure!;
+    hidden.removeWhere((r) => r.id == peerId);
+    if (value) hidden.add(SavedProfile(peerId, 'Yasmine'));
+  }
+
+  @override
+  Future<void> report(
+    String type,
+    String id,
+    String reason,
+    String description,
+  ) async {
+    reports.add((type, id, reason, description));
+    if (failure != null) throw failure!;
   }
 }

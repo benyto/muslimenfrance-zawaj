@@ -219,6 +219,8 @@ class DiscoveryProfile {
   final String? city, photoKey;
 }
 
+enum PhotoAccessStatus { unknown, none, pending, granted }
+
 class ProfileDetail {
   ProfileDetail.fromJson(Map<String, dynamic> json)
     : attributes = ProfileAttributes.fromJson(json),
@@ -231,10 +233,18 @@ class ProfileDetail {
       origins = profileOrigins(json),
       languages = strings(json['languages_spoken']),
       photoKeys = strings(json['photo_keys']),
-      privatePhotoCount = (json['private_photo_count'] as num?)?.toInt() ?? 0;
+      privatePhotoCount = (json['private_photo_count'] as num?)?.toInt() ?? 0,
+      photoAccessStatus = switch (json['photo_access_status']) {
+        'none' => PhotoAccessStatus.none,
+        'pending' || 'denied' => PhotoAccessStatus.pending,
+        'granted' => PhotoAccessStatus.granted,
+        _ => PhotoAccessStatus.unknown,
+      };
   final String id, nickname;
   final ProfileAttributes attributes;
   final int age, privatePhotoCount;
+  final PhotoAccessStatus photoAccessStatus;
+  int get galleryPhotoCount => photoKeys.length + privatePhotoCount;
   final String? city, bio, lookingFor;
   final List<String> origins, languages, photoKeys;
 
